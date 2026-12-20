@@ -417,11 +417,130 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-3px}
  .nav{scrollbar-width:thin}
 }
 @media(max-width:860px){.nav a::before{margin-right:6px}}
+/* ===== BH: Beranda tema terang krem-hijau (hanya #v-beranda) ===== */
+#v-beranda{--ink:#1d3b2a;--ink2:#4a6455;--ink3:#7b8f82;--line:rgba(29,59,42,.14);--line2:rgba(29,59,42,.28);--v1:#3f7a3a;--v2:#3f7a3a;--v3:#2b6a2b;--glow:#8fc36a;--panel:#fff;--up:#4caf50;--down:#d9644a;
+ color:var(--ink);background:#f6f8f1;border-radius:30px;padding:clamp(14px,3vw,34px);position:relative;overflow:hidden;box-shadow:0 30px 80px -40px #000}
+#v-beranda::before{content:"";position:absolute;right:-120px;top:-100px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#dff0cf 0,rgba(223,240,207,0) 68%);pointer-events:none}
+#v-beranda>*{position:relative}
+#v-beranda header.classic{background:none;border:0;min-height:0;box-shadow:none;border-radius:0;overflow:visible}
+#v-beranda header.classic::before,#v-beranda header.classic::after{display:none}
+#v-beranda .col,#v-beranda .laurel,#v-beranda .frieze,#v-beranda .statue{display:none!important}
+#v-beranda .hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:10px;align-items:center;min-height:0;padding:0}
+#v-beranda .hero-txt{padding:10px 0}
+#v-beranda header.classic .eyebrow{color:var(--v3);letter-spacing:.2em;display:flex;align-items:center;gap:8px}
+#v-beranda header.classic .eyebrow::before{content:"";width:9px;height:9px;background:#3f7a3a;transform:rotate(45deg)}
+#v-beranda header.classic h1{font-family:var(--ui);font-weight:700;font-size:clamp(44px,6.6vw,88px);line-height:.95;letter-spacing:.01em;color:#1d3b2a;text-shadow:4px 4px 0 #bfe3a4;margin:12px 0 14px;text-transform:none}
+#v-beranda header.classic h1 em{display:block;background:none;-webkit-text-fill-color:#3f7a3a;color:#3f7a3a;font-size:.52em;letter-spacing:.04em;text-shadow:none;margin-top:8px}
+#v-beranda .lede{color:var(--ink2);border-left:3px solid #3f7a3a;padding-left:14px;max-width:470px;font-size:17px}
+#v-beranda .rank .r{background:#1f3d2b;color:#fff;border:0;border-radius:16px;box-shadow:0 8px 18px -8px #1f3d2b}
+#v-beranda .rank{color:var(--ink)}
+#v-beranda .btn{background:#1f3d2b;color:#fff;border:0;border-radius:999px;box-shadow:0 10px 22px -10px #1f3d2b}
+#v-beranda .btn:hover{box-shadow:0 14px 28px -10px #1f3d2b}
+#v-beranda .btn.ghost{background:#fff;color:#1d3b2a;border:1px solid var(--line2);box-shadow:none}
+#v-beranda .btn svg{fill:currentColor}
+#v-beranda .bar{background:rgba(29,59,42,.1)}
+#v-beranda .bar i{background:linear-gradient(90deg,#5fae45,#a8d98a);box-shadow:none}
+#v-beranda .xpline small{color:var(--ink2)}
+#v-beranda .note{color:var(--ink3)}
+.bha{position:relative;min-height:340px}
+.bha svg{width:100%;height:auto;display:block;overflow:visible}
+.bha .isl{animation:bhFloat 6s ease-in-out infinite}
+.bha .cld{animation:bhDrift 9s ease-in-out infinite alternate}
+.bha .cld.b{animation-duration:12s;animation-delay:-4s}
+.bha .wf{stroke-dasharray:14 10;animation:bhFall .7s linear infinite}
+.bha .win{animation:bhWin 3s ease-in-out infinite}
+.bha .bird{animation:bhBird 7s ease-in-out infinite alternate}
+.bha .chip2{position:absolute;right:2%;bottom:14%;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid var(--line);font-family:var(--ui);font-weight:700;letter-spacing:.06em;font-size:13px;color:#1d3b2a;box-shadow:0 8px 20px -10px rgba(29,59,42,.5)}
+.bha .chip2 i{width:8px;height:8px;border-radius:50%;background:#4caf50;box-shadow:0 0 0 4px rgba(76,175,80,.25)}
+@keyframes bhFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes bhDrift{from{transform:translateX(-8px)}to{transform:translateX(10px)}}
+@keyframes bhFall{to{stroke-dashoffset:-24}}
+@keyframes bhWin{0%,100%{opacity:1}50%{opacity:.65}}
+@keyframes bhBird{from{transform:translate(0,0)}to{transform:translate(26px,-10px)}}
+.bhf{margin:30px 0 8px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:20px;align-items:center}
+.bhf .tx .ey{display:flex;align-items:center;gap:8px;font-family:var(--ui);font-weight:700;letter-spacing:.2em;font-size:12.5px;color:var(--v3);text-transform:uppercase}
+.bhf .tx .ey::before,.bhc .ey::before{content:"";width:9px;height:9px;background:#3f7a3a;transform:rotate(45deg)}
+.bhf .tx h2{font-family:var(--ui);font-weight:700;font-size:clamp(34px,4vw,52px);line-height:1;margin:10px 0;color:#1d3b2a}
+.bhf .tx h2 em{font-style:normal;color:#3f7a3a;display:block}
+.bhf .tx p{color:var(--ink2);max-width:330px}
+.bhr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:center;perspective:1100px}
+.bhk{display:block;position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 24px 50px -22px rgba(29,59,42,.7);transition:transform .35s,box-shadow .35s;transform-style:preserve-3d}
+.bhk:nth-child(1){transform:rotateY(14deg) scale(.92)}
+.bhk:nth-child(3){transform:rotateY(-14deg) scale(.92)}
+.bhk:nth-child(2){transform:scale(1.04)}
+.bhk:hover{transform:translateY(-6px) scale(1.06)!important}
+.bhk svg{position:absolute;inset:0;width:100%;height:100%}
+.bhk::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.72))}
+.bhk .lb{position:absolute;left:12px;top:12px;z-index:2;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.88);color:#1d3b2a;font-family:var(--ui);font-weight:700;font-size:12px;letter-spacing:.08em}
+.bhk .cp{position:absolute;left:14px;right:14px;bottom:14px;z-index:2}
+.bhk .cp b{display:block;font-family:var(--ui);font-size:19px;letter-spacing:.03em}
+.bhk .cp span{font-size:12.5px;line-height:1.35;opacity:.92;display:block}
+#v-beranda .home{margin-top:26px}
+#v-beranda .sys,#v-beranda .panel{border:0;border-radius:24px;background:#fff;box-shadow:0 18px 40px -24px rgba(29,59,42,.45);color:var(--ink);backdrop-filter:none}
+#v-beranda .sys>h3{color:#2b6a2b;border-bottom:1px solid var(--line);letter-spacing:.2em}
+#v-beranda .sys>h3 svg{color:#3f7a3a}
+#v-beranda .quest{border-color:var(--line)}
+#v-beranda .quest .ck{border-color:#3f7a3a}
+#v-beranda .quest.dn .ck{background:#4caf50;border-color:#4caf50;color:#fff}
+#v-beranda .attr .k{background:#e4f1d8;color:#1d3b2a}
+#v-beranda .heat i{background:rgba(29,59,42,.07)}
+#v-beranda .heat i.l1{background:#cfe8bb}#v-beranda .heat i.l2{background:#8fcb6c}#v-beranda .heat i.l3{background:#3f9a3a;box-shadow:none}
+#v-beranda .count b{color:#1d3b2a;text-shadow:none}
+#v-beranda .orb .core{background:radial-gradient(circle at 50% 35%,#6fbf52,#2b6a2b);color:#fff}
+#v-beranda .orb .core span{color:#dff0cf}
+#v-beranda .orb .core b{text-shadow:none;color:#fff}
+#v-beranda .orb svg circle:first-of-type{stroke:rgba(29,59,42,.12)}
+#v-beranda .orb svg circle#orb-val{filter:none;stroke:#4caf50}
+.bhc{position:relative;margin:30px -34px -34px;padding:60px 20px 44px;text-align:center;overflow:hidden;min-height:300px;color:#1d3b2a}
+.bhc svg.hl{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0}
+.bhc .in{position:relative;z-index:1;display:grid;gap:10px;justify-items:center}
+.bhc .ey{display:flex;align-items:center;gap:8px;font-family:var(--ui);font-weight:700;letter-spacing:.2em;font-size:12.5px;color:var(--v3);text-transform:uppercase}
+.bhc h2{font-family:var(--ui);font-size:clamp(30px,4vw,46px);line-height:1.05;color:#1d3b2a}
+.bhc p{color:var(--ink2)}
+.bhc .soc{display:flex;gap:10px;margin-top:6px}
+.bhc .soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.85);border:1px solid var(--line);font-size:19px;text-decoration:none;box-shadow:0 8px 18px -10px rgba(29,59,42,.5);transition:transform .2s}
+.bhc .soc a:hover{transform:translateY(-3px)}
+@media(max-width:900px){#v-beranda .hero-in{grid-template-columns:1fr}.bhf{grid-template-columns:1fr}.bha{min-height:0}.bhr{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bhk .cp b{font-size:15px}.bhk .cp span{display:none}.bhc{margin:30px -14px -14px}}
+
+@media(min-width:861px){
+body:has(#v-beranda.on){background:#e9efe0}
+body:has(#v-beranda.on) .nav{background:#fbfcf6;border-right:1px solid rgba(29,59,42,.12);box-shadow:8px 0 30px -22px rgba(29,59,42,.5)}
+body:has(#v-beranda.on) .nav a{color:#4a6455}
+body:has(#v-beranda.on) .nav a:hover{color:#1d3b2a;background:#eef4e4}
+body:has(#v-beranda.on) .nav a[aria-current=page]{color:#fff;background:#1f3d2b;border-radius:14px;margin:0 8px}
+body:has(#v-beranda.on) .nav a[aria-current=page]::after{display:none}
+}
+.bhc{min-height:340px;padding-bottom:150px}
+.bhc svg.hl{height:62%}
+/* ===== TY: Tryout ===== */
+#ty{position:fixed;inset:0;z-index:57;display:flex;flex-direction:column;background:radial-gradient(1200px 600px at 50% -10%,#241a0b 0,#0a0a0b 60%)}
+#ty[hidden]{display:none!important}
+#ty-st{width:min(820px,100%);margin:0 auto;display:grid;gap:12px}
+#ty .tmr{font-family:var(--ui);font-weight:700;letter-spacing:.12em;color:var(--v3);font-size:18px;min-width:64px;text-align:right}
+#ty .tmr.lo{color:var(--down);animation:tyPulse 1s infinite}
+@keyframes tyPulse{50%{opacity:.5}}
+#ty .tnav{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+#ty .tnav button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line2);font-family:var(--ui);font-weight:700;font-size:12px;color:var(--ink2)}
+#ty .tnav button.dn{background:rgba(201,162,84,.35);color:var(--ink)}
+#ty .tnav button.cu{border-color:var(--v3);box-shadow:0 0 0 2px rgba(240,215,146,.4)}
+#ty .tf{display:flex;gap:10px;justify-content:space-between;max-width:820px;margin:0 auto;align-items:center}
+#ty .ptag{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);font-family:var(--ui);font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--v3);margin-right:8px}
+.tyres{display:grid;gap:14px}
+.tyres .big{font-family:var(--ui);font-size:clamp(44px,9vw,72px);color:var(--v3);line-height:1}
+.tyres table{width:100%;border-collapse:collapse;font-size:15px}
+.tyres td,.tyres th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.tyres th{font-family:var(--ui);letter-spacing:.1em;font-size:12px;color:var(--ink2)}
+.tyres .rv{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;gap:6px;font-size:15px}
+.tyres .rv b.g{color:var(--up)}.tyres .rv b.r{color:var(--down)}
+.tygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.tygrid .dun{text-align:left}
+@media(prefers-reduced-motion:reduce){.bha .isl,.bha .cld,.bha .wf,.bha .win,.bha .bird{animation:none!important}}
+
 </style>
 <header class="top">
  <div class="mark"><i>&#9670;</i><span>TOEIC HUNTER</span></div>
  <nav class="nav" id="nav" aria-label="Menu utama">
-  <a href="#beranda" data-i="🏠">BERANDA</a><a href="#conversation" data-i="💬">CONVERSATION</a><a href="#peta" data-i="🗺️">PETA</a><a href="#verb" data-i="⚡">V1·V2·V3</a><a href="#vocab" data-i="📖">VOCAB</a><a href="#grammar" data-i="✍️">GRAMMAR</a><a href="#listening" data-i="🎧">LISTENING</a><a href="#reading" data-i="📚">READING</a><a href="#speaking" data-i="🎤">SPEAKING</a><a href="#writing" data-i="📝">WRITING</a><a href="#cinema" data-i="🎬">CINEMA</a><a href="#boss" data-i="👹">BOSS</a><a href="#profil" data-i="🛡️">PROFIL</a>
+  <a href="#beranda" data-i="🏠">BERANDA</a><a href="#conversation" data-i="💬">CONVERSATION</a><a href="#peta" data-i="🗺️">PETA</a><a href="#verb" data-i="⚡">V1·V2·V3</a><a href="#vocab" data-i="📖">VOCAB</a><a href="#grammar" data-i="✍️">GRAMMAR</a><a href="#listening" data-i="🎧">LISTENING</a><a href="#reading" data-i="📚">READING</a><a href="#speaking" data-i="🎤">SPEAKING</a><a href="#writing" data-i="📝">WRITING</a><a href="#cinema" data-i="🎬">CINEMA</a><a href="#boss" data-i="👹">BOSS</a><a href="#tryout" data-i="🏁">TRYOUT</a><a href="#profil" data-i="🛡️">PROFIL</a>
  </nav>
  <div class="stats">
   <button id="au-chip" type="button" aria-label="Akun dan sinkron">MASUK</button>
@@ -430,6 +549,7 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-3px}
   <span class="pill g" title="Permata"><svg class="i"><use href="#i-gem"/></svg><b id="st-gems">0</b></span>
  </div>
 </header>
+
 
 <style>
 main{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:26px 20px 80px}
@@ -541,8 +661,7 @@ header.classic h1 em{display:block;font-style:normal;background:linear-gradient(
   <div class="col l"></div><div class="col r"></div>
   <div class="hero-in">
    <div class="hero-txt">
-    <svg class="laurel" viewBox="0 0 200 120" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9b"/><stop offset=".45" stop-color="#c9a254"/><stop offset="1" stop-color="#7d5c22"/></linearGradient></defs><g fill="url(#gold)"><path d="M100 112c-30-6-58-30-66-66l5-1c8 33 33 55 62 61z"/><path d="M100 112c30-6 58-30 66-66l-5-1c-8 33-33 55-62 61z"/><g id="lf"><ellipse cx="40" cy="38" rx="5" ry="12" transform="rotate(-25 40 38)"/><ellipse cx="34" cy="56" rx="5" ry="12" transform="rotate(-55 34 56)"/><ellipse cx="42" cy="74" rx="5" ry="12" transform="rotate(-80 42 74)"/><ellipse cx="56" cy="88" rx="5" ry="12" transform="rotate(-105 56 88)"/><ellipse cx="74" cy="100" rx="5" ry="12" transform="rotate(-125 74 100)"/><ellipse cx="52" cy="30" rx="4.5" ry="10" transform="rotate(20 52 30)"/><ellipse cx="50" cy="50" rx="4.5" ry="10" transform="rotate(-5 50 50)"/><ellipse cx="56" cy="68" rx="4.5" ry="10" transform="rotate(-35 56 68)"/><ellipse cx="68" cy="83" rx="4.5" ry="10" transform="rotate(-60 68 83)"/><ellipse cx="38" cy="22" rx="4" ry="9" transform="rotate(-5 38 22)"/></g><use href="#lf" transform="translate(200 0) scale(-1 1)"/><circle cx="100" cy="113" r="3.5"/></g></svg>
-    <img class="frieze" src="img/pr_frieze.webp" alt="">
+    
     <div class="eyebrow">Practice · Codex TOEIC · <span id="h-role">Des 2026 → Jun 2027</span></div>
     <h1>TOEIC Hunter <em id="h-ala">ala Vierr</em></h1>
     <p class="lede" id="h-blurb">Belajar sedikit tiap hari, naik rank pelan-pelan. Sesi pendek 3–5 menit, nyawa terbatas, quest harian, warga kota untuk diajak ngobrol, dan boss tiap bulan.</p>
@@ -551,9 +670,17 @@ header.classic h1 em{display:block;font-style:normal;background:linear-gradient(
     <div class="cta" style="margin-top:16px"><button class="btn" id="h-go"><svg class="i"><use href="#i-play"/></svg>Lanjutkan quest</button><a class="btn ghost" href="#conversation">Masuk kota</a><a class="btn ghost" href="#peta">Lihat peta</a><button class="btn ghost" id="h-blitz">Blitz 60 detik</button></div>
     <p class="note" id="h-gonote" style="margin-top:8px"></p>
    </div>
-   <div class="statue" aria-hidden="true"><img src="img/pr_statue.webp" alt=""></div>
+   <div class="bha" id="bh-art" aria-hidden="true"></div>
   </div>
  </header>
+ <section class="bhf" aria-label="Fitur unggulan">
+  <div class="tx"><div class="ey">Fitur unggulan</div><h2>Belajar jadi <em>petualangan.</em></h2><p>Ngobrol dengan warga kota, baca novel bergambar, lalu uji dirimu lewat simulasi ber-timer.</p></div>
+  <div class="bhr">
+   <a class="bhk" href="#conversation"><span id="bh-t1"></span><span class="lb">Conversation</span><span class="cp"><b>Kota Lingua</b><span>Ngobrol pakai mic dengan warga kota.</span></span></a>
+   <a class="bhk" href="#reading"><span id="bh-t2"></span><span class="lb">Reading</span><span class="cp"><b>Novel Bergambar</b><span>Baca cerita, tebak kata yang hilang.</span></span></a>
+   <a class="bhk" href="#tryout"><span id="bh-t3"></span><span class="lb">Tryout</span><span class="cp"><b>Simulasi TOEIC</b><span>Soal ber-timer + laporan per Part.</span></span></a>
+  </div>
+ </section>
  <div class="home">
   <div class="hr">
    <div style="display:grid;gap:16px;align-content:start">
@@ -568,6 +695,7 @@ header.classic h1 em{display:block;font-style:normal;background:linear-gradient(
    </div>
   </div>
  </div>
+ <section class="bhc" aria-label="Ajakan"><div id="bh-hills"></div><div class="in"><div class="ey">Siap mulai?</div><h2>Satu sesi pendek hari ini,<br>skor naik pelan-pelan.</h2><p>Lanjutkan quest terakhirmu atau coba Blitz 60 detik.</p><button class="btn" id="bh-go2">Lanjutkan quest</button></div></section>
 </section>
 
 
@@ -822,6 +950,11 @@ header.classic h1 em{display:block;font-style:normal;background:linear-gradient(
 .form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .form label{display:grid;gap:6px;font-family:var(--ui);font-weight:700;letter-spacing:.08em}
 </style>
+<section class="view" id="v-tryout">
+ <div class="vh"><h1>Tryout</h1><p>Simulasi TOEIC ber-timer: tanpa kunci jawaban selama mengerjakan, laporan per Part di akhir. Soal orisinal bergaya TOEIC (bukan salinan soal ETS) dan lebih singkat dari tes asli, jadi skornya hanya perkiraan kasar.</p></div>
+ <div class="tygrid" id="ty-grid"></div>
+ <div class="sys" style="margin-top:16px"><h3>RIWAYAT TRYOUT</h3><div style="overflow:auto"><table class="tyh" style="width:100%;border-collapse:collapse"><tr class="note"><th align="left">TANGGAL</th><th align="left">MODE</th><th align="left">BENAR</th><th align="left">AKURASI</th><th align="left">PERKIRAAN</th></tr><tbody id="ty-hist"></tbody></table></div></div>
+</section>
 <section class="view" id="v-profil">
  <div class="vh"><h1>Profil &amp; Toko</h1><p>Atur tanggal tes dan target harian. Progres tersimpan otomatis <span id="sync">di browser ini</span>.</p></div>
  <div class="cta" style="margin:6px 0 14px"><button class="btn sm" id="pf-au" type="button">Akun &amp; sinkron antar perangkat</button></div>
@@ -2802,7 +2935,91 @@ const ORDER=[
 ['Dia memutuskan untuk menerima tawaran itu.','She decided to accept the offer'],
 ['Mohon periksa jadwalnya.','Please check the schedule'],
 ['Saya magang di perusahaan tambang.','I am an intern at a mining company'],
-['Meskipun hujan, acaranya tetap berlangsung.','Although it rained the event continued']
+['Meskipun hujan, acaranya tetap berlangsung.','Although it rained the event continued'],
+['Kami akan mengirim barangnya besok pagi.','We will ship the goods tomorrow morning'],
+['Tolong tutup pintunya sebelum pergi.','Please close the door before you leave'],
+['Dia sedang menunggu hasil tesnya.','She is waiting for her test results'],
+['Manajer meminta laporan bulanan.','The manager requested the monthly report'],
+['Rapat dipindahkan ke hari Kamis.','The meeting was moved to Thursday'],
+['Saya bekerja di departemen keuangan.','I work in the finance department'],
+['Mesin itu perlu diperbaiki segera.','The machine needs to be repaired immediately'],
+['Kami telah menyelesaikan proyeknya tepat waktu.','We have finished the project on time'],
+['Pelanggan itu mengeluh tentang keterlambatan.','The customer complained about the delay'],
+['Bisakah Anda mengirim salinan kontraknya?','Could you send a copy of the contract'],
+['Kantor baru kami terletak di lantai lima.','Our new office is located on the fifth floor'],
+['Dia akan menghadiri konferensi bulan depan.','He will attend the conference next month'],
+['Harga produk ini lebih murah dari yang lama.','This product is cheaper than the old one'],
+['Semua karyawan harus memakai tanda pengenal.','All employees must wear identification badges'],
+['Pesanan Anda akan tiba dalam tiga hari.','Your order will arrive within three days'],
+['Kami mencari teknisi yang berpengalaman.','We are looking for an experienced technician'],
+['Pelatihan keselamatan dimulai pukul sembilan.','The safety training begins at nine o\'clock'],
+['Dia belum membalas emailnya.','She has not replied to the email yet'],
+['Tolong hubungi saya jika ada pertanyaan.','Please contact me if you have any questions'],
+['Pompa itu rusak karena hujan deras.','The pump broke down because of the heavy rain'],
+['Perusahaan menawarkan gaji yang kompetitif.','The company offers a competitive salary'],
+['Saya ingin memesan meja untuk empat orang.','I would like to reserve a table for four'],
+['Penerbangannya dibatalkan karena cuaca buruk.','The flight was canceled because of bad weather'],
+['Kami menghargai kesabaran Anda.','We appreciate your patience'],
+['Dia dipromosikan menjadi kepala divisi.','He was promoted to head of the division'],
+['Mohon isi formulir ini dengan huruf kapital.','Please fill out this form in capital letters'],
+['Tim kami bertemu setiap hari Senin.','Our team meets every Monday'],
+['Sensor itu mengirim data setiap lima menit.','The sensor sends data every five minutes'],
+['Laporan itu harus selesai sebelum makan siang.','The report must be finished before lunch'],
+['Dia tidak dapat hadir karena sakit.','He could not attend because he was sick'],
+['Toko itu buka dari pagi sampai malam.','The store is open from morning until night'],
+['Kami memerlukan persetujuan dari direktur.','We need approval from the director'],
+['Pengiriman tertunda karena masalah di bea cukai.','The delivery was delayed because of a customs problem'],
+['Dia sedang menulis proposal untuk klien baru.','She is writing a proposal for a new client'],
+['Tolong simpan kwitansinya sebagai bukti.','Please keep the receipt as proof'],
+['Kami akan menghubungi Anda setelah rapat selesai.','We will contact you after the meeting ends'],
+['Anggaran proyek ini sudah disetujui.','The budget for this project has been approved'],
+['Dia terlambat karena terjebak macet.','He was late because he was stuck in traffic'],
+['Teknisi itu sedang memeriksa panel listrik.','The technician is inspecting the electrical panel'],
+['Kami berencana membuka cabang baru tahun depan.','We plan to open a new branch next year'],
+['Apakah Anda sudah membaca pengumuman itu?','Have you read the announcement'],
+['Kursus bahasa Inggris itu berlangsung selama sepuluh minggu.','The English course lasts for ten weeks'],
+['Perusahaan itu memproduksi komponen elektronik.','The company manufactures electronic components'],
+['Tolong jangan lupa mematikan lampunya.','Please do not forget to turn off the lights'],
+['Kami menerima banyak lamaran bulan ini.','We received many applications this month'],
+['Dia berjanji akan mengirim kabar secepatnya.','He promised to send news as soon as possible'],
+['Jadwal pemeliharaan dipublikasikan setiap bulan.','The maintenance schedule is published every month'],
+['Pelanggan boleh menukar barang dalam tujuh hari.','Customers may exchange items within seven days'],
+['Dia sedang belajar untuk tes TOEIC.','She is studying for the TOEIC test'],
+['Ruang rapat itu sudah dipesan untuk besok.','The meeting room has been booked for tomorrow'],
+['Kami sangat senang bekerja sama dengan Anda.','We are very pleased to work with you'],
+['Para peserta akan menerima sertifikat.','The participants will receive a certificate'],
+['Tolong periksa kembali angka di laporan ini.','Please double check the figures in this report'],
+['Dia menjelaskan cara kerja mesin itu dengan jelas.','He explained how the machine works very clearly'],
+['Kami harus mengurangi biaya produksi.','We have to reduce production costs'],
+['Pabrik itu mempekerjakan lebih dari seratus orang.','The factory employs more than one hundred people'],
+['Mohon tunggu sebentar sementara saya memeriksanya.','Please wait a moment while I check it'],
+['Hasil ujiannya lebih baik dari yang diharapkan.','The test results were better than expected'],
+['Dia selalu datang lebih awal dari yang lain.','She always arrives earlier than the others'],
+['Semua tamu harus mendaftar di meja resepsionis.','All guests must register at the reception desk'],
+['Tolong kirim faktur itu ke bagian keuangan.','Please send the invoice to the finance department'],
+['Dia sedang berbicara dengan klien lewat telepon.','He is talking to a client on the phone'],
+['Kami akan mengadakan pelatihan minggu depan.','We will hold a training session next week'],
+['Mesin baru itu bekerja lebih cepat dari yang lama.','The new machine works faster than the old one'],
+['Saya sudah bekerja di sini selama dua tahun.','I have worked here for two years'],
+['Tolong ambil laporan itu dari meja saya.','Please get the report from my desk'],
+['Kami menunda rapat karena direktur sedang sakit.','We postponed the meeting because the director is sick'],
+['Pekerja itu harus memakai helm dan sepatu pengaman.','The workers must wear helmets and safety shoes'],
+['Bisakah Anda menjelaskan prosedur ini lagi?','Could you explain this procedure again'],
+['Dia meninggalkan pesan di meja resepsionis.','She left a message at the reception desk'],
+['Proyek itu akan selesai sebelum akhir tahun.','The project will be finished before the end of the year'],
+['Pelanggan kami puas dengan layanan barunya.','Our customers are satisfied with the new service'],
+['Kami sedang memeriksa masalah di jaringan.','We are checking the problem in the network'],
+['Tolong jangan membuka pintu itu tanpa izin.','Please do not open that door without permission'],
+['Dia mengirim lamarannya kemarin sore.','He sent his application yesterday afternoon'],
+['Laporan keuangan itu diserahkan kepada direktur.','The financial report was submitted to the director'],
+['Kami membutuhkan lebih banyak waktu untuk menguji alatnya.','We need more time to test the device'],
+['Penjualan turun karena harga bahan baku naik.','Sales dropped because raw material prices rose'],
+['Dia bertanggung jawab atas pemeliharaan seluruh peralatan.','She is responsible for maintaining all the equipment'],
+['Kami berharap dapat bekerja sama lagi tahun depan.','We hope to work together again next year'],
+['Tolong tandatangani dokumen ini sebelum Jumat.','Please sign this document before Friday'],
+['Gudang itu menyimpan ribuan suku cadang.','The warehouse stores thousands of spare parts'],
+['Dia menunggu di lobi sampai rapatnya selesai.','He waited in the lobby until the meeting ended'],
+['Semua keluhan akan ditangani dalam dua hari kerja.','All complaints will be handled within two working days']
 ];
 // Kalimat dari gambar (TOEIC Writing Q1-5): [gambar, kata1, kata2, contoh]
 const PIC=[
@@ -2931,6 +3148,61 @@ ph:[['go off','berbunyi (alarm)'],['backup pump','pompa cadangan'],['reduce the 
 ['What does Pak Budi tell Raka to do first?',['Call the manager','Start the backup pump','Close all valves','Go home'],1,'Nyalakan pompa cadangan.'],
 ['What finally solves the problem?',['Opening the second valve','Turning off the alarm','Waiting for the rain to stop','Replacing the sensor'],0,'Katup kedua dibuka.']]}
 );
+EPS.push(
+{t:'Ep 9 · Team Lunch',set:'🍜 🥤',sum:'Raka makan siang bersama tim di kantin dan belajar berbasa-basi dengan rekan kerja.',ln:[
+['w','Ms. Lee','Raka, come and join us. We saved you a seat.','Raka, ayo gabung. Kami sudah menyimpankan kursi untukmu.'],
+['m','Raka','Thank you. Is the chicken rice any good here?','Terima kasih. Apakah nasi ayam di sini enak?'],
+['m','Pak Budi','It\'s the best thing on the menu. I\'ve had it almost every day for three years.','Itu menu terbaik di sini. Saya memakannya hampir tiap hari selama tiga tahun.'],
+['w','Ms. Lee','So, Raka, how are you finding the internship so far?','Jadi, Raka, bagaimana magangmu sejauh ini?'],
+['m','Raka','It\'s challenging, but I\'m learning a lot. Everyone has been very helpful.','Menantang, tapi saya belajar banyak. Semua orang sangat membantu.'],
+['m','Pak Budi','You\'re doing fine. Just ask if you ever get stuck.','Kamu sudah bagus. Tanya saja kalau kamu buntu.'],
+['w','Ms. Lee','And don\'t forget, lunch is on me today, since it\'s your first month.','Dan jangan lupa, makan siang hari ini saya yang traktir, karena ini bulan pertamamu.']],
+ph:[['join us','bergabung dengan kami'],['so far','sejauh ini'],['get stuck','mentok / buntu'],['on me','saya yang bayar']],dic:3,qs:[
+['What does Ms. Lee do for Raka at the start?',['She saves him a seat.','She orders his food.','She shows him the menu.','She gives him a gift.'],0,'"We saved you a seat".'],
+['How long has Pak Budi eaten the chicken rice?',['For three months','For three weeks','For three years','For three days'],2,'"for three years".'],
+['How does Raka describe the internship?',['Boring and easy','Challenging but educational','Too short','Very expensive'],1,'Menantang tapi belajar banyak.'],
+['"Lunch is on me" means…',['Makan siang di atas meja','Saya yang membayar makan siang','Saya lapar','Makan siang dibatalkan'],1,'on me = saya traktir.']]},
+{t:'Ep 10 · Calibration Day',set:'🧪 📏',sum:'Raka mengkalibrasi sensor kekeruhan di kolam bersama Pak Budi.',ln:[
+['m','Pak Budi','Today we calibrate the turbidity sensor. It must be accurate before the rainy season.','Hari ini kita kalibrasi sensor kekeruhan. Harus akurat sebelum musim hujan.'],
+['m','Raka','What do we need to start?','Apa yang kita butuhkan untuk mulai?'],
+['m','Pak Budi','Two standard solutions, clean water, and the calibration sheet. First, rinse the probe.','Dua larutan standar, air bersih, dan lembar kalibrasi. Pertama, bilas probenya.'],
+['m','Raka','Should I put it in the low solution first?','Apakah saya masukkan ke larutan rendah dulu?'],
+['m','Pak Budi','Yes. Wait for the reading to stabilize, then write it down.','Ya. Tunggu bacaannya stabil, lalu catat.'],
+['m','Raka','The value is steady at ten units. It matches the label.','Nilainya stabil di sepuluh unit. Sesuai dengan label.'],
+['m','Pak Budi','Good. Now repeat with the high solution, and we\'ll save the settings.','Bagus. Sekarang ulangi dengan larutan tinggi, lalu kita simpan pengaturannya.']],
+ph:[['calibrate','mengkalibrasi'],['rinse','membilas'],['stabilize','menjadi stabil'],['match','sesuai']],dic:4,qs:[
+['Why must the sensor be calibrated now?',['It is new.','It must be accurate before the rainy season.','It was stolen.','The manager asked for a new color.'],1,'Sebelum musim hujan.'],
+['What is the first step?',['Write a report','Rinse the probe','Turn off the pump','Call the supplier'],1,'rinse the probe.'],
+['What should Raka do when the reading is stable?',['Restart the sensor','Write it down','Leave the site','Change the solution'],1,'write it down.'],
+['What will they do after the low solution?',['Go home','Repeat with the high solution','Buy new sensors','Clean the pond'],1,'Ulangi dengan larutan tinggi.']]},
+{t:'Ep 11 · The Presentation',set:'📊 🎤',sum:'Raka mempresentasikan hasil proyek sensornya di depan manajer pabrik.',ln:[
+['m','Raka','Good morning, everyone. Today I\'ll present the results of the water monitoring project.','Selamat pagi, semuanya. Hari ini saya akan memaparkan hasil proyek pemantauan air.'],
+['m','Raka','As you can see on this chart, the new sensors reduced reading errors by forty percent.','Seperti terlihat di grafik ini, sensor baru mengurangi kesalahan bacaan sebanyak empat puluh persen.'],
+['w','Ms. Lee','How long did the testing last?','Berapa lama pengujiannya berlangsung?'],
+['m','Raka','Six weeks, including two heavy rainstorms.','Enam minggu, termasuk dua kali hujan badai.'],
+['m','Manager','That\'s impressive. What about the cost of installing it at other ponds?','Itu mengesankan. Bagaimana dengan biaya memasangnya di kolam lain?'],
+['m','Raka','Each unit costs about two hundred dollars, and installation takes one day.','Tiap unit sekitar dua ratus dolar, dan pemasangan memakan satu hari.'],
+['m','Manager','Thank you, Raka. Please send me the full report by Friday.','Terima kasih, Raka. Tolong kirim laporan lengkapnya paling lambat Jumat.']],
+ph:[['present the results','memaparkan hasil'],['reduced by','berkurang sebanyak'],['impressive','mengesankan'],['by Friday','paling lambat Jumat']],dic:1,qs:[
+['What did the new sensors improve?',['Battery life','Reading errors','Water color','Pump speed'],1,'Kesalahan bacaan turun 40%.'],
+['How long did the testing last?',['Two weeks','Four weeks','Six weeks','Ten weeks'],2,'Six weeks.'],
+['How much does each unit cost?',['About ten dollars','About two hundred dollars','About two thousand dollars','It is free'],1,'two hundred dollars.'],
+['What does the manager ask Raka to do?',['Cancel the project','Send the full report by Friday','Buy more sensors','Present again tomorrow'],1,'Laporan paling lambat Jumat.']]},
+{t:'Ep 12 · Farewell Party',set:'🎉 🎂',sum:'Hari terakhir magang. Tim mengadakan perpisahan kecil untuk Raka.',ln:[
+['w','Ms. Lee','Everyone, may I have your attention? We have a small surprise for Raka.','Semuanya, boleh minta perhatian? Kami punya kejutan kecil untuk Raka.'],
+['m','Raka','Oh, wow. I didn\'t expect this.','Wah. Saya tidak menyangka ini.'],
+['m','Pak Budi','You worked hard these three months. This cake is from all of us.','Kamu bekerja keras tiga bulan ini. Kue ini dari kami semua.'],
+['m','Raka','Thank you so much. I learned more here than in any classroom.','Terima kasih banyak. Saya belajar lebih banyak di sini daripada di kelas mana pun.'],
+['w','Ms. Lee','We hope you\'ll come back after graduation. We always need good engineers.','Kami harap kamu kembali setelah lulus. Kami selalu butuh insinyur yang baik.'],
+['m','Raka','I\'d love to. I\'ll keep in touch, I promise.','Saya mau sekali. Saya akan tetap berhubungan, janji.'],
+['m','Pak Budi','Good luck on your TOEIC test, too. We\'re all rooting for you.','Semoga sukses juga di tes TOEIC-mu. Kami semua mendukungmu.']],
+ph:[['may I have your attention','boleh minta perhatian'],['I didn\'t expect this','saya tak menyangka'],['keep in touch','tetap berhubungan'],['rooting for you','mendukungmu']],dic:3,qs:[
+['What do the coworkers prepare for Raka?',['A surprise','A new laptop','A trip','A test'],0,'Kejutan kecil.'],
+['What does Raka say about his learning?',['He learned little.','He learned more than in a classroom.','He wants to quit.','He found it too easy.'],1,'More than in any classroom.'],
+['What does Ms. Lee hope Raka will do?',['Stay for a year','Come back after graduation','Start a company','Move abroad'],1,'Kembali setelah lulus.'],
+['"We\'re rooting for you" means…',['Kami menanam pohon','Kami mendukungmu','Kami menunggumu','Kami menegurmu'],1,'root for = mendukung.']]}
+);
+
 
 
 // ===== Tambahan warga & ruangan =====
@@ -3123,8 +3395,10 @@ Object.assign(L,{
  'sp-lab3':{t:'Lab Ucapan 3',sub:'huruf diam & tekanan kata',v:'speaking',c:'speak',b:()=>speakQs(PRON.slice(26,38),pick(SAY_SENT,2))},
  'sp-lab4':{t:'Lab Ucapan 4',sub:'kata teknik & kantor',v:'speaking',c:'speak',b:()=>speakQs(PRON.slice(38),pick(SAY_SENT,3))},
  'sp-read':{t:'Read Aloud',sub:'Format soal 1–2 TOEIC Speaking',v:'speaking',c:'speak',b:()=>speakQs([],pick(READA,3))},
- 'wr-order1':{t:'Susun Kalimat 1',sub:'8 kalimat kantor',v:'writing',c:'write',b:()=>orderQs(ORDER.slice(0,8))},
- 'wr-order2':{t:'Susun Kalimat 2',sub:'8 kalimat lanjutan',v:'writing',c:'write',b:()=>orderQs(ORDER.slice(8))},
+ 'wr-order1':{t:'Susun Kalimat 1',sub:'25 kalimat',v:'writing',c:'write',b:()=>orderQs(ORDER.slice(0,25))},
+ 'wr-order2':{t:'Susun Kalimat 2',sub:'25 kalimat',v:'writing',c:'write',b:()=>orderQs(ORDER.slice(25,50))},
+ 'wr-order3':{t:'Susun Kalimat 3',sub:'25 kalimat',v:'writing',c:'write',b:()=>orderQs(ORDER.slice(50,75))},
+ 'wr-order4':{t:'Susun Kalimat 4',sub:'25 kalimat',v:'writing',c:'write',b:()=>orderQs(ORDER.slice(75,100))},
  'task-pic':{t:'Kalimat dari Gambar',sub:'Soal 1–5 TOEIC Writing',v:'writing',task:'pic'},
  'task-email':{t:'Balas Email',sub:'Soal 6–7 · 10 menit',v:'writing',task:'email'},
  'task-essay':{t:'Esai Opini',sub:'Soal 8 · 300 kata',v:'writing',task:'essay'},
@@ -3139,9 +3413,9 @@ const GATES=[
 {n:'Gate E',nm:'Fondasi',f:'2026-12-21',to:'2027-01-10',g:'To be, simple present & past, pola AAA/ABB, 40 kata kantor, cara baca dasar.',k:['gr-1','gr-2','vb-aaa','vb-abb1','vb-reg','vc-office','vc-meet','sp-lab1','cn-1']},
 {n:'Gate D',nm:'Waktu & Kata Kerja',f:'2027-01-11',to:'2027-02-07',g:'Present perfect, future, continuous; pola ABC; listening Part 1–2.',k:['gr-3','gr-4','gr-5','gr-13','vb-abb2','vb-abc1','vb-abc2','vc-hr','ls-p1','ls-p2a','sp-lab2','cn-2','wr-order1']},
 {n:'Gate C',nm:'Bentuk Kata',f:'2027-02-08',to:'2027-03-07',g:'Pasif, word form, preposisi; Part 5 mulai digenjot; boss pertama.',k:['gr-6','gr-7','gr-8','gr-14','gr-15','vb-abc3','vb-aba','vc-fin','vc-mkt','rd-p5a','rd-p5b','ls-p2b','ls-p2c','rd-p5d','cn-3','cn-6','boss-1']},
-{n:'Gate B',nm:'Percakapan',f:'2027-03-08',to:'2027-04-04',g:'Kata sambung & relative pronoun; Part 3, 4, 6; read aloud.',k:['gr-9','gr-10','gr-17','gr-18','ls-p3','ls-p3b','ls-p4','ls-p4b','rd-p6','rd-p6b','cn-7','vc-ship','vc-travel','sp-read','cn-4','wr-order2','task-respond']},
-{n:'Gate A',nm:'Baca Cepat & Menulis',f:'2027-04-05',to:'2027-05-02',g:'Gerund/infinitive, perbandingan & if; Part 7; tulis email.',k:['gr-11','gr-12','gr-16','gr-19','gr-20','rd-p5c','rd-p5e','rd-p7a','rd-p7b','rd-p7c','cn-8','sp-lab4','vc-food','vc-tech','vc-health','sp-lab3','cn-5','task-pic','task-email']},
-{n:'Gate S',nm:'Simulasi',f:'2027-05-03',to:'2027-05-30',g:'Boss raid tiap minggu, review semua kosakata, opini & esai.',k:['boss-2','boss-3','vc-review','task-essay','task-opinion','rd-p7a','ls-p3','ls-p2d','rd-p5f']},
+{n:'Gate B',nm:'Percakapan',f:'2027-03-08',to:'2027-04-04',g:'Kata sambung & relative pronoun; Part 3, 4, 6; read aloud.',k:['gr-9','gr-10','gr-17','gr-18','ls-p3','ls-p3b','ls-p4','ls-p4b','rd-p6','rd-p6b','cn-7','vc-ship','vc-travel','sp-read','cn-4','wr-order2','wr-order3','task-respond']},
+{n:'Gate A',nm:'Baca Cepat & Menulis',f:'2027-04-05',to:'2027-05-02',g:'Gerund/infinitive, perbandingan & if; Part 7; tulis email.',k:['gr-11','gr-12','gr-16','gr-19','gr-20','rd-p5c','rd-p5e','rd-p7a','rd-p7b','rd-p7c','cn-8','cn-9','cn-10','cn-11','cn-12','sp-lab4','vc-food','vc-tech','vc-health','sp-lab3','cn-5','task-pic','task-email']},
+{n:'Gate S',nm:'Simulasi',f:'2027-05-03',to:'2027-05-30',g:'Boss raid tiap minggu, review semua kosakata, opini & esai.',k:['boss-2','boss-3','vc-review','task-essay','task-opinion','wr-order4','rd-p7a','ls-p3','ls-p2d','rd-p5f']},
 {n:'Final Raid',nm:'Hari H',f:'2027-05-31',to:'2027-06-27',g:'Pemanasan ringan, jaga streak, tidur cukup sebelum tes.',k:['boss-4','vc-review','sp-read','rd-p5c']}];
 const gateNow=()=>{const t=today();return GATES.findIndex(g=>t<=g.to)};
 function isDone(id){if(id.startsWith('vc-')&&id!=='vc-review'){const th=id.slice(3);return VW.filter(v=>v.th===th).every(v=>S.srs[v.id])}return !!S.done[id]}
@@ -3280,8 +3554,8 @@ const star=n=>`<div class="stars">${[1,2,3].map(i=>`<svg class="i ${i<=n?'on':''
 function card(id,extra){const l=L[id],d=S.done[id]||0,rec=id===nextUp();return `<button class="dun ${isDone(id)?'done':''}" data-go="${id}">${rec?'<span class="tag rec">REKOMENDASI</span>':l.task?'<span class="tag">TUGAS</span>':''}<b>${esc(l.t)}</b><span>${esc(extra||l.sub)}</span>${l.task?'':star(d)}</button>`}
 const mast=()=>Object.values(S.srs).filter(s=>s.b>=3).length;
 const pctStars=ids=>ids.reduce((a,i)=>a+(S.done[i]||0),0)/(ids.length*3);
-function attrs(){const V=Object.keys(VG),G=GRAM.map(g=>g.id),LS=Object.keys(L).filter(i=>i.startsWith('ls-')),RD=Object.keys(L).filter(i=>i.startsWith('rd-')),SP=['sp-lab1','sp-lab2','sp-lab3','sp-lab4','sp-read'],WR=['wr-order1','wr-order2'];
- return [['Vocab',mast()/VW.length],['V1·V2·V3',pctStars(V)],['Grammar',pctStars(G)],['Listening',pctStars(LS)],['Reading',pctStars(RD)],['Speaking',(pctStars(SP)*4+(S.done['task-respond']?1:0)+(S.done['task-opinion']?1:0))/6],['Writing',(pctStars(WR)*2+['task-pic','task-email','task-essay'].filter(i=>S.done[i]).length)/5]]}
+function attrs(){const V=Object.keys(VG),G=GRAM.map(g=>g.id),LS=Object.keys(L).filter(i=>i.startsWith('ls-')),RD=Object.keys(L).filter(i=>i.startsWith('rd-')),SP=['sp-lab1','sp-lab2','sp-lab3','sp-lab4','sp-read'],WR=['wr-order1','wr-order2','wr-order3','wr-order4'];
+ return [['Vocab',mast()/VW.length],['V1·V2·V3',pctStars(V)],['Grammar',pctStars(G)],['Listening',pctStars(LS)],['Reading',pctStars(RD)],['Speaking',(pctStars(SP)*4+(S.done['task-respond']?1:0)+(S.done['task-opinion']?1:0))/6],['Writing',(pctStars(WR)*4+['task-pic','task-email','task-essay'].filter(i=>S.done[i]).length)/7]]}
 function rHome(){
  const r=rankOf(S.xp),l=lvlOf(S.xp),a=lvlXp(l),b=lvlXp(l+1);
  $('#h-rank').textContent=r[0];$('#h-rankname').textContent='RANK '+r[0]+' · '+r[2].toUpperCase();$('#h-lvl').textContent='LEVEL '+l+' · '+S.xp+' XP total';
@@ -3313,7 +3587,7 @@ const BADGES=[['Langkah Pertama','Selesaikan 1 sesi',()=>S.sessions>=1],['Api Ke
 function badges(){BADGES.forEach(([n,,f])=>{if(!S.badges[n]&&f()){S.badges[n]=today();pend.push('LENCANA BARU: '+n);S.gems+=15}})}
 function rProf(){$('#pf-name').value=S.name;$('#pf-exam').value=S.examDate;$('#pf-goal').value=String(S.goal);$('#sh-fz').textContent=S.freeze;$('#pf-badges').innerHTML=BADGES.map(([n,d])=>`<div class="${S.badges[n]?'on':''}"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}
 function topBar(){heartTick();$('#st-streak').textContent=S.streak;$('#st-hearts').textContent=S.hearts;$('#st-gems').textContent=S.gems}
-const RV={beranda:rHome,conversation:rConv,peta:rMap,verb:rVerb,vocab:rVocab,grammar:()=>grid('#gr-grid',GRAM.map(g=>g.id)),listening:()=>grid('#ls-grid',['ls-p1','ls-p1b','ls-p2a','ls-p2b','ls-p2c','ls-p2d','ls-p3','ls-p3b','ls-p4','ls-p4b']),reading:()=>grid('#rd-grid',['rd-p5a','rd-p5b','rd-p5c','rd-p5d','rd-p5e','rd-p5f','rd-p6','rd-p6b','rd-p7a','rd-p7b','rd-p7c']),speaking:rSpeak,writing:()=>grid('#wr-grid',['wr-order1','wr-order2','task-pic','task-email','task-essay']),cinema:rCinema,boss:rBoss,profil:rProf};
+const RV={tryout:()=>window.rTry&&window.rTry(),beranda:rHome,conversation:rConv,peta:rMap,verb:rVerb,vocab:rVocab,grammar:()=>grid('#gr-grid',GRAM.map(g=>g.id)),listening:()=>grid('#ls-grid',['ls-p1','ls-p1b','ls-p2a','ls-p2b','ls-p2c','ls-p2d','ls-p3','ls-p3b','ls-p4','ls-p4b']),reading:()=>grid('#rd-grid',['rd-p5a','rd-p5b','rd-p5c','rd-p5d','rd-p5e','rd-p5f','rd-p6','rd-p6b','rd-p7a','rd-p7b','rd-p7c']),speaking:rSpeak,writing:()=>grid('#wr-grid',['wr-order1','wr-order2','wr-order3','wr-order4','task-pic','task-email','task-essay']),cinema:rCinema,boss:rBoss,profil:rProf};
 function cur(){const h=location.hash.slice(1);return RV[h]?h:'beranda'}
 function render(){topBar();const v=cur();$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));RV[v]()}
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
@@ -4560,6 +4834,7 @@ const S={
  writing:()=>W('hw1','#1a1a3a','#4a3a5a',star(26,80)+`<circle cx="520" cy="60" r="26" fill="#f4efd0"/><rect x="60" y="30" width="110" height="130" rx="4" fill="#12122a" stroke="#6a5038" stroke-width="6"/><path d="M115 30v130M60 95h110" stroke="#6a5038" stroke-width="3"/><rect y="150" width="640" height="50" fill="#3a2418"/><path d="M0 150h640" stroke="#6a4a30" stroke-width="4"/><g class="hvf"><path d="M230 120h190l10 30H220z" fill="#f2e3b8"/><path d="M246 128h150M244 136h120M242 144h140" stroke="#b49a68" stroke-width="2"/></g><g class="hvq"><path d="M470 140l70-86q4-6 10 0t-2 10l-64 82z" fill="#fff"/><path d="M540 52q10-8 14 2" stroke="#d9d9e0" stroke-width="3" fill="none"/></g><rect x="560" y="126" width="22" height="26" rx="4" fill="#2a2a4a"/><circle class="hvg" cx="300" cy="110" r="46" fill="#ffd36e" opacity=".14"/>`),
  cinema:()=>W('hc2','#2a0c18','#6a1a2a',`<path d="M0 0h110q-14 100-50 200H0zM640 0H530q14 100 50 200h60z" fill="#b0283c"/><path d="M110 0h20q-14 100-44 200H60q36-100 50-200zM530 0h-20q14 100 44 200h26q-36-100-50-200z" fill="#7a1a2e"/><rect x="190" y="40" width="260" height="120" rx="4" fill="#0e0e18"/><rect x="196" y="46" width="248" height="108" fill="#3a5aa0"/><g class="hvg"><path d="M196 120l60-40l50 30l50-50l88 40v54H196z" fill="#6a8ad0"/><circle cx="380" cy="76" r="14" fill="#ffe2b0"/></g><path d="M320 0l-110 40h220z" fill="#ffe2b0" opacity=".12"/><rect y="170" width="640" height="30" fill="#1a0810"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${40+i*104}" cy="186" r="6" fill="#ffd36e" class="hvg" style="animation-delay:-${i*.3}s"/>`).join('')}`),
  boss:()=>W('hb1','#2a0808','#a8341a',`<circle cx="470" cy="90" r="46" fill="#ffb050" opacity=".9"/><circle cx="470" cy="90" r="64" fill="#ffb050" opacity=".18" class="hvg"/>`+hill('#1a0808',150,16)+`<g fill="#0e0404"><rect x="250" y="70" width="140" height="100"/><rect x="236" y="50" width="30" height="120"/><rect x="374" y="50" width="30" height="120"/><path d="M232 50l19-30l19 30zM370 50l19-30l19 30z"/><rect x="298" y="40" width="44" height="40"/><path d="M294 40l28-26l28 26z"/></g><g fill="#ff9a3c" class="hvg"><rect x="312" y="52" width="10" height="16"/><rect x="246" y="82" width="10" height="14"/><rect x="384" y="82" width="10" height="14"/></g><path d="M-20 180q160-20 330-6t350-6v40h-680z" fill="#120404"/>`),
+ tryout:()=>W('hty','#1a1608','#5a4818',`<circle cx="320" cy="108" r="62" fill="#14110a" stroke="#c9a254" stroke-width="6"/><rect x="304" y="30" width="32" height="14" fill="#c9a254"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<path d="M320 56v8" stroke="#e6bf62" stroke-width="3" transform="rotate(${i*30} 320 108)"/>`).join('')}<path d="M320 108V72M320 108l22 12" stroke="#f0d792" stroke-width="5" stroke-linecap="round"/><circle cx="320" cy="108" r="6" fill="#f0d792"/><circle class="hvg" cx="320" cy="108" r="80" fill="#ffd36e" opacity=".12"/><rect y="170" width="640" height="30" fill="#3a2e10"/>`),
  profil:()=>W('hp1','#1a1608','#5a4818',`<g opacity=".4">${[0,1,2,3,4].map(i=>`<path d="M${i*140-20} 200V80a70 70 0 0 1 140 0v120z" fill="#2a2208"/>`).join('')}</g><path d="M290 150h60v14h-60zM304 120h32v30h-32z" fill="#c9a254"/><path d="M280 74h80q0 40-40 46q-40-6-40-46z" fill="#e6bf62"/><path d="M280 84q-22 0-22 20t26 18M360 84q22 0 22 20t-26 18" fill="none" stroke="#e6bf62" stroke-width="6"/><circle class="hvg" cx="320" cy="96" r="54" fill="#ffd36e" opacity=".15"/><rect y="170" width="640" height="30" fill="#3a2e10"/>`),
  peta:()=>W('hm1','#3a7ab0','#b8e0f0',`<g opacity=".7"><ellipse cx="130" cy="50" rx="70" ry="12" fill="#fff"/><ellipse cx="500" cy="36" rx="90" ry="12" fill="#fff"/></g><path d="M-10 130q80-20 160 0t160 0t160 0t160 0v70H-10z" fill="#2a6a9a"/><path d="M-10 160q80-16 160 0t160 0t160 0t160 0v40H-10z" fill="#1f5a88"/><path d="M80 130q20-40 56-34q26-6 44 34z" fill="#6fc97a"/><path d="M400 132q30-50 76-40q34 0 54 40z" fill="#6fc97a"/><path d="M450 96l10-24l10 24z" fill="#4aa860"/><g class="hvf"><path d="M270 150h80l-14 16h-52z" fill="#6a4a3a"/><path d="M310 150V104l34 38z" fill="#fff"/><rect x="309" y="100" width="3" height="52" fill="#4a3a2a"/></g>`)
 };
@@ -4609,14 +4884,190 @@ const AU=(()=>{
  const SCN=[ 'office','pond','office','plant','office','site','office','night' ];
  function cinema(e,i){
   const names=[...new Set(e.ln.map(l=>l[1]))].slice(0,3);
-  const bg=({0:'office',1:'pond',2:'office',3:'pond',4:'office',5:'site',6:'office',7:'night'})[i]||'office';
+  const bg=({0:'office',1:'pond',2:'office',3:'pond',4:'office',5:'site',6:'office',7:'night',8:'office',9:'pond',10:'office',11:'site'})[i]||'office';
   return `<div class="csn"><svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice">${BG[bg]}</svg></div>${bg==='night'?'<div class="rain"></div><div class="pulse"></div>':''}<div class="cast">${names.map(n=>who(n,'',true)).join('')}</div>`;
  }
  return {stage,off,on,talk,cinema,who,LK};
 })();
 window.AU=AU;
 
+
+/* ===== TY: Tryout — simulasi TOEIC ber-timer (soal orisinal bergaya TOEIC, bukan salinan soal ETS) ===== */
+const TYP5=[
+['The marketing team will present its ___ proposal at tomorrow\'s meeting.',['final','finally','finalize','finality'],0,'Sebelum noun → adjective.'],
+['Customers are advised to keep their receipts ___ they need to return an item.',['in case','as well as','even though','in spite of'],0,'in case + klausa.'],
+['All invoices must be submitted ___ the end of the month.',['by','at','on','during'],0,'Batas waktu → by.'],
+['Mr. Tanaka, ___ designed the new logo, will join us for lunch.',['who','whom','which','whose'],0,'Pelaku (orang) sebagai subjek → who.'],
+['The cafeteria is now ___ than it was before the renovation.',['spacious','more spacious','most spacious','spaciously'],1,'than → comparative.'],
+['Ms. Okafor was ___ for her excellent customer service.',['recognize','recognized','recognizing','recognition'],1,'was + V3 (pasif).'],
+['Neither the manager nor the assistants ___ available this afternoon.',['is','are','was being','has been'],1,'Subjek terdekat plural → are.'],
+['The shipment was delayed ___ heavy snow in the region.',['because of','because','although','so that'],0,'Diikuti noun phrase → because of.'],
+['Please contact the help desk ___ you experience any technical problems.',['if','unless','whether','otherwise'],0,'Syarat → if.'],
+['The new software is ___ easier to use than the old version.',['much','very','more','too'],0,'much + comparative.'],
+['Employees who work overtime are entitled to ___ compensation.',['addition','additional','additionally','add'],1,'Sebelum noun → adjective.'],
+['The conference room can ___ up to fifty people.',['accommodate','accommodation','accommodating','accommodated'],0,'Modal can + V1.'],
+['We are pleased to ___ that your application has been approved.',['inform','information','informative','informing'],0,'to + V1.'],
+['Ms. Lim has worked at the company ___ 2018.',['since','for','during','while'],0,'Titik waktu awal → since.'],
+['The budget report is expected to be ___ by Friday.',['complete','completed','completing','completely'],1,'be + V3.'],
+['___ the heavy traffic, the guests arrived on time.',['Despite','Although','However','Because'],0,'Despite + noun phrase.'],
+['The company offers a ___ range of products for small businesses.',['wide','widely','widen','width'],0,'Sebelum noun → adjective.'],
+['Our technicians are trained to repair the machines ___.',['quickly','quick','quickness','quicken'],0,'Menerangkan verb → adverb.'],
+['If the supplier ___ the order today, we will receive it on Monday.',['ships','shipped','will ship','shipping'],0,'If-clause present → simple present.'],
+['Each of the departments ___ its own budget.',['has','have','are having','having'],0,'Each + singular verb.'],
+['The manager asked the staff ___ the new safety rules carefully.',['to read','reading','read','reads'],0,'ask + object + to V1.'],
+['The ___ of the new branch has been postponed until spring.',['open','opening','opened','openly'],1,'the + noun.'],
+['Mr. Silva is responsible ___ training new employees.',['for','to','of','with'],0,'responsible for.'],
+['Ticket holders may enter the hall ___ the doors open at 6:00.',['once','during','unless','despite'],0,'Setelah/begitu → once + klausa.'],
+['The printer is out of paper, so please ___ it before you leave.',['refill','refilling','refilled','refills'],0,'Perintah → V1.'],
+['The ___ report showed a steady increase in sales.',['quarter','quarterly','quarterlies','quartering'],1,'Sebelum noun → adjective.'],
+['By the time the director arrived, the meeting ___.',['had started','has started','starts','is starting'],0,'Sebelum waktu lampau lain → past perfect.'],
+['All applicants must provide two letters of ___.',['recommend','recommended','recommending','recommendation'],3,'Setelah of → noun.'],
+['The training session will be held ___ the main office.',['in','on','by','since'],0,'Tempat tertutup → in.'],
+['This is the building ___ our company will move next year.',['where','who','whose','what'],0,'Tempat → where.']
+];
+(function(){
+ let T=null;
+ const $q=s=>document.querySelector(s);
+ const MODES={
+  mini:{n:'Mini Tryout',d:'Listening + Reading, 50 soal',m:30,sub:'±30 menit · 50 soal',build:()=>[...p1Qs(shuf(P1).slice(0,2)).map(q=>tg(q,'P1')),...p2Qs(shuf(P2).slice(0,6)).map(q=>tg(q,'P2')),...convQs(shuf(P3).slice(0,3)).map(q=>tg(q,'P3')),...convQs(shuf(P4).slice(0,3)).map(q=>tg(q,'P4')),...p5(11),...passQs(shuf(P6).slice(0,1)).map(q=>tg(q,'P6')),...passQs(shuf(P7).slice(0,3)).map(q=>tg(q,'P7'))]},
+  lis:{n:'Listening Mini',d:'Part 1–4, ±26 soal',m:14,sub:'±14 menit · Part 1–4',build:()=>[...p1Qs(shuf(P1).slice(0,3)).map(q=>tg(q,'P1')),...p2Qs(shuf(P2).slice(0,8)).map(q=>tg(q,'P2')),...convQs(shuf(P3).slice(0,3)).map(q=>tg(q,'P3')),...convQs(shuf(P4).slice(0,3)).map(q=>tg(q,'P4'))]},
+  rea:{n:'Reading Sprint',d:'Part 5–7, ±31 soal',m:18,sub:'±18 menit · Part 5–7',build:()=>[...p5(14),...passQs(shuf(P6).slice(0,2)).map(q=>tg(q,'P6')),...passQs(shuf(P7).slice(0,3)).map(q=>tg(q,'P7'))]}
+ };
+ function tg(q,p){q.part=p;return q}
+ function p5(n){return shuf([...P5,...TYP5]).slice(0,n).map(x=>tg(mc(x[0],x[1],x[2],x[3]),'P5'))}
+ const PN={P1:'Part 1 · Foto',P2:'Part 2 · Tanya-Jawab',P3:'Part 3 · Percakapan',P4:'Part 4 · Monolog',P5:'Part 5 · Kalimat Rumpang',P6:'Part 6 · Teks Rumpang',P7:'Part 7 · Bacaan'};
+ function ensure(){
+  if($q('#ty'))return;
+  const d=document.createElement('div');d.id='ty';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML=`<div class="gmh"><button class="x" id="ty-x" aria-label="Keluar"><svg class="i" style="width:26px;height:26px"><use href="#i-x"/></svg></button><div class="gmbar"><i id="ty-bar"></i></div></div><div class="gmt"><span id="ty-title">TRYOUT</span><span class="tmr" id="ty-tm">0:00</span></div><div class="gmb"><div id="ty-st"></div></div><div class="gmf" id="ty-ft"></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b)return;
+   if(b.id==='ty-x')return quit();
+   if(!T)return;
+   if(b.dataset.o!=null&&!T.done){T.ans[T.i]=+b.dataset.o;paintQ();return}
+   if(b.dataset.n!=null){go(+b.dataset.n);return}
+   if(b.dataset.a==='play'){playQ(1);return}
+   if(b.dataset.a==='slow'){playQ(.7);return}
+   if(b.dataset.a==='prev'){go(T.i-1);return}
+   if(b.dataset.a==='next'){go(T.i+1);return}
+   if(b.dataset.a==='fin'){tryFinish();return}
+   if(b.dataset.a==='again'){start(T.mode);return}
+   if(b.dataset.a==='menu'){close();return}
+  });
+ }
+ function playQ(r){const q=T&&T.qs[T.i];if(!q||!q.say)return;let parts=typeof q.say==='string'?[{s:'w',t:q.say}]:q.say;if(q.hide&&!q.big)parts=[{s:'m',t:'Look at the picture.'},...parts];say(parts,r)}
+ function start(mode){
+  ensure();const M=MODES[mode];let qs=M.build().filter(Boolean);
+  T={mode,M,qs,ans:qs.map(()=>null),i:0,end:Date.now()+M.m*60e3,done:false,t0:Date.now(),played:{}};
+  const o=$q('#ty');o.hidden=false;document.body.classList.add('lock');$q('#ty-title').textContent=M.n.toUpperCase();
+  clearInterval(T.tm);T.tm=setInterval(tick,500);tick();paintQ();
+ }
+ function tick(){if(!T||T.done)return;const s=Math.max(0,Math.round((T.end-Date.now())/1000));const e=$q('#ty-tm');e.textContent=Math.floor(s/60)+':'+pad(s%60);e.classList.toggle('lo',s<=60);if(!s){toast('Waktu habis!');finish()}}
+ function go(n){if(!T||T.done||n<0||n>=T.qs.length)return;stopSpeak();T.i=n;paintQ()}
+ function paintQ(){
+  const q=T.qs[T.i],st=$q('#ty-st');let h='';
+  $q('#ty-bar').style.width=(T.ans.filter(a=>a!=null).length/T.qs.length*100)+'%';
+  if(q.passage)h+=`<div class="pass">${q.passage}</div>`;
+  if(q.scene)h+=`<div class="pic" role="img" aria-label="Gambar soal">${q.scene}</div>`;
+  h+=`<p class="qk"><span class="ptag">${q.part}</span>${T.i+1} / ${T.qs.length}</p>`;
+  if(q.say)h+=`<div class="aud"><button class="${q.hide||q.big?'big-play':'btn sm ghost'}" data-a="play" aria-label="Putar audio">${ic('play')}${q.hide||q.big?'':'Dengar'}</button><button class="btn sm ghost" data-a="slow">${ic('turtle')}Pelan</button></div>`;
+  if(q.say&&window.AU&&(q.hide||q.big||q.auto))h+=AU.stage(q);
+  h+=`<h3 class="qt">${q.q||''}</h3><div class="opts">${q.opts.map((o,i)=>`<button class="opt ${T.ans[T.i]===i?'sel':''}" data-o="${i}"><kbd>${'ABCD'[i]}</kbd><span>${q.hide?'':esc(o)}</span></button>`).join('')}</div>`;
+  h+=`<div class="tnav">${T.qs.map((x,i)=>`<button data-n="${i}" class="${T.ans[i]!=null?'dn':''} ${i===T.i?'cu':''}" aria-label="Soal ${i+1}">${i+1}</button>`).join('')}</div>`;
+  st.innerHTML=h;
+  $q('#ty-ft').innerHTML=`<div class="tf"><button class="btn ghost" data-a="prev" ${T.i?'':'disabled'}>Sebelumnya</button>${T.i<T.qs.length-1?`<button class="btn" data-a="next">Berikutnya</button>`:`<button class="btn" data-a="fin">Selesai</button>`}</div>`;
+  if(q.say&&(q.hide||q.auto)&&!T.played[T.i]){T.played[T.i]=1;setTimeout(()=>{if(T&&T.qs[T.i]===q)playQ(1)},250)}
+ }
+ function tryFinish(){const left=T.ans.filter(a=>a==null).length;if(left&&!confirm(left+' soal belum dijawab. Selesaikan sekarang?'))return;finish()}
+ function finish(){
+  if(!T||T.done)return;T.done=true;clearInterval(T.tm);stopSpeak();
+  const per={};T.qs.forEach((q,i)=>{const p=per[q.part]=per[q.part]||{n:0,c:0};p.n++;if(T.ans[i]===q.a)p.c++});
+  const tot=T.qs.length,cor=T.qs.filter((q,i)=>T.ans[i]===q.a).length,pct=Math.round(cor/tot*100);
+  const grp=ks=>{let n=0,c=0;ks.forEach(k=>{if(per[k]){n+=per[k].n;c+=per[k].c}});return n?c/n:null};
+  const L=grp(['P1','P2','P3','P4']),R=grp(['P5','P6','P7']),sc=a=>Math.round((5+490*a)/5)*5;
+  let est='';if(L!=null&&R!=null)est=`${sc(L)+sc(R)}`;else if(L!=null)est=`${sc(L)} (Listening saja, skala 5–495)`;else est=`${sc(R)} (Reading saja, skala 5–495)`;
+  const xp=Math.round(cor*4+(pct>=80?30:pct>=60?15:0));addXp(xp);quest('lessons');
+  S.ty=S.ty||[];S.ty.unshift({d:today(),m:T.mode,p:pct,c:cor,n:tot,s:est,sec:Math.round((Date.now()-T.t0)/1000)});S.ty=S.ty.slice(0,10);save();
+  const wrong=T.qs.map((q,i)=>[q,i]).filter(([q,i])=>T.ans[i]!==q.a);
+  $q('#ty-bar').style.width='100%';$q('#ty-tm').textContent='SELESAI';$q('#ty-tm').classList.remove('lo');
+  $q('#ty-st').innerHTML=`<div class="tyres"><div class="panel"><p class="qk">${esc(T.M.n)} · hasil</p><div class="big">${pct}%</div><p>${cor} dari ${tot} benar · +${xp} XP</p><p class="note">Perkiraan kasar skor skala TOEIC: <b>${est}</b>. Ini bukan skor resmi — soal di sini orisinal dan lebih singkat dari tes asli.</p></div>
+  <div class="panel"><table><tr><th>PART</th><th>BENAR</th><th>AKURASI</th></tr>${Object.keys(PN).filter(k=>per[k]).map(k=>`<tr><td>${PN[k]}</td><td>${per[k].c} / ${per[k].n}</td><td>${Math.round(per[k].c/per[k].n*100)}%</td></tr>`).join('')}</table></div>
+  <p class="qk">Pembahasan soal yang salah / kosong (${wrong.length})</p>${wrong.length?wrong.map(([q,i])=>`<div class="rv"><span><span class="ptag">${q.part}</span>Soal ${i+1}${q.scene?' '+q.scene:''}</span><span>${q.q||''}</span><span>Jawabanmu: <b class="r">${T.ans[i]==null?'(kosong)':esc(q.opts[T.ans[i]])}</b></span><span>Benar: <b class="g">${esc(q.opts[q.a])}</b></span>${q.ex?`<span class="note">${q.ex}</span>`:''}</div>`).join(''):'<div class="panel">Semua benar. Mantap!</div>'}</div>`;
+  $q('#ty-ft').innerHTML=`<div class="tf"><button class="btn ghost" data-a="menu">Tutup</button><button class="btn" data-a="again">Ulangi (soal baru)</button></div>`;
+ }
+ function quit(){if(T&&!T.done&&!confirm('Keluar dari tryout? Progres tryout ini tidak disimpan.'))return;close()}
+ function close(){if(T){clearInterval(T.tm);T=null}try{stopSpeak()}catch(e){}const o=$q('#ty');if(o)o.hidden=true;document.body.classList.remove('lock');try{render()}catch(e){}}
+ const MN={mini:'Mini Tryout',lis:'Listening Mini',rea:'Reading Sprint'};
+ window.rTry=function(){
+  const g=$q('#ty-grid');if(!g)return;
+  g.innerHTML=Object.keys(MODES).map(k=>`<button class="dun" data-ty="${k}"><span class="tag">TRYOUT</span><b>${MODES[k].n}</b><span>${MODES[k].sub}</span><span class="note">${MODES[k].d}</span></button>`).join('');
+  g.onclick=e=>{const b=e.target.closest('[data-ty]');if(b)start(b.dataset.ty)};
+  const h=(S.ty||[]);$q('#ty-hist').innerHTML=h.length?h.map(x=>`<tr><td>${x.d}</td><td>${MN[x.m]||x.m}</td><td>${x.c}/${x.n}</td><td>${x.p}%</td><td>${esc(String(x.s))}</td></tr>`).join(''):'<tr><td colspan="5" class="note">Belum ada tryout. Coba satu dulu!</td></tr>';
+ };
+ window.TY={start,close};
+})();
+
 }
+
+
+/* ===== BH: ilustrasi Beranda (pulau blok melayang, kartu fitur, bukit) — semua gambar orisinal ===== */
+(function(){
+ const R=(x,y,w,h,f,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${o?` opacity="${o}"`:''}/>`;
+ const hs=(a,b)=>{const v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v)};
+ function tree(x,y,k){const s=k||1;return R(x-6*s,y-40*s,12*s,40*s,'#6b4a2b')+R(x-32*s,y-72*s,64*s,36*s,'#3f8f3a')+R(x-24*s,y-96*s,48*s,26*s,'#4ea845')+R(x-13*s,y-112*s,26*s,18*s,'#62bf55')+R(x-32*s,y-44*s,64*s,8*s,'#2f7a30',.6)}
+ function cube(x,y,s){return R(x,y,s,s,'#fff')+R(x,y+s*.72,s,s*.28,'#e3ebf0')+R(x+s*.62,y,s*.38,s,'#f1f5f8',.8)}
+ function island(){
+  let o=`<svg viewBox="0 0 520 450" aria-hidden="true"><circle cx="130" cy="125" r="88" fill="#ffe6bf" opacity=".85"/>`;
+  o+=`<g class="cld">${cube(396,64,54)}${cube(436,92,40)}${cube(360,98,34)}</g><g class="cld b">${cube(8,176,44)}${cube(40,196,30)}</g>`;
+  o+=`<path class="bird" d="M168 46q8-9 16 0q8-9 16 0" fill="none" stroke="#5a6b63" stroke-width="2.5" stroke-linecap="round"/>`;
+  o+=`<g class="isl">`;
+  const L=[[200,36,62,458],[236,34,82,438],[270,34,106,414],[304,32,132,388],[336,30,160,360],[366,26,190,330],[392,22,220,300]];
+  L.forEach(([y,h,x0,x1],li)=>{o+=R(x0,y,x1-x0,h,'#8b5e3c');for(let x=x0;x<x1;x+=18)for(let yy=y;yy<y+h;yy+=17){const r=hs(x+li,yy);if(r>.72)o+=R(x,yy,18,17,r>.9?'#8f9293':'#774d30');else if(r<.2)o+=R(x,yy,18,17,'#a26f47')}o+=R(x0,y+h-5,x1-x0,5,'#6a4429',.55)});
+  o+=R(56,172,408,28,'#6cbb47')+R(56,172,408,6,'#93d966')+R(56,192,408,8,'#4f9a35');
+  for(let x=70;x<456;x+=26){const d=6+Math.floor(hs(x,3)*14);o+=R(x,200,12,d,'#5aa83e')}
+  o+=R(262,178,104,11,'#7cc8ec')+R(262,178,104,3,'#b9e6f8');
+  o+=R(318,196,44,236,'#7cc8ec')+R(318,196,10,236,'#58b2dc',.55);
+  o+=`<path class="wf" d="M332 200V430M344 200V430M356 200V430" stroke="#eaf9ff" stroke-width="4" fill="none" opacity=".9"/>`;
+  o+=`<ellipse cx="340" cy="436" rx="56" ry="11" fill="#fff" opacity=".65"/>`;
+  // kabin
+  o+=R(150,150,112,24,'#8f918f')+R(150,150,112,5,'#aab0ad');for(let x=150;x<262;x+=16)o+=R(x,158,8,6,'#777a78');
+  o+=R(156,96,100,56,'#b27a43');for(let y=106;y<150;y+=11)o+=`<path d="M156 ${y}H256" stroke="#8d5b2f" stroke-width="2"/>`;
+  o+=R(156,96,8,56,'#8d5b2f')+R(248,96,8,56,'#8d5b2f');
+  o+=R(142,76,128,16,'#7a3b2e')+R(152,60,108,16,'#8c4636')+R(164,46,84,16,'#7a3b2e')+R(180,34,52,14,'#8c4636')+R(142,90,128,5,'#5a281f');
+  o+=R(232,28,18,46,'#8a8a8a')+R(230,24,22,6,'#6f6f6f');
+  o+=`<g class="win">${R(168,108,24,26,'#ffd36e')}${R(224,108,24,26,'#ffd36e')}</g>`;
+  o+=`<path d="M180 108v26M168 121h24M236 108v26M224 121h24" stroke="#6b4423" stroke-width="3"/>`;
+  o+=R(198,116,22,36,'#6b4423')+R(214,134,3,3,'#ffd36e');
+  // lentera & pohon
+  o+=R(286,128,5,46,'#5a4630')+R(280,112,17,17,'#2f2a22')+`<g class="win">${R(283,115,11,11,'#ffd36e')}</g>`+R(280,108,17,5,'#5a4630');
+  o+=tree(92,176,1)+tree(436,176,1.05)+tree(392,176,.62);
+  o+=R(110,168,10,8,'#c0392b')+R(126,170,8,6,'#f4c542')+R(404,168,8,8,'#fff');
+  o+=`</g>`;
+  o+=R(26,318,36,36,'#8b5e3c')+R(26,318,36,10,'#6cbb47')+R(470,300,30,30,'#8b5e3c')+R(470,300,30,9,'#6cbb47');
+  return o+`</svg>`;
+ }
+ const sky=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="400" fill="url(#${id})"/>`;
+ const th1=()=>sky('bt1','#33275c','#f2a35e')+`<circle cx="210" cy="110" r="34" fill="#ffd9a0"/>`+[[20,250,70,70],[110,270,60,50],[200,255,80,65]].map(([x,y,w,h])=>R(x,y,w,h,'#4a3a68')+`<path d="M${x-8} ${y}l${w/2+8} -34l${w/2+8} 34z" fill="#8a4a5a"/>`+R(x+w/2-8,y+h*.35,16,18,'#ffd36e')).join('')+R(0,320,300,80,'#241c3c')+`<path d="M0 350q150-30 300 0v50H0z" fill="#181230"/>`;
+ const th2=()=>sky('bt2','#9fd3f0','#e8f6ea')+`<path d="M-10 250q90-70 180-20t150-30v200H-10z" fill="#7fb36a"/><path d="M-10 300q120-50 220-10t120-20v130H-10z" fill="#5aa043"/>`+tree(60,300,.6)+tree(250,290,.55)+`<path d="M60 330q90-30 180 0l-10 34q-80-26-160 0z" fill="#f3ead2"/><path d="M150 322v46" stroke="#b49a68" stroke-width="3"/><circle cx="150" cy="300" r="34" fill="#fff6c8" opacity=".55"/>`;
+ const th3=()=>sky('bt3','#ffe8b8','#f5b97a')+`<circle cx="150" cy="170" r="74" fill="#fff" stroke="#1f3d2b" stroke-width="8"/>`+R(138,80,24,16,'#1f3d2b')+Array.from({length:12},(_,i)=>`<path d="M150 ${104}v8" stroke="#1f3d2b" stroke-width="4" transform="rotate(${i*30} 150 170)"/>`).join('')+`<path d="M150 170V124M150 170l30 16" stroke="#d9644a" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="170" r="7" fill="#1f3d2b"/>`+R(60,270,180,90,'#fff')+[284,304,324].map(y=>R(80,y,90,6,'#c9d6c0')+`<path d="M190 ${y+4}l6 6l12-14" stroke="#4caf50" stroke-width="5" fill="none"/>`).join('');
+ function hills(){
+  let o=`<defs><linearGradient id="bhs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8f1"/><stop offset="1" stop-color="#cfe7d2"/></linearGradient></defs><rect width="1000" height="300" fill="url(#bhs)"/>`;
+  o+=`<path d="M0 200l90-70 80 50 110-90 110 80 90-60 120 90 110-60 120 70 170-50v230H0z" fill="#b6d3ae"/>`;
+  o+=`<path d="M0 230q150-50 300-10t300-10 400 10v80H0z" fill="#86bb6e"/><path d="M0 262q200-40 400-8t350-4 250 10v40H0z" fill="#5aa043"/>`;
+  [[70,262],[150,268],[860,260],[930,266],[640,272]].forEach(([x,y],i)=>{o+=R(x-4,y-28,8,28,'#6b4a2b')+R(x-22,y-58,44,32,'#3f8f3a')+R(x-14,y-76,28,22,'#4ea845')});
+  o+=R(795,200,34,70,'#e8dcc0')+`<path d="M786 200l26-30l26 30z" fill="#8c4636"/><path d="M812 190l-58 -44M812 190l58 -44M812 190l-44 56M812 190l44 -56" stroke="#8a6a44" stroke-width="5"/>`;
+  return `<svg class="hl" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${o}</svg>`;
+ }
+ function paint(){
+  const a=document.getElementById('bh-art');if(a)a.innerHTML=island()+'<div class="chip2"><i></i>Quest hari ini siap</div>';
+  [['bh-t1',th1],['bh-t2',th2],['bh-t3',th3]].forEach(([id,f])=>{const e=document.getElementById(id);if(e)e.innerHTML=`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${f()}</svg>`});
+  const c=document.getElementById('bh-hills');if(c)c.innerHTML=hills();
+  const g=document.getElementById('bh-go2');if(g)g.addEventListener('click',()=>{const b=document.getElementById('h-go');if(b)b.click()});
+ }
+ paint();
+})();
+
 
 </script>
 </body>
