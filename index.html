@@ -23,6 +23,146 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-3px}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* ===== GM: game animasi V1·V2·V3 & Grammar ===== */
+#gm{position:fixed;inset:0;z-index:56;display:flex;flex-direction:column;background:radial-gradient(1200px 600px at 50% -10%,#241a0b 0,#0a0a0b 60%)}
+#gm[hidden]{display:none!important}
+.gmh{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:960px;width:100%;margin:0 auto}
+.gmh .x{background:none;border:0;color:var(--ink2);cursor:pointer;padding:4px;display:grid;place-items:center}
+.gmbar{flex:1;height:14px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.gmbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8b6627,#f0d792);transition:width .4s}
+.gmt{display:flex;justify-content:space-between;max-width:960px;width:100%;margin:0 auto;padding:0 18px;font-family:var(--ui);letter-spacing:.1em;font-size:13px;color:var(--gold)}
+.gmb{flex:1;overflow:auto;display:grid;align-items:center;padding:10px 14px}
+#gm-st{width:min(960px,100%);margin:0 auto;display:grid;gap:14px}
+.gmf{border-top:1px solid var(--line);background:rgba(10,10,11,.92);padding:12px 16px;min-height:78px}
+.gmfi{max-width:960px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.gmfi .fb{flex:1;min-width:220px;font-size:17px;line-height:1.4}
+.gmfi .fb b.hd{font-family:var(--ui);letter-spacing:.06em;display:block}
+.gmfi .fb.ok b.hd{color:#7be0a0}.gmfi .fb.no b.hd{color:#ff8b78}
+.gmfi .fb b:not(.hd){color:var(--gold)}
+/* panggung */
+.stg{position:relative;border-radius:22px;border:1px solid var(--line2);overflow:hidden;min-height:330px;background:linear-gradient(#1b2a52 0,#2d3f78 55%,#3a2c52 56%,#241c33 100%);box-shadow:0 20px 60px -30px #000}
+.stg::before{content:"";position:absolute;inset:0;background:radial-gradient(2px 2px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 70% 12%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 30%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 88% 34%,#fff8 50%,transparent 51%);pointer-events:none}
+.stg.warm{background:linear-gradient(#2a1a3a 0,#6a3a52 50%,#e0925a 55%,#3a2330 56%,#241520 100%)}
+.stg.day{background:linear-gradient(#6fb6e8 0,#b6e0f5 55%,#7bbf7a 56%,#4e9a60 100%)}
+.stg.day::before{display:none}
+/* karakter */
+.ch{display:inline-block;width:var(--w,92px);position:relative}
+.ch svg{width:100%;height:auto;display:block;overflow:visible}
+.ch .bdy{animation:gmBob 2.6s ease-in-out infinite;transform-origin:50px 132px}
+.ch .eye{animation:gmBlink 4.2s infinite;transform-origin:center;transform-box:fill-box}
+.ch .ar{transform-origin:50% 12%;transform-box:fill-box}
+.ch.wave .ar2{animation:gmWave .7s ease-in-out infinite alternate;transform-origin:50% 8%;transform-box:fill-box}
+.ch.cheer .bdy{animation:gmJump .55s ease-out 3}
+.ch.cheer .ar{animation:gmUp .4s ease-out forwards}
+.ch.sad .bdy{animation:gmShake .5s ease-in-out 2}
+.ch .nm{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);font-family:var(--ui);font-size:11px;letter-spacing:.12em;color:#fff;opacity:.85;white-space:nowrap}
+@keyframes gmBob{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(1.015)}}
+@keyframes gmBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes gmJump{0%{transform:translateY(0)}40%{transform:translateY(-26px) scale(1.05,.97)}100%{transform:translateY(0)}}
+@keyframes gmShake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-7px) rotate(-4deg)}75%{transform:translateX(7px) rotate(4deg)}}
+@keyframes gmWave{from{transform:rotate(-18deg)}to{transform:rotate(26deg)}}
+@keyframes gmUp{to{transform:rotate(180deg)}}
+/* kartu pertanyaan */
+.gq{padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:var(--panel);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.gq .clue{font-family:var(--ui);letter-spacing:.1em;font-size:12px;padding:5px 12px;border-radius:99px;background:var(--gold);color:#1a1200;font-weight:700}
+.gq .big{font-family:var(--ui);font-weight:700;font-size:clamp(26px,5vw,40px);letter-spacing:.04em}
+.gq .ar{color:var(--ink2);font-size:17px}
+.gq button.mini{flex:none}
+/* gerbang */
+.gts{position:absolute;left:0;right:0;top:20px;display:flex;justify-content:space-around;padding:0 8px}
+.gt3{width:min(28%,170px);border:0;background:none;cursor:pointer;color:#fff;text-align:center;padding:0;font:inherit}
+.gt3 .arc{position:relative;height:150px;border-radius:90px 90px 14px 14px;background:radial-gradient(closest-side at 50% 60%,var(--c1) 0,var(--c2) 70%,#0008 100%);border:5px solid var(--c1);box-shadow:0 0 28px -4px var(--c1),inset 0 0 30px #0009;overflow:hidden;transition:transform .2s}
+.gt3 .arc::after{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent,#fff5,transparent 30%);animation:gmSpin 4s linear infinite}
+.gt3:hover .arc,.gt3:focus-visible .arc{transform:translateY(-4px)}
+.gt3 .wd2{display:block;margin-top:8px;font-family:var(--ui);font-weight:700;font-size:clamp(17px,3.4vw,26px);letter-spacing:.05em}
+.gt3 .tg{font-size:11px;letter-spacing:.14em;font-family:var(--ui);opacity:.85}
+.gt3.ok .arc{animation:gmFlash .7s}
+.gt3.no .arc{animation:gmShake .5s;border-color:#ff6a55}
+@keyframes gmSpin{to{transform:rotate(360deg)}}
+@keyframes gmFlash{0%,100%{filter:none}40%{filter:brightness(2.4) saturate(1.5)}}
+.pl{position:absolute;left:50%;bottom:8px;margin-left:-46px;transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .35s;transform:translate(var(--tx,0),var(--ty,0))}
+.pl.zap{opacity:0;transform:translate(var(--tx,0),var(--ty,0)) scale(.2) rotate(200deg)}
+.spk{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;animation:gmSpk .75s ease-out forwards}
+@keyframes gmSpk{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+/* monster */
+.mns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px;position:absolute;left:0;right:0;bottom:0}
+.mn{border:0;background:none;cursor:pointer;color:#fff;font:inherit;text-align:center;padding:0}
+.mn svg{width:100%;max-width:130px;height:auto;transition:transform .2s}
+.mn:hover svg{transform:translateY(-4px)}
+.mn .mt{display:block;font-family:var(--ui);font-weight:700;letter-spacing:.1em;font-size:15px}
+.mn .ms{display:block;font-size:12px;opacity:.8;line-height:1.2}
+.mn .mo{transition:transform .2s;transform-origin:50% 0}
+.mn.eat .mo{transform:scaleY(1.7)}.mn.eat svg{animation:gmJump .5s}
+.mn.no svg{animation:gmShake .5s}
+.fly{position:absolute;left:50%;top:26px;transform:translateX(-50%);display:flex;gap:10px;transition:transform .5s,opacity .4s}
+.fly .vt{padding:10px 16px;border-radius:14px;background:#fff;color:#1a1a2a;font-family:var(--ui);font-weight:700;font-size:clamp(16px,3.6vw,26px);box-shadow:0 6px 0 #0004;animation:gmBob 2s ease-in-out infinite}
+.pat{display:inline-flex;gap:4px;vertical-align:middle}
+.pat i{width:14px;height:14px;border-radius:50%;display:inline-block}
+/* tempa */
+.anv{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:min(70%,360px)}
+.slots{position:absolute;left:0;right:0;top:20px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:0 10px}
+.slot{min-width:min(38%,150px);height:58px;border-radius:14px;border:2px dashed #fff7;display:grid;place-items:center;color:#fff;font-family:var(--ui);font-weight:700;font-size:clamp(17px,3.6vw,26px);background:#0003;cursor:pointer;position:relative}
+.slot small{position:absolute;top:-9px;left:12px;background:#2a2050;padding:0 6px;font-size:10px;letter-spacing:.14em;border-radius:4px}
+.slot.fill{border-style:solid;border-color:var(--gold);background:#4a3a1a;animation:gmPop .3s}
+.slot.no{animation:gmShake .5s;border-color:#ff6a55}.slot.ok{border-color:#7be0a0;background:#1f4a35}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{padding:10px 18px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);cursor:pointer;font-family:var(--ui);font-weight:700;font-size:20px;letter-spacing:.04em;box-shadow:0 4px 0 #0007;transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}.tile:active{transform:translateY(2px);box-shadow:0 1px 0 #0007}
+.ham{position:absolute;left:50%;top:92px;width:70px;margin-left:-35px;transform-origin:90% 90%;transform:rotate(-50deg);transition:transform .15s}
+.ham.hit{transform:rotate(18deg)}
+.anv svg{width:100%;height:auto}
+.glowcard{position:absolute;left:50%;top:88px;transform:translateX(-50%);padding:12px 18px;border-radius:14px;background:linear-gradient(#f0d792,#c9a254);color:#1a1200;font-family:var(--ui);font-weight:700;letter-spacing:.05em;text-align:center;animation:gmPop .45s;box-shadow:0 0 40px #f0d792aa}
+/* tabung bunyi */
+.tbs{position:absolute;left:0;right:0;bottom:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 14px}
+.tb{border:0;background:none;cursor:pointer;color:#fff;font:inherit;text-align:center;padding:0}
+.tb .pipe{height:110px;border-radius:16px 16px 28px 28px;background:linear-gradient(90deg,#3d5a8a,#6b93d0 40%,#3d5a8a);border:3px solid #cfe0ff;position:relative;overflow:hidden;box-shadow:inset 0 0 20px #0008}
+.tb .pipe::after{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:var(--c);opacity:.85;transition:height .5s}
+.tb.ok .pipe::after{height:70%}.tb.no{animation:gmShake .5s}
+.tb b{display:block;font-family:var(--ui);font-size:clamp(20px,4.4vw,34px);margin-top:6px}
+.tb small{display:block;font-size:12px;opacity:.85;line-height:1.2}
+.wdrop{position:absolute;left:50%;top:24px;transform:translateX(-50%);transition:transform .55s cubic-bezier(.5,0,.8,.6),opacity .3s}
+.wdrop .vt{padding:12px 22px;border-radius:16px;background:#fff;color:#1a1a2a;font-family:var(--ui);font-weight:700;font-size:clamp(24px,5vw,38px);box-shadow:0 6px 0 #0004;display:flex;gap:12px;align-items:center}
+/* adegan grammar */
+.scn{position:relative;border-radius:22px;border:1px solid var(--line2);background:linear-gradient(#26345e,#38306b 60%,#241c33);min-height:380px;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;padding:16px 14px 12px}
+.scn .acts{padding-top:28px;display:flex;justify-content:center;gap:clamp(14px,6vw,50px);min-height:120px;align-items:flex-end;padding-bottom:20px}
+.scn .acts .ch{--w:clamp(70px,16vw,96px);animation:gmPop .45s}
+.blks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;align-content:center;min-height:90px;padding:10px 6px}
+.bk{padding:10px 16px;border-radius:14px;font-family:var(--ui);font-weight:700;font-size:clamp(18px,4.2vw,30px);letter-spacing:.03em;color:#fff;box-shadow:0 5px 0 #0006;position:relative}
+.bk.s{background:#3b82c4}.bk.v{background:#e0822b}.bk.x{background:#c9a254;color:#1a1200}.bk.o{background:#6a7388}.bk.t{background:#2e9e76}
+.bk.n{background:linear-gradient(#ff8fb0,#e0527f);box-shadow:0 5px 0 #7a2040,0 0 26px #ff7aa8aa}
+.bk.pa{background:#2e9e76}.bk.pb{background:#e0822b}.bk.pc{background:#8a5ad0}
+.bk.bad{background:#5a2a2a;text-decoration:line-through;opacity:.85}.bk.good{background:#1f6a45}
+.bk.pop{animation:gmPop .5s cubic-bezier(.3,1.6,.5,1) both}
+.bk.flip{animation:gmFlip .6s both}
+.bk.stay{animation:none}
+@keyframes gmPop{0%{transform:scale(.2) translateY(-30px);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes gmFlip{0%{transform:rotateX(90deg);opacity:.2}100%{transform:rotateX(0);opacity:1}}
+.cap{font-size:clamp(17px,3.4vw,21px);line-height:1.5;text-align:center;padding:6px 10px 2px;color:#f4ecd8;min-height:64px;animation:gmFade .4s}
+@keyframes gmFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:4px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#fff3}.dots i.on{background:var(--gold)}
+.sctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* gap-fill grammar */
+.gsent{font-size:clamp(20px,4.4vw,28px);line-height:1.5;text-align:center;padding:10px 6px}
+.gap{display:inline-block;min-width:96px;border-bottom:3px solid var(--gold);color:var(--gold);font-weight:700;padding:0 8px;text-align:center}
+.gap.fill{animation:gmPop .3s}.gap.ok{color:#7be0a0;border-color:#7be0a0}.gap.no{color:#ff8b78;border-color:#ff8b78}
+.gopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.gopts .tile{font-size:19px}
+.gopts .tile.ok{background:#1f4a35;border-color:#7be0a0}.gopts .tile.no{background:#4a2020;border-color:#ff6a55;animation:gmShake .4s}
+.gmc{position:relative;text-align:left;border:1px solid var(--line2);border-radius:16px;background:linear-gradient(160deg,rgba(40,30,12,.9),rgba(14,12,10,.95));color:var(--ink);padding:14px;cursor:pointer;display:grid;gap:4px;min-height:150px;font:inherit;overflow:hidden;transition:transform .15s,border-color .15s}
+.gmc:hover{transform:translateY(-3px);border-color:var(--gold)}
+.gmc svg.ico{width:88px;height:64px;margin-bottom:2px}
+.gmc b{font-family:var(--ui);letter-spacing:.08em;font-size:17px}.gmc span{color:var(--ink2);font-size:15px;line-height:1.35}
+.gmc .tag{position:absolute;right:10px;top:10px;font-family:var(--ui);font-size:10px;letter-spacing:.14em;background:var(--gold);color:#1a1200;padding:2px 8px;border-radius:99px}
+.gmhero{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:16px 0;padding:14px 18px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(135deg,rgba(60,44,14,.55),rgba(14,12,10,.9))}
+.gmhero h2{font-family:var(--ui);letter-spacing:.08em;margin:0 0 4px;font-size:22px}
+.gmres{text-align:center;display:grid;gap:12px;justify-items:center;padding:8px}
+.gmres h2{font-family:var(--ui);letter-spacing:.08em;font-size:30px;margin:0}
+.gmres .stars{display:flex;gap:6px}
+@media(max-width:560px){.gmhero{grid-template-columns:1fr}.mns{gap:6px;padding:8px}.gt3 .arc{height:112px}.stg{min-height:300px}.scn .acts{min-height:96px}}
+@media (prefers-reduced-motion:reduce){.ch .bdy,.ch .eye,.gt3 .arc::after,.fly .vt{animation:none!important}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -345,6 +485,7 @@ header.classic h1 em{display:block;font-style:normal;background:linear-gradient(
 </style>
 <section class="view" id="v-verb">
  <div class="vh"><h1>Verb Forge</h1><p>V1 = bentuk dasar, V2 = lampau (kemarin), V3 = past participle (dipakai setelah <b>have/has/had</b> dan untuk kalimat pasif <b>be + V3</b>). Hafalkan per <b>pola bunyi</b>, jauh lebih gampang daripada satu per satu.</p></div>
+ <div id="gm-hero"></div>
  <div class="tips">
   <div class="panel"><b><span class="pat AAA">AAA</span> sama semua</b><span class="note">cut – cut – cut. Tidak berubah sama sekali.</span></div>
   <div class="panel"><b><span class="pat ABB">ABB</span> V2 = V3</b><span class="note">buy – bought – bought. Hafal satu, dapat dua.</span></div>
@@ -382,7 +523,7 @@ header.classic h1 em{display:block;font-style:normal;background:linear-gradient(
 
 <!-- ================= GRAMMAR ================= -->
 <section class="view" id="v-grammar">
- <div class="vh"><h1>Grammar Arena</h1><p>12 bab yang paling sering diuji di Part 5 &amp; 6. Tiap sesi dibuka kartu penjelasan singkat dalam Bahasa Indonesia, lalu langsung latihan.</p></div>
+ <div class="vh"><h1>Grammar Arena</h1><p>12 bab yang paling sering diuji di Part 5 &amp; 6. Tiap bab dibuka adegan animasi singkat (karakter dan kata-kata yang bergerak), lalu ronde game isi kalimat.</p></div>
  <div class="grid" id="gr-grid"></div>
  <div class="sys ai-only" style="width:100%;margin-top:22px;flex-direction:column;align-items:stretch;gap:10px"><h3><svg class="i"><use href="#i-bolt"/></svg>TANYA TUTOR AI</h3><p class="note">Bingung soal grammar atau arti kalimat? Tanya di sini, jawaban dalam Bahasa Indonesia.</p><textarea id="tu-q" style="min-height:80px" placeholder="Contoh: kapan pakai 'since' dan 'for'?"></textarea><div><button class="btn sm" id="tu-go">Tanya</button></div><div class="out" id="tu-out"></div></div>
 </section>
@@ -601,6 +742,12 @@ header.classic h1 em{display:block;font-style:normal;background:linear-gradient(
  </div>
 </div>
 
+<div id="gm" hidden role="dialog" aria-modal="true" aria-labelledby="gm-title">
+ <div class="gmh"><button class="x" id="gm-x" aria-label="Keluar"><svg class="i" style="width:26px;height:26px"><use href="#i-x"/></svg></button><div class="gmbar"><i id="gm-bar"></i></div></div>
+ <div class="gmt"><span id="gm-title">GAME</span><span id="gm-xp">+0 XP</span></div>
+ <div class="gmb"><div id="gm-st"></div></div>
+ <div class="gmf" id="gm-ft"></div>
+</div>
 <div class="toast" id="toast" aria-live="polite"></div>
 
 <script>
@@ -2465,6 +2612,7 @@ function nextUp(){const gi=Math.max(0,gateNow());for(let i=gi;i<GATES.length;i++
 // ---------- sesi bermain ----------
 let P=null;
 function start(id){
+ if(window.GM&&GM.intercept(id))return;
  if(id.startsWith('cnq-')){const i=+id.slice(4)-1;return play({id:'cn-'+(i+1),title:EPS[i].t,qs:cinQs(EPS[i]),mode:'lesson',cat:'listen'})}
  const l=L[id];if(!l)return;
  if(l.task){location.hash=l.v;setTimeout(()=>openTask(l.task),60);return}
@@ -3008,6 +3156,390 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-coach]');i
 
 // ---------- mulai ----------
 heartTick();streakCheck();qToday();render();
+/* ===== GM: game animasi V1·V2·V3 & Grammar (vanilla, tanpa library) ===== */
+(function(){
+'use strict';
+const LOOKS=[
+ {n:'RINA',sk:'#f2c29b',hair:'#3a2a22',sh:'#e0524d',pa:'#2f3a63',hat:'beanie',hc:'#f4c542'},
+ {n:'DITO',sk:'#e3a97c',hair:'#1f1a1a',sh:'#f4c542',pa:'#3b4a6b',hat:'cap',hc:'#d33f3f'},
+ {n:'MIA',sk:'#f6d0b0',hair:'#b5532f',sh:'#4aa8c9',pa:'#334155',hat:'bow',hc:'#ff7aa8'},
+ {n:'BUDI',sk:'#d79c6f',hair:'#2a1d17',sh:'#6fbf73',pa:'#4a3b3b',hat:'none',hc:'#fff'}
+];
+const f1=x=>String(x).split(' / ')[0];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- karakter chibi (vektor datar tanpa outline) ---------- */
+function chib(L,mood,pose,named){
+ L=L||LOOKS[0];mood=mood||'smile';
+ const mouth={
+  smile:'<path d="M42 64q8 9 16 0" fill="none" stroke="#6b2d22" stroke-width="2.8" stroke-linecap="round"/>',
+  open:'<ellipse cx="50" cy="67" rx="7" ry="6" fill="#7a1f2b"/><ellipse cx="50" cy="70" rx="4" ry="2.4" fill="#ee7b88"/>',
+  sad:'<path d="M43 70q7-8 14 0" fill="none" stroke="#6b2d22" stroke-width="2.8" stroke-linecap="round"/>',
+  flat:'<path d="M43 67h14" fill="none" stroke="#6b2d22" stroke-width="2.8" stroke-linecap="round"/>'
+ }[mood==='cheer'?'open':mood==='think'?'flat':mood]||'';
+ const brow=mood==='sad'?'<path d="M32 38l9 3M68 38l-9 3" stroke="#3a2a22" stroke-width="2.6" stroke-linecap="round"/>':mood==='think'?'<path d="M32 39h9M59 36l9-2" stroke="#3a2a22" stroke-width="2.6" stroke-linecap="round"/>':'';
+ let hat='';
+ if(L.hat==='beanie')hat=`<path d="M19 40a31 31 0 0 1 62 0z" fill="${L.hc}"/><rect x="17" y="36" width="66" height="9" rx="4.5" fill="${L.hc}"/><circle cx="50" cy="10" r="6" fill="${L.hc}"/><rect x="17" y="36" width="66" height="9" rx="4.5" fill="#fff" opacity=".18"/>`;
+ else if(L.hat==='cap')hat=`<path d="M20 40a30 30 0 0 1 60 0z" fill="${L.hc}"/><path d="M52 38h38a7 7 0 0 1-7 7H52z" fill="${L.hc}"/><path d="M52 38h38a7 7 0 0 1-3 5H52z" fill="#000" opacity=".15"/>`;
+ else if(L.hat==='bow')hat=`<path d="M70 18l16-8v20z M70 18l-4-12 20 6z" fill="${L.hc}"/><circle cx="72" cy="18" r="5" fill="${L.hc}"/>`;
+ const fringe=L.hat==='beanie'||L.hat==='cap'?`<path d="M22 44q4-6 8-3M78 44q-4-6-8-3" fill="none" stroke="${L.hair}" stroke-width="7" stroke-linecap="round"/>`:`<path d="M19 46a31 31 0 0 1 62 0q-6-18-31-18t-31 18z" fill="${L.hair}"/><path d="M26 34q18-12 36-2q-12 2-18 10z" fill="${L.hair}"/>`;
+ return `<div class="ch ${pose||''}"><svg viewBox="0 0 100 142" aria-hidden="true"><ellipse cx="50" cy="136" rx="30" ry="5" fill="#000" opacity=".28"/><g class="bdy">`+
+ `<rect x="34" y="108" width="13" height="26" rx="6" fill="${L.pa}"/><rect x="53" y="108" width="13" height="26" rx="6" fill="${L.pa}"/><rect x="31" y="127" width="19" height="9" rx="4.5" fill="#3b2f45"/><rect x="50" y="127" width="19" height="9" rx="4.5" fill="#3b2f45"/>`+
+ `<g class="ar ar1"><rect x="13" y="76" width="14" height="32" rx="7" fill="${L.sh}"/><circle cx="20" cy="110" r="7.5" fill="${L.sk}"/></g>`+
+ `<g class="ar ar2"><rect x="73" y="76" width="14" height="32" rx="7" fill="${L.sh}"/><circle cx="80" cy="110" r="7.5" fill="${L.sk}"/></g>`+
+ `<rect x="26" y="72" width="48" height="42" rx="15" fill="${L.sh}"/><rect x="26" y="72" width="20" height="42" rx="10" fill="#fff" opacity=".13"/><rect x="26" y="102" width="48" height="8" fill="${L.pa}" opacity=".35"/>`+
+ `<circle cx="20" cy="46" r="6" fill="${L.sk}"/><circle cx="80" cy="46" r="6" fill="${L.sk}"/><circle cx="50" cy="45" r="30" fill="${L.sk}"/><ellipse cx="42" cy="32" rx="16" ry="7" fill="#fff" opacity=".13"/>`+
+ `${fringe}${hat}`+
+ `<ellipse class="eye" cx="39" cy="49" rx="3.8" ry="5" fill="#2a1b1b"/><ellipse class="eye" cx="61" cy="49" rx="3.8" ry="5" fill="#2a1b1b"/><circle cx="40.4" cy="47" r="1.4" fill="#fff"/><circle cx="62.4" cy="47" r="1.4" fill="#fff"/>`+
+ `<ellipse cx="31" cy="58" rx="5.5" ry="3.2" fill="#f08f8f" opacity=".55"/><ellipse cx="69" cy="58" rx="5.5" ry="3.2" fill="#f08f8f" opacity=".55"/>${brow}${mouth}</g></svg>${named?`<span class="nm">${L.n}</span>`:''}</div>`;
+}
+
+/* ---------- efek percikan ---------- */
+function spark(host,x,y,colors){
+ if(reduce)return;const cs=colors||['#f0d792','#fff','#ffb35a','#7be0a0'];
+ for(let i=0;i<14;i++){const d=document.createElement('i');d.className='spk';const a=Math.PI*2*i/14,r=40+Math.random()*50;
+  d.style.cssText=`left:${x}px;top:${y}px;background:${cs[i%cs.length]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;host.appendChild(d);setTimeout(()=>d.remove(),800)}
+}
+const stOf=a=>a>=.95?3:a>=.8?2:1;
+const starsHtml=n=>`<div class="stars">${[1,2,3].map(i=>`<svg class="i ${i<=n?'on':''}" style="width:40px;height:40px"><use href="#i-star"/></svg>`).join('')}</div>`;
+
+/* ---------- mesin game ---------- */
+let G=null;
+const $g=s=>document.querySelector(s);
+function show(){$g('#gm').hidden=false;document.body.classList.add('lock')}
+function closeGm(){if(G&&G.tmo)clearTimeout(G.tmo);try{stopSpeak()}catch(e){}G=null;$g('#gm').hidden=true;document.body.classList.remove('lock');try{render()}catch(e){}paintHero()}
+function head(title){$g('#gm-title').textContent=title;$g('#gm-xp').textContent='+0 XP';$g('#gm-bar').style.width='0%'}
+function setBar(){if(!G)return;$g('#gm-bar').style.width=(G.done/G.total*100)+'%';$g('#gm-xp').textContent='+'+(G.right*4)+' XP'}
+function foot(html){$g('#gm-ft').innerHTML=`<div class="gmfi">${html}</div>`}
+function feedback(ok,msg,nextLabel){
+ if(ok)sfx('ok');else sfx('bad');
+ foot(`<div class="fb ${ok?'ok':'no'}"><b class="hd">${ok?pickOf(['Benar!','Mantap!','Tepat!','Keren!']):'Belum tepat'}</b>${msg||''}</div><button class="btn" id="gm-next">${nextLabel||'Lanjut'}</button>`);
+ const b=$g('#gm-next');if(b)b.focus();
+}
+const pickOf=a=>a[Math.random()*a.length|0];
+function nextRound(){
+ if(!G)return;G.locked=false;
+ if(G.i>=G.q.length)return result();
+ const r=G.q[G.i];foot('<span class="note">Pilih jawabanmu</span>');G.cur=r;G.rend(r);
+}
+function answered(ok,r){ // ok: benar; r: ronde
+ if(G.locked)return false;G.locked=true;
+ G.done++;if(ok&&!r.again)G.right++;
+ if(!ok&&!r.again){G.q.push(Object.assign({},r,{again:1}));G.total++}
+ G.i++;setBar();return true;
+}
+async function result(){
+ const n=G.n0,acc=G.right/n,stars=stOf(acc),perfect=G.right===n;
+ const xp=G.right*4+10+(perfect?15:0);
+ try{
+  S.done[G.id]=Math.max(S.done[G.id]||0,stars);S.sessions++;quest('lessons',1);quest(G.cat,1);
+  if(perfect){S.perfects++;quest('perfect',1)}
+  addXp(xp);badges();save();
+ }catch(e){}
+ let ups=[];try{ups=pend.splice(0)}catch(e){}
+ if(ups.length)sfx('lvl');
+ $g('#gm-bar').style.width='100%';
+ $g('#gm-st').innerHTML=`<div class="gmres"><div class="stg warm" style="min-height:180px;width:100%;display:grid;place-items:end center;padding-bottom:26px">${chib(LOOKS[0],'cheer','cheer wave')}</div><h2>${perfect?'Sempurna!':stars>=2?'Bagus sekali!':'Selesai, terus lanjut!'}</h2>${starsHtml(stars)}<p class="note">${G.right} dari ${n} benar di percobaan pertama · <b style="color:var(--gold)">+${xp} XP</b></p>${ups.map(u=>`<p class="chip" style="color:var(--gold);border-color:var(--gold)">${esc(u)}</p>`).join('')}</div>`;
+ foot(`<span></span><div style="display:flex;gap:10px"><button class="btn ghost" id="gm-again">Main lagi</button><button class="btn" id="gm-done">Selesai</button></div>`);
+ if(stars===3&&!reduce)try{burst()}catch(e){}
+ G.fin=1;
+}
+function begin(o){ // o:{id,title,cat,rounds,rend}
+ show();head(o.title);
+ G={id:o.id,title:o.title,cat:o.cat,q:o.rounds.slice(),i:0,done:0,right:0,n0:o.rounds.length,total:o.rounds.length,rend:o.rend,locked:false,again:o.again,fin:0,confirm:0};
+ nextRound();
+}
+
+/* ---------- GAME 1: GERBANG WAKTU ---------- */
+const CLUE=[['SEKARANG / KEBIASAAN','Every day, I …','#22b8a0','#0e5a52'],['KEMARIN','Yesterday, I …','#f0a23a','#7a4a0e'],['SUDAH ( have/has … )','I have already …','#9a6ae8','#46257a']];
+function gateRounds(){
+ const pool=VERBS.filter(v=>!(v.v1===v.v2&&v.v2===v.v3));
+ return pick(pool,8).map((v,i)=>({v,k:[1,0,2][i%3]}));
+}
+function gateRend(r){
+ const v=r.v,c=CLUE[r.k],forms=[f1(v.v1),f1(v.v2),f1(v.v3)],look=LOOKS[(G.i)%4];
+ $g('#gm-st').innerHTML=`<div class="gq"><span class="clue">${c[0]}</span><span class="big">${esc(v.v1)}</span><span class="ar">${esc(v.ar)}</span><button class="mini" data-say="${esc(forms.join(', '))}" aria-label="Dengar">${ic('play')}</button><span class="note" style="flex-basis:100%">${c[1]} <b>__</b> (${esc(v.v1)})  — masuk gerbang yang bentuknya pas!</span></div>`+
+ `<div class="stg warm" id="gm-stg" style="min-height:410px"><div class="gts">${forms.map((w,i)=>`<button class="gt3" data-g="${i}" style="--c1:${CLUE[i][2]};--c2:${CLUE[i][3]}"><div class="arc"></div><span class="wd2">${esc(w)}</span><span class="tg">V${i+1}</span></button>`).join('')}</div><div class="pl" id="gm-pl">${chib(look,'smile','wave',true)}</div></div>`;
+}
+async function gateAnswer(i){
+ const r=G.cur,v=r.v,forms=[f1(v.v1),f1(v.v2),f1(v.v3)],ok=forms[i]===forms[r.k];
+ if(!G||G.locked)return;
+ const st=$g('#gm-stg'),pl=$g('#gm-pl'),g=document.querySelector(`.gt3[data-g="${i}"]`);
+ if(!answered(ok,r))return;
+ const sr=st.getBoundingClientRect(),gr=g.querySelector('.arc').getBoundingClientRect(),pr=pl.getBoundingClientRect();
+ pl.style.setProperty('--tx',(gr.left+gr.width/2-(pr.left+pr.width/2))+'px');pl.style.setProperty('--ty',(gr.top+gr.height/2-(pr.top+pr.height/2))+'px');
+ pl.querySelector('.ch').classList.remove('wave');
+ await sleep(reduce?50:520);
+ if(ok){pl.classList.add('zap');g.classList.add('ok');spark(st,gr.left-sr.left+gr.width/2,gr.top-sr.top+gr.height/2);await sleep(reduce?50:450)}
+ else{g.classList.add('no');pl.style.setProperty('--tx','0px');pl.style.setProperty('--ty','0px');pl.querySelector('.ch').classList.add('sad');await sleep(reduce?50:450)}
+ feedback(ok,ok?`<b>${esc(forms[r.k])}</b> — ${esc(v.v1)} → ${esc(forms[1])} → ${esc(forms[2])}`:`Yang tepat: <b>${esc(forms[r.k])}</b> (${esc(v.v1)} – ${esc(forms[1])} – ${esc(forms[2])})`);
+}
+
+/* ---------- GAME 2: MONSTER POLA ---------- */
+const MON=[['AAA','#2e9e76','sama semua'],['ABB','#e0822b','V2 = V3'],['ABC','#8a5ad0','beda semua'],['ABA','#d6527f','V3 = V1']];
+const PCOL={A:'#2e9e76',B:'#e0822b',C:'#8a5ad0'};
+function monsterRounds(){
+ const out=[];[['AAA',2],['ABB',2],['ABC',2],['ABA',2]].forEach(([p,n])=>pick(byP(p),n).forEach(v=>out.push({v,p})));
+ return shuf(out);
+}
+function patDots(p){return `<span class="pat">${p.split('').map(c=>`<i style="background:${PCOL[c]}"></i>`).join('')}</span>`}
+function monSvg(c,i){
+ const eyes=[`<circle cx="50" cy="44" r="10" fill="#fff"/><circle cx="52" cy="45" r="5" fill="#222"/>`,`<circle cx="38" cy="44" r="8" fill="#fff"/><circle cx="62" cy="44" r="8" fill="#fff"/><circle cx="40" cy="45" r="4" fill="#222"/><circle cx="64" cy="45" r="4" fill="#222"/>`,`<circle cx="32" cy="46" r="7" fill="#fff"/><circle cx="50" cy="40" r="7" fill="#fff"/><circle cx="68" cy="46" r="7" fill="#fff"/><circle cx="33" cy="47" r="3.4" fill="#222"/><circle cx="51" cy="41" r="3.4" fill="#222"/><circle cx="69" cy="47" r="3.4" fill="#222"/>`,`<circle cx="38" cy="44" r="8" fill="#fff"/><circle cx="62" cy="44" r="8" fill="#fff"/><path d="M33 44h10M57 44h10" stroke="#222" stroke-width="3.4" stroke-linecap="round"/>`][i];
+ return `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="94" rx="34" ry="5" fill="#000" opacity=".3"/><path d="M12 78a38 42 0 0 1 76 0v8a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z" fill="${c}"/><path d="M18 40l-4-18 14 10M82 40l4-18-14 10" fill="${c}"/><ellipse cx="38" cy="30" rx="14" ry="7" fill="#fff" opacity=".16"/>${eyes}<g class="mo"><path d="M28 62q22 20 44 0v6q-22 22-44 0z" fill="#3a0f1a"/><path d="M34 63l4 7 4-6 4 7 4-6 4 7 4-6 4 7 3-7" fill="#fff"/></g></svg>`;
+}
+function monsterRend(r){
+ const v=r.v;
+ $g('#gm-st').innerHTML=`<div class="gq"><span class="clue">POLA APA?</span><span class="note">Lihat tiga bentuknya, lalu beri makan monster yang cocok.</span></div>`+
+ `<div class="stg warm" id="gm-stg" style="min-height:380px"><div class="fly" id="gm-fly"><span class="vt">${esc(f1(v.v1))}</span><span class="vt">${esc(f1(v.v2))}</span><span class="vt">${esc(f1(v.v3))}</span></div><div class="mns">${MON.map((m,i)=>`<button class="mn" data-m="${m[0]}">${monSvg(m[1],i)}<span class="mt">${m[0]}</span><span class="ms">${m[2]}</span></button>`).join('')}</div></div>`;
+}
+async function monsterAnswer(p){
+ const r=G.cur,ok=p===r.p;if(!answered(ok,r))return;
+ const st=$g('#gm-stg'),btn=document.querySelector(`.mn[data-m="${p}"]`),fly=$g('#gm-fly');
+ const sr=st.getBoundingClientRect(),br=btn.getBoundingClientRect(),fr=fly.getBoundingClientRect();
+ if(ok){fly.style.transform=`translate(calc(-50% + ${br.left+br.width/2-(fr.left+fr.width/2)}px),${br.top-fr.top}px) scale(.3)`;fly.style.opacity='0';await sleep(reduce?50:550);btn.classList.add('eat');spark(st,br.left-sr.left+br.width/2,br.top-sr.top+30)}
+ else{btn.classList.add('no')}
+ await sleep(reduce?50:500);
+ const v=r.v;feedback(ok,`${patDots(r.p)} <b>${esc(f1(v.v1))} – ${esc(f1(v.v2))} – ${esc(f1(v.v3))}</b> = pola <b>${r.p}</b>${ok?'':' (bukan '+p+')'}.`);
+}
+
+/* ---------- GAME 3: TEMPA ---------- */
+function forgeRounds(){
+ const a=pick(VERBS.filter(v=>!(v.v1===v.v2&&v.v2===v.v3)),6),b=pick(REGS,2);
+ return shuf([...a,...b]).map(v=>({v}));
+}
+function forgeRend(r){
+ const v=r.v,w2=f1(v.v2),w3=f1(v.v3);
+ const others=pick(ALLV.filter(x=>x!==v),4);
+ let tiles=[w2,w3];[v.v1+'ed',...others.map(o=>f1(o.v2)),...others.map(o=>f1(o.v3))].forEach(t=>{if(!tiles.includes(t)&&tiles.length<6)tiles.push(t)});
+ r.tiles=shuf(tiles);r.slot=['',''];
+ $g('#gm-st').innerHTML=`<div class="gq"><span class="clue">TEMPA</span><span class="big">${esc(v.v1)}</span><span class="ar">${esc(v.ar)}</span><button class="mini" data-say="${esc(f1(v.v1))}" aria-label="Dengar">${ic('play')}</button><span class="note" style="flex-basis:100%">Tempa bentuk V2 dan V3-nya: ketuk kepingan untuk mengisi slot.</span></div>`+
+ `<div class="stg warm" id="gm-stg"><div class="slots"><div class="slot" data-s="0"><small>V2</small><span></span></div><div class="slot" data-s="1"><small>V3</small><span></span></div></div>`+
+ `<svg class="ham" id="gm-ham" viewBox="0 0 70 70"><rect x="30" y="20" width="9" height="48" rx="4" fill="#a8743a"/><rect x="8" y="6" width="44" height="22" rx="6" fill="#9aa3b5"/><rect x="8" y="6" width="44" height="8" rx="4" fill="#fff" opacity=".25"/></svg>`+
+ `<div class="anv"><svg viewBox="0 0 200 70"><path d="M20 10h150q10 0 10 8t-30 12H110v14h30v26H60V44h30V30H40Q20 28 12 18Q10 10 20 10z" fill="#5d6577"/><path d="M20 10h150q10 0 10 8H12q-2-8 8-8z" fill="#9aa3b5"/></svg></div></div>`+
+ `<div class="tiles" id="gm-tiles">${r.tiles.map(t=>`<button class="tile" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`+
+ `<div style="text-align:center"><button class="btn" id="gm-forge" disabled>Tempa!</button></div>`;
+}
+function forgeFill(t){
+ const r=G.cur;if(G.locked)return;const i=r.slot.findIndex(x=>!x);if(i<0)return;
+ r.slot[i]=t;const el=document.querySelector(`.slot[data-s="${i}"]`);el.classList.add('fill');el.querySelector('span').textContent=t;sfx('hit');
+ $g('#gm-forge').disabled=r.slot.some(x=>!x);
+}
+function forgeClear(i){const r=G.cur;if(G.locked||!r.slot[i])return;r.slot[i]='';const el=document.querySelector(`.slot[data-s="${i}"]`);el.classList.remove('fill');el.querySelector('span').textContent='';$g('#gm-forge').disabled=true}
+async function forgeGo(){
+ const r=G.cur,v=r.v,w=[f1(v.v2),f1(v.v3)],ok=r.slot[0]===w[0]&&r.slot[1]===w[1];
+ if(!answered(ok,r))return;
+ const st=$g('#gm-stg'),ham=$g('#gm-ham');
+ $g('#gm-forge').disabled=true;
+ for(let k=0;k<2;k++){ham.classList.add('hit');await sleep(reduce?20:170);spark(st,st.clientWidth/2,st.clientHeight-70,['#ffcf6a','#ff8a3a','#fff']);sfx('hit');ham.classList.remove('hit');await sleep(reduce?20:200)}
+ document.querySelectorAll('.slot').forEach((s,i)=>s.classList.add(ok||r.slot[i]===w[i]?'ok':'no'));
+ if(ok){const c=document.createElement('div');c.className='glowcard';c.innerHTML=`${esc(f1(v.v1))} – ${esc(w[0])} – ${esc(w[1])}`;st.appendChild(c)}
+ await sleep(reduce?50:450);
+ feedback(ok,ok?`Tempaan sempurna: <b>${esc(f1(v.v1))} – ${esc(w[0])} – ${esc(w[1])}</b>`:`Yang benar: <b>${esc(f1(v.v1))} – ${esc(w[0])} – ${esc(w[1])}</b>`);
+}
+
+/* ---------- GAME 4: MESIN BUNYI -ed ---------- */
+const SND=[['t','/t/','worked','#e0822b'],['d','/d/','played','#2e9e76'],['id','/id/','wanted','#8a5ad0']];
+function soundRounds(){const o=[];['t','d','id'].forEach(s=>pick(REGS.filter(v=>v.snd===s),3).forEach(v=>o.push({v,s})));return shuf(o).slice(0,8)}
+function soundRend(r){
+ const v=r.v;
+ $g('#gm-st').innerHTML=`<div class="gq"><span class="clue">BUNYI -ED</span><span class="note">Setelah t/d → <b>/id/</b> · bunyi tak bersuara (k, p, s, sh, ch, f) → <b>/t/</b> · selain itu → <b>/d/</b></span></div>`+
+ `<div class="stg warm" id="gm-stg" style="min-height:350px"><div class="wdrop" id="gm-wd"><div class="vt"><span>${esc(v.v2)}</span><button class="mini" data-say="${esc(v.v2)}" aria-label="Dengar">${ic('play')}</button></div></div><div class="tbs">${SND.map(s=>`<button class="tb" data-b="${s[0]}" style="--c:${s[3]}"><div class="pipe"></div><b>${s[1]}</b><small>${s[2]}</small></button>`).join('')}</div></div>`;
+ setTimeout(()=>{try{say(v.v2)}catch(e){}},250);
+}
+async function soundAnswer(s){
+ const r=G.cur,ok=s===r.s;if(!answered(ok,r))return;
+ const st=$g('#gm-stg'),tb=document.querySelector(`.tb[data-b="${s}"]`),wd=$g('#gm-wd');
+ const sr=st.getBoundingClientRect(),tr=tb.querySelector('.pipe').getBoundingClientRect(),wr=wd.getBoundingClientRect();
+ if(ok){wd.style.transform=`translate(calc(-50% + ${tr.left+tr.width/2-(wr.left+wr.width/2)}px),${tr.top-wr.top+20}px) scale(.5)`;wd.style.opacity='.0';await sleep(reduce?50:600);tb.classList.add('ok');spark(st,tr.left-sr.left+tr.width/2,tr.top-sr.top+20)}
+ else tb.classList.add('no');
+ await sleep(reduce?50:400);
+ const t=SND.find(x=>x[0]===r.s);
+ feedback(ok,`<b>${esc(r.v.v2)}</b> dibaca <b>${t[1]}</b> (${esc(r.v.v1)} berakhir bunyi ${r.s==='id'?'t/d':r.s==='t'?'tak bersuara':'bersuara'}).`);
+}
+
+/* ---------- ADEGAN ANIMASI + RONDE GRAMMAR ---------- */
+const SC={
+'vb-intro':{act:[0,1],t:'Apa itu V1·V2·V3?',st:[
+ {c:'Satu kata kerja punya 3 wajah. <b>V1</b> = bentuk dasar, dipakai untuk kebiasaan dan hal yang terjadi sekarang.',b:[['Every day,','t'],['I','s'],['walk','v','v']]},
+ {c:'<b>V2</b> = lampau. Dipakai untuk kejadian yang sudah selesai. Penandanya: yesterday, last week, ago.',b:[['Yesterday,','t'],['I','s'],['walked','n','v']],m:'think'},
+ {c:'<b>V3</b> = past participle. Pasangannya selalu <b>have / has / had</b>: "sudah pernah", "sudah selesai".',b:[['I','s'],['have','x'],['walked','n','v']]},
+ {c:'Kata kerja "nakal" berubah bentuk: go → went. Ini yang harus dihafal.',b:[['Yesterday,','t'],['I','s'],['went','n','v']],m:'cheer'},
+ {c:'Dan V3-nya: go → gone. Jadi <b>go – went – gone</b>.',b:[['I','s'],['have','x'],['gone','n','v']]},
+ {c:'Biar gampang, hafal per POLA. <b>AAA</b>: sama semua.',b:[['cut','pa'],['cut','pa'],['cut','pa']]},
+ {c:'<b>ABB</b>: V2 sama dengan V3. Hafal satu, dapat dua.',b:[['buy','pa'],['bought','pb'],['bought','pb']]},
+ {c:'<b>ABC</b>: beda semua. V3 sering berakhiran -n atau -en.',b:[['write','pa'],['wrote','pb'],['written','pc']]},
+ {c:'<b>ABA</b>: V3 balik jadi V1. Jumlahnya sedikit.',b:[['come','pa'],['came','pb'],['come','pa']]},
+ {c:'Siap! Pilih game Mesin Waktu dan mulai berlatih.',b:[['V1','pa'],['V2','pb'],['V3','pc']],m:'cheer'}]},
+'gr-1':{act:[0,1,2],st:[
+ {c:'<b>I</b> selalu berpasangan dengan <b>am</b>.',b:[['I','s'],['am','x'],['a student','o']],a:[0]},
+ {c:'<b>You / We / They</b> (dan semua jamak) memakai <b>are</b>.',b:[['They','s'],['are','x'],['friends','o']],a:[0,1,2]},
+ {c:'<b>He / She / It</b> (satu orang atau benda) memakai <b>is</b>.',b:[['She','s'],['is','x'],['a teacher','o']],a:[2]},
+ {c:'Simple present untuk <b>kebiasaan dan fakta</b>. Subjek biasa: kata kerja dipakai polos.',b:[['They','s'],['work','v','v'],['at 8 a.m.','t']],a:[0,1]},
+ {c:'Tapi untuk <b>he / she / it</b>, kata kerja kebagian <b>-s</b>!',b:[['She','s'],['work','v','v'],['s','n'],['at 8 a.m.','t']],a:[2],m:'cheer'},
+ {c:'Tanya dan negatif pakai <b>do / does</b>. Does sudah membawa "-s", jadi kata kerjanya kembali polos.',b:[['Does','x'],['she','s'],['work','v'],['at 8 a.m.?','t']],a:[2],m:'think'}]},
+'gr-2':{act:[1,3],st:[
+ {c:'Kejadian yang <b>sudah selesai</b> di masa lalu memakai <b>V2</b>. Penanda: yesterday, last week, ago, in 2020.',b:[['Yesterday,','t'],['I','s'],['work','v','v']],a:[1]},
+ {c:'Kata kerja beraturan cukup ditambah <b>-ed</b>.',b:[['Yesterday,','t'],['I','s'],['work','v','v'],['ed','n']],a:[1],m:'cheer'},
+ {c:'Kata kerja tidak beraturan berubah bentuk. go → <b>went</b>.',b:[['Two days ago,','t'],['she','s'],['went','n','v'],['to Jakarta','o']],a:[3]},
+ {c:'Tanya dan negatif pakai <b>did</b>. Setelah did, kata kerja kembali ke <b>V1</b>.',b:[['Did','x'],['you','s'],['go','v'],['there?','o']],a:[1,3],m:'think'},
+ {c:'Bunyi -ed ada tiga: worked <b>/t/</b>, played <b>/d/</b>, needed <b>/id/</b>.',b:[['worked /t/','pa'],['played /d/','pb'],['needed /id/','pc']],a:[1,3]}]},
+'gr-3':{act:[0,2],st:[
+ {c:'Present perfect = <b>have / has + V3</b>. Menghubungkan masa lalu dengan sekarang.',b:[['I','s'],['have','x'],['finished','v'],['the report','o']],a:[0]},
+ {c:'Untuk <b>he / she / it</b>, have berubah jadi <b>has</b>.',b:[['She','s'],['has','n','x'],['finished','v'],['the report','o']],a:[2],m:'cheer'},
+ {c:'<b>since</b> = sejak satu titik waktu. <b>for</b> = selama satu durasi.',b:[['I','s'],['have','x'],['worked','v'],['here','o'],['since 2024','t']],a:[0]},
+ {c:'Durasi: pakai for.',b:[['I','s'],['have','x'],['worked','v'],['here','o'],['for 2 years','t','dur']],a:[0]},
+ {c:'Jangan pasangkan dengan waktu yang sudah selesai, seperti yesterday atau last week.',b:[['I have seen him yesterday','bad']],a:[0,2],m:'sad'},
+ {c:'Pakai simple past: <b>I saw him yesterday</b>.',b:[['I saw him yesterday','good']],a:[0,2],m:'cheer'}]},
+'gr-4':{act:[1,2],st:[
+ {c:'<b>will</b> untuk keputusan spontan dan janji. Rumusnya will + V1.',b:[['I','s'],['will','x'],['help','v'],['you','o']],a:[1]},
+ {c:'<b>be going to</b> untuk rencana, atau sesuatu yang tampak pasti terjadi.',b:[['We','s'],['are going to','x'],['launch','v'],['it next week','t']],a:[1,2]},
+ {c:'Setelah will, kata kerja <b>polos</b>: tanpa to, tanpa -s, tanpa -ed.',b:[['She','s'],['will','x'],['call','v'],['you','o']],a:[2],m:'think'},
+ {c:'Negatif will: <b>will not = won\'t</b>.',b:[['They','s'],['won\'t','n','x'],['arrive','v'],['late','t']],a:[1,2]}]},
+'gr-5':{act:[2,3],st:[
+ {c:'Sedang terjadi sekarang = <b>be + V-ing</b>.',b:[['She','s'],['is','x'],['working','v'],['now','t']],a:[2]},
+ {c:'Penanda: now, at the moment, currently, right now.',b:[['They','s'],['are','x'],['meeting','v'],['at the moment','t']],a:[2,3]},
+ {c:'Be harus cocok dengan subjek: I <b>am</b>, he/she/it <b>is</b>, we/you/they <b>are</b>.',b:[['I','s'],['am','n','x'],['studying','v']],a:[3],m:'think'},
+ {c:'Kata kerja keadaan (know, want, like) jarang dipakai dengan -ing.',b:[['I am knowing','bad'],['I know','good']],a:[3]}]},
+'gr-6':{act:[0,1],st:[
+ {c:'Kalimat aktif: pelaku di depan.',b:[['The manager','s'],['approved','v'],['the plan','o']],a:[0]},
+ {c:'Pasif: yang <b>dikenai</b> perbuatan dipindah ke depan. Rumus: <b>be + V3</b>.',b:[['The plan','o'],['was','n','x'],['approved','v'],['by the manager','s']],a:[1],m:'think'},
+ {c:'Be mengikuti waktu: is / was / will be / has been.',b:[['The plan','o'],['has been','n','x'],['approved','v']],a:[1]},
+ {c:'Pelaku (<b>by …</b>) sering dihilangkan kalau tidak penting.',b:[['The reports','o'],['were','x'],['sent','v'],['yesterday','t']],a:[0,1],m:'cheer'}]},
+'gr-7':{act:[2,3],st:[
+ {c:'Setelah <b>the / a / his</b> biasanya ada <b>kata benda</b> (noun).',b:[['the','x'],['decision','n']],a:[2]},
+ {c:'Sebelum noun, pakai <b>kata sifat</b> (adjective).',b:[['a','x'],['successful','n'],['project','o']],a:[3]},
+ {c:'Menerangkan kata kerja, pakai <b>adverb</b> (biasanya -ly).',b:[['She','s'],['works','v'],['carefully','n']],a:[2],m:'think'},
+ {c:'Akhiran: noun -tion / -ment, adjective -ful / -ive, adverb -ly.',b:[['-tion','pa'],['-ful','pb'],['-ly','pc']],a:[2,3]}]},
+'gr-8':{act:[1,3],st:[
+ {c:'<b>at</b> = titik waktu atau tempat: at 8 a.m., at the airport.',b:[['The meeting','s'],['is','x'],['at 8 a.m.','t']],a:[1]},
+ {c:'<b>on</b> = hari atau tanggal: on Monday, on May 5.',b:[['It','s'],['starts','v'],['on Monday','t']],a:[3]},
+ {c:'<b>in</b> = periode lebih besar: in May, in 2026, in the morning.',b:[['We','s'],['launch','v'],['in May','t']],a:[1,3]},
+ {c:'<b>by</b> = paling lambat (batas waktu). <b>until</b> = terus sampai.',b:[['Submit it','v'],['by Friday','t'],['Wait','v'],['until Friday','t']],a:[1],m:'think'},
+ {c:'<b>during</b> + kegiatan, <b>for</b> + lama waktu.',b:[['during the meeting','pa'],['for two hours','pb']],a:[1,3]}]},
+'gr-9':{act:[0,2],st:[
+ {c:'<b>Although</b> + klausa (subjek + kata kerja): meski.',b:[['Although','x'],['it rained','s'],[',','o'],['we went','v']],a:[0]},
+ {c:'<b>Despite</b> + noun atau V-ing: meski.',b:[['Despite','x'],['the rain','n'],[',','o'],['we went','v']],a:[2],m:'think'},
+ {c:'<b>Because</b> + klausa. <b>Because of</b> + noun.',b:[['because','x'],['it was late','s']],a:[0]},
+ {c:'Because of + noun.',b:[['because of','x'],['the delay','n']],a:[2]},
+ {c:'<b>However</b> dan <b>Therefore</b> menghubungkan dua kalimat, diikuti koma.',b:[['However,','x'],['we stayed.','v']],a:[0,2]}]},
+'gr-10':{act:[1,2],st:[
+ {c:'<b>who</b> = untuk orang.',b:[['The man','o'],['who','x'],['called','v'],['is here','t']],a:[1]},
+ {c:'<b>which</b> = untuk benda.',b:[['The report','o'],['which','x'],['I wrote','v'],['is ready','t']],a:[2]},
+ {c:'<b>that</b> = bisa untuk orang atau benda.',b:[['The app','o'],['that','x'],['we use','v'],['is free','t']],a:[1,2]},
+ {c:'<b>whose</b> = milik seseorang atau sesuatu.',b:[['The woman','o'],['whose','n','x'],['car','s'],['is red','t']],a:[2],m:'cheer'}]},
+'gr-11':{act:[3,0],st:[
+ {c:'<b>enjoy, avoid, finish, mind</b> diikuti kata kerja + <b>-ing</b> (gerund).',b:[['She','s'],['enjoys','v'],['working','n']],a:[3]},
+ {c:'<b>want, plan, decide, hope</b> diikuti <b>to + V1</b> (infinitive).',b:[['He','s'],['wants','v'],['to work','n']],a:[0]},
+ {c:'Setelah preposisi, pakai V-ing: interested <b>in learning</b>.',b:[['interested','v'],['in','x'],['learning','n']],a:[3,0],m:'think'},
+ {c:'Hati-hati: <b>stop doing</b> = berhenti melakukan, <b>stop to do</b> = berhenti untuk melakukan.',b:[['stop smoking','pa'],['stop to rest','pb']],a:[3,0]}]},
+'gr-12':{act:[1,2],st:[
+ {c:'Kata pendek + <b>-er</b> + than: lebih … dari.',b:[['This train','s'],['is','x'],['faster','n'],['than that bus','o']],a:[1]},
+ {c:'Kata panjang pakai <b>more</b> + kata + than.',b:[['This plan','s'],['is','x'],['more expensive','n'],['than that one','o']],a:[2]},
+ {c:'Paling … = <b>the most</b> / <b>the -est</b>.',b:[['She','s'],['is','x'],['the most reliable','n']],a:[2],m:'cheer'},
+ {c:'If tipe 1 (mungkin terjadi): If + present, <b>will</b> + V1.',b:[['If','x'],['it rains','s'],[',','o'],['we will stay','v']],a:[1]},
+ {c:'If tipe 2 (hanya pengandaian): If + past, <b>would</b> + V1.',b:[['If','x'],['I had time','s'],[',','o'],['I would join','n']],a:[2],m:'think'}]}
+};
+function blkHtml(b,prev){
+ return b.map((x,i)=>{const p=prev&&prev[i];let k='pop';if(p&&p[0]===x[0]&&p[1]===x[1])k='stay';else if(p&&x[2]&&p[2]===x[2])k='flip';
+  return `<div class="bk ${x[1]} ${k}" style="animation-delay:${i*70}ms">${esc(x[0])}</div>`}).join('');
+}
+function sceneRend(){
+ const S0=G.sc,st=S0.st[G.si],prev=G.si>0?S0.st[G.si-1].b:null,ac=(st.a||S0.act);
+ $g('#gm-st').innerHTML=`<div class="scn"><div class="acts">${ac.map(i=>chib(LOOKS[i%4],st.m||'smile',(st.m==='cheer'?'cheer ':'')+(G.si===0?'wave':''),true)).join('')}</div><div class="blks">${blkHtml(st.b,prev)}</div><div><div class="cap">${st.c}</div><div class="dots">${S0.st.map((_,i)=>`<i class="${i<=G.si?'on':''}"></i>`).join('')}</div></div></div>`;
+ const last=G.si===S0.st.length-1;
+ foot(`<div class="sctl"><button class="btn ghost" id="sc-prev" ${G.si?'':'disabled'}>Kembali</button><button class="mini" id="sc-say" aria-label="Dengarkan">${ic('play')}</button></div><div class="sctl"><button class="btn ghost" id="sc-skip">${G.next?'Lewati adegan':'Tutup'}</button><button class="btn" id="sc-next">${last?(G.next?'Mulai tantangan':'Selesai'):'Lanjut'}</button></div>`);
+ G.i=G.si;$g('#gm-bar').style.width=((G.si+1)/S0.st.length*100)+'%';
+}
+function sayStep(){const st=G.sc.st[G.si];try{say(st.b.map(x=>x[0]).join(' ').replace(/[…]/g,'').replace(/\s+,/g,','))}catch(e){}}
+function openScene(key,after){
+ const sc=SC[key];if(!sc)return after&&after();
+ show();head(sc.t||'Adegan');
+ G={scene:1,sc,si:0,next:after,id:key,fin:0};sceneRend();
+}
+const GRQ=g=>shuf(g.qs).map(x=>({q:x[0],opts:shuf(x[1].map((t,i)=>[t,i===x[2]])),ex:x[3],ans:x[1][x[2]]}));
+function grammarStart(id){
+ const g=GRAM.find(x=>x.id===id);if(!g)return;
+ openScene(id,()=>{begin({id,title:g.t,cat:'read',rounds:GRQ(g),rend:grRend});$g('#gm-title').textContent=g.t});
+ $g('#gm-title').textContent=g.t;
+}
+function grRend(r){
+ const hasGap=/_{2,}/.test(r.q),sent=hasGap?r.q.replace(/_{2,}/,'<span class="gap" id="gm-gap">&nbsp;&nbsp;&nbsp;&nbsp;</span>'):r.q;
+ $g('#gm-st').innerHTML=`<div class="stg day" style="min-height:150px;display:flex;align-items:flex-end;justify-content:center;gap:18px;padding:12px 0 22px" id="gm-stg">${chib(LOOKS[G.i%4],'think','',true)}</div><div class="gsent">${sent}</div><div class="gopts">${r.opts.map((o,i)=>`<button class="tile" data-o="${i}">${esc(o[0])}</button>`).join('')}</div>`;
+}
+function grAnswer(i){
+ const r=G.cur,ok=r.opts[i][1];if(!answered(ok,r))return;
+ const gap=$g('#gm-gap'),btn=document.querySelectorAll('.gopts .tile')[i],ch=document.querySelector('#gm-stg .ch');
+ if(gap){gap.textContent=r.opts[i][0];gap.classList.add('fill',ok?'ok':'no')}
+ btn.classList.add(ok?'ok':'no');document.querySelectorAll('.gopts .tile').forEach(b=>b.disabled=true);
+ if(!ok){document.querySelectorAll('.gopts .tile')[r.opts.findIndex(o=>o[1])].classList.add('ok')}
+ if(ch){ch.classList.add(ok?'cheer':'sad');if(ok){const st=$g('#gm-stg');spark(st,st.clientWidth/2,st.clientHeight-60)}}
+ feedback(ok,(ok?'':`Jawaban: <b>${esc(r.ans)}</b>. `)+esc(r.ex||''));
+}
+
+/* ---------- kartu & hero di halaman Verb Forge ---------- */
+const ICO={
+ gate:'<svg class="ico" viewBox="0 0 88 64"><defs><radialGradient id="g1"><stop offset="0" stop-color="#9a6ae8"/><stop offset="1" stop-color="#2a1550"/></radialGradient></defs><path d="M14 62V30a30 30 0 0 1 60 0v32z" fill="url(#g1)" stroke="#c9a254" stroke-width="4"/><circle cx="44" cy="40" r="8" fill="#fff" opacity=".7"><animate attributeName="r" values="6;11;6" dur="2.4s" repeatCount="indefinite"/></circle></svg>',
+ monster:'<svg class="ico" viewBox="0 0 88 64"><path d="M10 52a34 38 0 0 1 68 0v6H10z" fill="#e0822b"/><circle cx="34" cy="30" r="8" fill="#fff"/><circle cx="56" cy="30" r="8" fill="#fff"/><circle cx="36" cy="31" r="4" fill="#222"/><circle cx="58" cy="31" r="4" fill="#222"/><path d="M26 44q18 14 36 0v5q-18 16-36 0z" fill="#3a0f1a"><animate attributeName="d" values="M26 44q18 14 36 0v5q-18 16-36 0z;M26 44q18 4 36 0v3q-18 4-36 0z;M26 44q18 14 36 0v5q-18 16-36 0z" dur="2s" repeatCount="indefinite"/></path></svg>',
+ forge:'<svg class="ico" viewBox="0 0 88 64"><path d="M10 40h60q8 0 8 6H14q-6-2-4-6z" fill="#5d6577"/><rect x="34" y="46" width="22" height="14" fill="#5d6577"/><g><animateTransform attributeName="transform" type="rotate" values="-35 60 20;10 60 20;-35 60 20" dur="1.2s" repeatCount="indefinite"/><rect x="56" y="8" width="5" height="26" rx="2" fill="#a8743a"/><rect x="44" y="4" width="26" height="12" rx="3" fill="#9aa3b5"/></g><circle cx="30" cy="36" r="2.6" fill="#ffcf6a"><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></circle></svg>',
+ sound:'<svg class="ico" viewBox="0 0 88 64"><rect x="8" y="16" width="20" height="44" rx="9" fill="#6b93d0" stroke="#cfe0ff" stroke-width="3"/><rect x="34" y="16" width="20" height="44" rx="9" fill="#6b93d0" stroke="#cfe0ff" stroke-width="3"/><rect x="60" y="16" width="20" height="44" rx="9" fill="#6b93d0" stroke="#cfe0ff" stroke-width="3"/><circle cx="44" cy="8" r="6" fill="#fff"><animate attributeName="cy" values="4;30;4" dur="2s" repeatCount="indefinite"/></circle></svg>'
+};
+const GAMES=[['gate','Gerbang Waktu','Pilih gerbang V1, V2, atau V3 yang cocok dengan petunjuk waktunya.','gm-gate'],['monster','Monster Pola','Beri makan monster AAA, ABB, ABC, atau ABA dengan kata kerja yang pas.','gm-monster'],['forge','Tempa Kata Kerja','Tempa V2 dan V3 dari kepingan di atas landasan.','gm-forge'],['sound','Mesin Bunyi -ed','Dengar kata, lalu masukkan ke tabung /t/, /d/, atau /id/.','gm-sound']];
+function paintHero(){
+ const h=$g('#gm-hero');if(!h)return;
+ const star=n=>{try{return `<div class="stars">${[1,2,3].map(i=>`<svg class="i ${i<=n?'on':''}"><use href="#i-star"/></svg>`).join('')}</div>`}catch(e){return ''}};
+ h.innerHTML=`<div class="gmhero"><div class="stg warm" style="min-height:0;padding:14px 8px 24px;border-radius:16px;display:flex;gap:6px">${chib(LOOKS[0],'smile','wave',true)}${chib(LOOKS[1],'cheer','',true)}</div><div><h2>MESIN WAKTU KATA KERJA</h2><p class="note">Belajar V1·V2·V3 sambil main: 4 game kecil, tanpa hafalan kering. Tonton dulu pengenalannya (±1 menit).</p><div style="margin-top:8px"><button class="btn sm" data-gm="intro">Tonton pengenalan</button></div></div></div>`+
+ `<div class="grid">${GAMES.map(g=>`<button class="gmc" data-gm="${g[0]}"><span class="tag">GAME</span>${ICO[g[0]]}<b>${g[1]}</b><span>${g[2]}</span>${star((typeof S!=='undefined'&&S.done[g[3]])||0)}</button>`).join('')}</div>`;
+}
+
+/* ---------- penghubung ---------- */
+const ROUNDS={
+ gate:{t:'Gerbang Waktu',id:'gm-gate',cat:'verbs',r:gateRounds,f:gateRend},
+ monster:{t:'Monster Pola',id:'gm-monster',cat:'verbs',r:monsterRounds,f:monsterRend},
+ forge:{t:'Tempa Kata Kerja',id:'gm-forge',cat:'verbs',r:forgeRounds,f:forgeRend},
+ sound:{t:'Mesin Bunyi -ed',id:'gm-sound',cat:'verbs',r:soundRounds,f:soundRend}
+};
+function startGame(k){const g=ROUNDS[k];if(!g)return;begin({id:g.id,title:g.t,cat:g.cat,rounds:g.r(),rend:g.f});G.kind=k}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-gm]');
+ if(t&&!t.closest('#gm')){const k=t.dataset.gm;if(k==='intro')openScene('vb-intro',null);else startGame(k);return}
+ if(!G&&!t)return;
+ const root=e.target.closest('#gm');if(!root)return;
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='gm-x'){if(G&&!G.fin&&(G.done>0||G.scene)&&!G.confirm&&G.i>1){G.confirm=1;toast('Tekan X lagi untuk keluar. Progres sesi ini hilang.');setTimeout(()=>{if(G)G.confirm=0},2500);return}closeGm();return}
+ if(!G)return;
+ if(G.scene){
+  if(b.id==='sc-next'){if(G.si<G.sc.st.length-1){G.si++;sceneRend();sayStep()}else{const n=G.next;if(n){G=null;n()}else closeGm()}}
+  else if(b.id==='sc-prev'&&G.si>0){G.si--;sceneRend()}
+  else if(b.id==='sc-skip'){const n=G.next;if(n){G=null;n()}else closeGm()}
+  else if(b.id==='sc-say')sayStep();
+  return}
+ if(b.dataset.say){try{say(b.dataset.say)}catch(x){}return}
+ if(b.id==='gm-next'){nextRound();return}
+ if(b.id==='gm-done'){closeGm();return}
+ if(b.id==='gm-again'){if(G.kind)startGame(G.kind);else if(G.id&&/^gr-/.test(G.id))grammarStart(G.id);return}
+ if(G.fin)return;
+ if(b.dataset.g!=null)gateAnswer(+b.dataset.g);
+ else if(b.dataset.m)monsterAnswer(b.dataset.m);
+ else if(b.dataset.b)soundAnswer(b.dataset.b);
+ else if(b.dataset.t!=null)forgeFill(b.dataset.t);
+ else if(b.id==='gm-forge')forgeGo();
+ else if(b.dataset.o!=null)grAnswer(+b.dataset.o);
+});
+document.addEventListener('click',e=>{const s=e.target.closest('.slot');if(s&&G&&!G.fin&&G.kind==='forge')forgeClear(+s.dataset.s)});
+document.addEventListener('keydown',e=>{
+ if(!G||$g('#gm').hidden)return;
+ if(e.key==='Enter'){const n=$g('#gm-next')||$g('#sc-next')||$g('#gm-done');if(n){e.preventDefault();n.click()}}
+ if(e.key==='Escape')closeGm();
+});
+
+window.GM={intercept(id){if(/^gr-\d+$/.test(id)){grammarStart(id);return true}return false},open:startGame,scene:openScene,chib,LOOKS,paint:paintHero};
+document.addEventListener('DOMContentLoaded',paintHero);
+if(document.readyState!=='loading')paintHero();
+window.addEventListener('hashchange',()=>setTimeout(paintHero,30));
+})();
+
 }
 
 </script>
