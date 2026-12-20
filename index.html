@@ -287,6 +287,72 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-3px}
 .nvct .btn,.nvct .mini{flex:none}
 
 </style>
+<style id="hv-css">
+/* ===== HV: banner per menu ===== */
+.vh.hvh{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line2);padding:clamp(18px,4vw,34px);min-height:clamp(150px,22vw,200px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:6px;box-shadow:0 24px 60px -34px #000;background:#0d0c0a}
+.hvb{position:absolute;inset:0;z-index:0}
+.hvb svg{width:100%;height:100%;display:block}
+.hvb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.86) 0,rgba(8,8,10,.6) 48%,rgba(8,8,10,.08) 100%),linear-gradient(0deg,rgba(8,8,10,.55),transparent 55%)}
+.vh.hvh h1,.vh.hvh p{position:relative;z-index:1}
+.vh.hvh h1{text-shadow:0 2px 16px #000}
+.vh.hvh p{text-shadow:0 1px 10px #000;color:#d8d0bd}
+.hvf{animation:hvFloat 5s ease-in-out infinite alternate}
+@keyframes hvFloat{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.hvg{animation:hvGlow 2.4s ease-in-out infinite alternate}
+@keyframes hvGlow{from{opacity:.45}to{opacity:1}}
+.hvw{animation:hvWave 1.6s ease-in-out infinite;opacity:0}
+@keyframes hvWave{0%{opacity:0}30%{opacity:.95}100%{opacity:0}}
+.hvq{transform-box:fill-box;transform-origin:0 100%;animation:hvQuill 2.2s ease-in-out infinite alternate}
+@keyframes hvQuill{from{transform:rotate(-4deg)}to{transform:rotate(5deg) translateX(-10px)}}
+@media(max-width:560px){.hvb::after{background:linear-gradient(0deg,rgba(8,8,10,.9),rgba(8,8,10,.35) 75%)}}
+
+
+.stars svg.i:not(.on){opacity:.22;filter:grayscale(1)}
+/* AU: karakter bicara + gelombang suara */
+.avs{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(18px,6vw,60px);min-height:160px;padding:14px 12px 20px;margin:2px 0 6px;border-radius:16px;border:1px solid var(--line2);overflow:hidden;background:linear-gradient(#1b2a52 0,#2d3f78 56%,#3a2c52 57%,#241c33 100%)}
+.avs.warm{background:linear-gradient(#2a1a3a 0,#6a3a52 52%,#e0925a 57%,#3a2330 58%,#241520 100%)}
+.avs::before{content:"";position:absolute;inset:0;background:radial-gradient(1.6px 1.6px at 12% 20%,#fff8 50%,transparent 51%),radial-gradient(1.6px 1.6px at 74% 14%,#fff8 50%,transparent 51%),radial-gradient(1.6px 1.6px at 44% 28%,#fff6 50%,transparent 51%);pointer-events:none}
+.who{position:relative;z-index:1;width:var(--w,84px);transition:transform .25s,filter .25s;filter:saturate(.75) brightness(.85)}
+.who .ch{--w:100%;display:block;width:100%}
+.who .ch.o{position:absolute;left:0;top:0;opacity:0}
+.who .ch.o .bdy,.who .ch.o .eye{animation:none}
+.who.talk{transform:translateY(-4px) scale(1.07);filter:none}
+.who.talk .ch.o{animation:auMouth .28s steps(1) infinite}
+@keyframes auMouth{0%{opacity:1}50%{opacity:0}}
+.who .nmt{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);font-family:var(--ui);font-size:10.5px;letter-spacing:.12em;color:#fff;opacity:.85;white-space:nowrap}
+.who::after{content:"";position:absolute;left:50%;top:-6px;width:30px;height:30px;margin-left:-15px;border-radius:50%;border:2px solid #f0d792;opacity:0}
+.who.talk::after{animation:auRing .9s ease-out infinite}
+@keyframes auRing{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.1);opacity:0}}
+.wv{display:flex;align-items:center;gap:3px;height:46px;align-self:center;z-index:1}
+.wv i{display:block;width:4px;height:6px;border-radius:2px;background:#f0d792;opacity:.35}
+.avs:has(.talk) .wv i,.avs.hear .wv i{animation:auWave .7s ease-in-out infinite;opacity:1}
+.avs.hear .wv i{background:#fb7185}
+.wv i:nth-child(2){animation-delay:-.1s!important}.wv i:nth-child(3){animation-delay:-.25s!important}.wv i:nth-child(4){animation-delay:-.4s!important}.wv i:nth-child(5){animation-delay:-.15s!important}.wv i:nth-child(6){animation-delay:-.5s!important}.wv i:nth-child(7){animation-delay:-.3s!important}
+@keyframes auWave{0%,100%{height:6px}50%{height:42px}}
+.avs.hear .who{animation:auNod 1.1s ease-in-out infinite;filter:none}
+@keyframes auNod{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) rotate(-2deg)}}
+.avs .tag{position:absolute;right:10px;top:8px;font-family:var(--ui);font-size:11px;letter-spacing:.14em;color:#f0d792;opacity:.8}
+/* Mic yang lebih hidup */
+.mic{position:relative}
+.mic.live::before,.mic.live::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #fb7185;animation:auRing 1.4s ease-out infinite}
+.mic.live::after{animation-delay:.7s}
+/* Cinema */
+.screen.cs2{display:block;padding:0;background:#0a0a0b;aspect-ratio:16/9;min-height:280px}
+.screen.cs2 .bars{left:0!important;right:0!important;width:100%!important;max-width:none!important;height:9%!important}
+.screen.cs2 .csn{position:absolute;inset:0}
+.screen.cs2 .csn svg{width:100%;height:100%;display:block}
+.screen.cs2 .set{inset:auto;top:11%;right:3%;left:auto;width:auto;display:block;font-size:22px;letter-spacing:.1em;opacity:.8;z-index:3}
+.screen.cs2 .cast{position:absolute;left:0;right:0;bottom:40%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,5vw,50px);z-index:2}
+.screen.cs2 .cast .who{--w:clamp(52px,9vw,78px)}
+.screen.cs2 .sub{font-size:clamp(13px,1.7vw,17px)!important;padding:6px 12px!important;position:absolute;left:50%;bottom:10%;transform:translateX(-50%);z-index:4;width:max-content;max-width:92%}
+.screen.cs2 .bars{z-index:5}
+.screen.cs2 .rain{position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(105deg,transparent 0 9px,rgba(190,220,255,.3) 9px 10px);background-size:60px 60px;animation:auRain .45s linear infinite;opacity:.55;pointer-events:none}
+@keyframes auRain{to{background-position:-24px 60px}}
+.screen.cs2 .pulse{position:absolute;left:0;right:0;top:0;height:100%;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(220,30,50,.35),transparent 60%);animation:auAlarm 1s ease-in-out infinite;opacity:0}
+.screen.cs2.alarm .pulse{opacity:1}
+@keyframes auAlarm{0%,100%{opacity:.15}50%{opacity:.8}}
+@media(prefers-reduced-motion:reduce){.who.talk,.who.talk::after,.wv i,.mic.live::before,.mic.live::after,.screen.cs2 .rain{animation:none!important}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -335,11 +401,27 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-3px}
 .pill{display:flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:rgba(12,11,10,.7);font-family:"Rajdhani",sans-serif;font-weight:700;font-size:15px;white-space:nowrap}
 .pill.f{color:#FB923C}.pill.h{color:var(--down)}.pill.g{color:#67E8F9}
 @media(max-width:860px){.top{flex-wrap:wrap;height:auto;padding:8px 12px;gap:6px}.nav{order:3;flex-basis:100%;height:40px}.mark span{display:none}.stats{margin-left:auto}}
+
+/* SIDEBAR */
+.nav a::before{content:attr(data-i);margin-right:10px;font-size:16px;filter:saturate(.7)}
+@media(min-width:861px){
+ .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,4,11,.96)}
+ body{padding-left:216px}
+ .top{margin-left:-216px;padding-left:24px}
+ .nav{position:fixed;left:0;top:58px;bottom:0;width:216px;height:auto;flex:none;flex-direction:column;gap:2px;padding:14px 10px;overflow-y:auto;background:linear-gradient(180deg,rgba(8,7,14,.97),rgba(5,4,11,.97));border-right:1px solid var(--line);z-index:19}
+ .nav a{height:42px;padding:0 14px;border-radius:9px;font-size:14px}
+ .nav a:hover{background:rgba(201,162,84,.08)}
+ .nav a[aria-current=page]{background:linear-gradient(90deg,rgba(201,162,84,.30),rgba(201,162,84,.05));box-shadow:inset 3px 0 0 var(--v2)}
+ .nav a[aria-current=page]::after{display:none}
+ .nav::-webkit-scrollbar{display:block;width:6px}.nav::-webkit-scrollbar-thumb{background:rgba(201,162,84,.25);border-radius:3px}
+ .nav{scrollbar-width:thin}
+}
+@media(max-width:860px){.nav a::before{margin-right:6px}}
 </style>
 <header class="top">
  <div class="mark"><i>&#9670;</i><span>TOEIC HUNTER</span></div>
  <nav class="nav" id="nav" aria-label="Menu utama">
-  <a href="#beranda">BERANDA</a><a href="#conversation">CONVERSATION</a><a href="#peta">PETA</a><a href="#verb">V1·V2·V3</a><a href="#vocab">VOCAB</a><a href="#grammar">GRAMMAR</a><a href="#listening">LISTENING</a><a href="#reading">READING</a><a href="#speaking">SPEAKING</a><a href="#writing">WRITING</a><a href="#cinema">CINEMA</a><a href="#boss">BOSS</a><a href="#profil">PROFIL</a>
+  <a href="#beranda" data-i="🏠">BERANDA</a><a href="#conversation" data-i="💬">CONVERSATION</a><a href="#peta" data-i="🗺️">PETA</a><a href="#verb" data-i="⚡">V1·V2·V3</a><a href="#vocab" data-i="📖">VOCAB</a><a href="#grammar" data-i="✍️">GRAMMAR</a><a href="#listening" data-i="🎧">LISTENING</a><a href="#reading" data-i="📚">READING</a><a href="#speaking" data-i="🎤">SPEAKING</a><a href="#writing" data-i="📝">WRITING</a><a href="#cinema" data-i="🎬">CINEMA</a><a href="#boss" data-i="👹">BOSS</a><a href="#profil" data-i="🛡️">PROFIL</a>
  </nav>
  <div class="stats">
   <button id="au-chip" type="button" aria-label="Akun dan sinkron">MASUK</button>
@@ -648,7 +730,7 @@ header.classic h1 em{display:block;font-style:normal;background:linear-gradient(
 
 <!-- ================= GRAMMAR ================= -->
 <section class="view" id="v-grammar">
- <div class="vh"><h1>Grammar Arena</h1><p>12 bab yang paling sering diuji di Part 5 &amp; 6. Tiap bab dibuka adegan animasi singkat (karakter dan kata-kata yang bergerak), lalu ronde game isi kalimat.</p></div>
+ <div class="vh"><h1>Grammar Arena</h1><p>20 bab yang paling sering diuji di Part 5 &amp; 6. Tiap bab dibuka adegan animasi singkat (karakter dan kata-kata yang bergerak), lalu ronde game isi kalimat.</p></div>
  <div class="grid" id="gr-grid"></div>
  <div class="sys ai-only" style="width:100%;margin-top:22px;flex-direction:column;align-items:stretch;gap:10px"><h3><svg class="i"><use href="#i-bolt"/></svg>TANYA TUTOR AI</h3><p class="note">Bingung soal grammar atau arti kalimat? Tanya di sini, jawaban dalam Bahasa Indonesia.</p><textarea id="tu-q" style="min-height:80px" placeholder="Contoh: kapan pakai 'since' dan 'for'?"></textarea><div><button class="btn sm" id="tu-go">Tanya</button></div><div class="out" id="tu-out"></div></div>
 </section>
@@ -2239,6 +2321,113 @@ const GRAM=[
 ['Her second presentation was ___ than the first.',['good','better','best','more good'],1,'good – better – best.'],
 ['If we had left earlier, we ___ the train.',['would catch','will catch','would have caught','caught'],2,'Conditional 3.']]}
 ];
+GRAM.push(
+{id:'gr-13',t:'Modal Verbs',sub:'can, could, should, must, may',info:`<div class="f">Subjek + <u>modal</u> + V1</div><p>Modal tidak diberi <b>-s</b> dan tidak diikuti <b>to</b>. Kata kerja setelahnya selalu bentuk dasar (V1).</p><ul><li><b>can / could</b>: kemampuan, izin; <b>could</b> lebih sopan untuk permintaan.</li><li><b>should</b>: saran. <b>must / have to</b>: kewajiban. <b>must not</b>: dilarang.</li><li><b>may / might</b>: kemungkinan atau izin formal. <b>must be</b>: kesimpulan yakin.</li><li>Masa lalu: <b>modal + have + V3</b> → I <b>should have called</b> (seharusnya aku menelepon).</li></ul>`,qs:[
+['You ___ wear a helmet on the construction site. It is mandatory.',['should','must','might','could'],1,'Aturan wajib → must.'],
+['She ___ speak three languages.',['can','cans','can to','is can'],0,'Modal tidak pakai -s atau to.'],
+['Visitors ___ park here. It is a no-parking zone.',['must not',"don't must",'not must',"aren't must"],0,'Dilarang → must not.'],
+['___ you please send me the report by noon?',['Could','Are','Would to','Must to'],0,'Permintaan sopan → Could you…?'],
+['The manager ___ be in a meeting. His door is closed.',['must','would to','may to','will to'],0,'Kesimpulan yakin → must be.'],
+['If you feel sick, you ___ see a doctor.',['should','shoulds','should to','are should'],0,'Saran → should + V1.'],
+['Employees ___ submit their timesheets every Friday.',['have to','has to','having to','must to'],0,'Subjek jamak → have to. (must tidak pakai to)'],
+['They ___ have left already. Their desks are empty.',['might','might to','mights','are might'],0,'Kemungkinan di masa lalu → might have + V3.'],
+['I should ___ you about the delay yesterday.',['tell','told','have told','telling'],2,'Seharusnya (tapi tidak) → should have + V3.'],
+['He ___ not find the file, so he asked IT for help.',['can','could','will','must'],1,'Kejadian lampau → could.'],
+['Which sentence is correct?',['She can swims.','She cans swim.','She can swim.','She can to swim.'],2,'can + V1, tanpa -s dan tanpa to.'],
+['___ I borrow your pen?',['May','Am','Do','Will to'],0,'Minta izin sopan → May I…?']]},
+{id:'gr-14',t:'Subject–Verb Agreement',sub:'kata kerja harus cocok dengan subjek',info:`<div class="f">The <u>list</u> of items <u>is</u> on the desk.</div><p>Cari <b>subjek intinya</b>, abaikan kata di antaranya (of …, along with …). Subjek tunggal → kata kerja tunggal.</p><ul><li><b>each, every, everyone, somebody</b> → tunggal. <b>both, few, many</b> → jamak.</li><li><b>The number of</b> + jamak → <b>is</b>. <b>A number of</b> + jamak → <b>are</b>.</li><li><b>Either … or / neither … nor</b>: ikut subjek yang paling dekat.</li><li>Kata tak terhitung (<b>information, equipment, advice</b>) dan nama pelajaran (<b>mathematics</b>) → tunggal.</li></ul>`,qs:[
+['The list of items ___ on the desk.',['is','are','were','be'],0,'Subjek inti: list (tunggal).'],
+['Each of the employees ___ a badge.',['have','has','are having','having'],1,'Each → tunggal.'],
+['The information in these files ___ confidential.',['are','is','were','have been'],1,'Information tidak terhitung → is.'],
+['Both managers ___ the new plan.',['approves','approve','approving','is approve'],1,'Both → jamak.'],
+['Neither the director nor the assistants ___ available.',['is','was','are','has'],2,'Ikut subjek terdekat: assistants → are.'],
+['A number of customers ___ complained.',['has','have','is','was'],1,'A number of + jamak → jamak.'],
+['The number of applicants ___ increased.',['have','has','are','were'],1,'The number of → tunggal.'],
+['Everyone in the team ___ a laptop.',['have','has','are','were'],1,'Everyone → tunggal.'],
+['The equipment in the lab ___ new.',['are','is','were','have'],1,'Equipment tidak terhitung → is.'],
+['My supervisor, along with two engineers, ___ visiting the plant.',['are','is','were','have'],1,'Subjek inti: supervisor → is.'],
+['Either the manager or the interns ___ going to present.',['is','are','was','has'],1,'Terdekat: interns → are.'],
+['Mathematics ___ my favorite subject.',['are','is','were','have been'],1,'Nama pelajaran → tunggal.']]},
+{id:'gr-15',t:'Artikel & Quantifier',sub:'a/an/the, much/many, few/little',info:`<div class="f">a / an · the · some / any · much / many · few / little</div><p><b>a/an</b> untuk benda tunggal yang belum spesifik (pakai <b>an</b> kalau bunyi awalnya vokal: <b>an</b> hour, <b>a</b> university). <b>the</b> untuk yang sudah jelas atau unik.</p><ul><li>Terhitung: <b>many, few, a few, several</b>. Tak terhitung: <b>much, little, a little</b>.</li><li><b>few / little</b> = hampir tidak ada (negatif). <b>a few / a little</b> = ada sedikit (positif).</li><li><b>some</b> di kalimat positif, <b>any</b> di negatif dan tanya.</li></ul>`,qs:[
+['I need ___ umbrella. It is raining.',['a','an','some','many'],1,'Umbrella berbunyi awal vokal → an.'],
+['She works at ___ university in Bandung.',['a','an','the','these'],0,'University dibaca /yu/ → a.'],
+['How ___ money do you have?',['many','much','few','a few'],1,'Money tak terhitung → much.'],
+['There are ___ chairs in the meeting room.',['much','little','a few','a little'],2,'Chairs terhitung, ada sedikit → a few.'],
+["We have ___ time left. Let's hurry.",['few','little','many','a few'],1,'Time tak terhitung, hampir habis → little.'],
+['Could I have ___ water, please?',['a','an','some','many'],2,'Tak terhitung, permintaan → some.'],
+['I did not receive ___ emails today.',['some','any','a','an'],1,'Negatif → any.'],
+['The sun rises in ___ east.',['a','an','the','some'],2,'Arah mata angin → the.'],
+['He has ___ experience in marketing, so he knows the market well.',['a lot of','many','few','a few'],0,'Experience tak terhitung → a lot of.'],
+['Only ___ people attended the seminar, so it was cancelled.',['a little','few','much','a great deal of'],1,'Hampir tidak ada orang → few.'],
+['Please give me ___ hour to finish.',['a','an','the','some'],1,'Hour berbunyi awal vokal → an.'],
+['There is ___ milk in the fridge, so I can make you coffee.',['a little','a few','many','few'],0,'Milk tak terhitung, cukup → a little.']]},
+{id:'gr-16',t:'Conditional (If)',sub:'tipe 0, 1, 2, 3 dan unless',info:`<div class="f">If + present, will + V1 · If + past, would + V1 · If + had + V3, would have + V3</div><ul><li><b>Tipe 0</b> (fakta): If water reaches 100°C, it <b>boils</b>.</li><li><b>Tipe 1</b> (mungkin terjadi): If it rains, we <b>will</b> stay.</li><li><b>Tipe 2</b> (tidak nyata sekarang): If I <b>were</b> you, I <b>would</b> accept. (were untuk semua subjek)</li><li><b>Tipe 3</b> (penyesalan lampau): If she <b>had studied</b>, she <b>would have passed</b>.</li><li><b>Unless</b> = if not, kata kerjanya positif. Formal: <b>Should</b> you need help… / <b>Had</b> I known…</li></ul>`,qs:[
+['If it rains tomorrow, we ___ the event indoors.',['will hold','would hold','held','have held'],0,'Tipe 1 → will + V1.'],
+['If I ___ more money, I would buy a new laptop.',['have','had','will have','would have'],1,'Tipe 2 → if + past.'],
+['If she had studied harder, she ___ the test.',['would pass','will pass','would have passed','passed'],2,'Tipe 3 → would have + V3.'],
+['Unless you ___ the form, we cannot process your request.',['submit',"don't submit",'will submit','submitted'],0,'Unless = if not, jadi kata kerja positif.'],
+['If the machine ___, call the technician.',['stop','stops','stopped','will stop'],1,'Setelah if → present.'],
+['If I ___ you, I would accept the offer.',['am','was','were','be'],2,'Pengandaian → were.'],
+['If water reaches 100°C, it ___.',['boil','boils','will boiled','would boil'],1,'Fakta ilmiah → present.'],
+["We would have finished earlier if the system ___ down.",["didn't go","hadn't gone","doesn't go","won't go"],1,'Tipe 3 → had + V3.'],
+['If you need any help, ___ free to contact us.',['feel','will feel','you feel','felt'],0,'Hasil berupa ajakan → V1 polos.'],
+['What would you do if you ___ the lottery?',['win','won','will win','would win'],1,'Tipe 2 → if + past.'],
+['Had I known about the delay, I ___ earlier.',['would leave','would have left','will leave','left'],1,'Had I known = if I had known → would have + V3.'],
+['___ you have any questions, please call me.',['Should','Would','Might','Did'],0,'Formal: Should you have… = If you have…']]},
+{id:'gr-17',t:'Adjektiva -ing / -ed',sub:'interesting vs interested',info:`<div class="f">The movie is bor<u>ing</u>. · I am bor<u>ed</u>.</div><p><b>-ing</b> = yang <b>menyebabkan</b> perasaan (benda, situasi). <b>-ed</b> = yang <b>merasakan</b> (orang).</p><ul><li>Sebelum kata benda: <b>a broken printer</b> (rusak, pasif), <b>a running machine</b> (sedang berjalan, aktif).</li><li>Setelah kata benda: <b>the report written by Tom</b> (yang ditulis Tom), <b>people waiting</b> (orang yang menunggu).</li></ul>`,qs:[
+['The training session was very ___.',['interesting','interested','interest','interests'],0,'Sesi (benda) menyebabkan rasa → -ing.'],
+['I was ___ by the results.',['surprising','surprised','surprise','surprises'],1,'Orang yang merasakan → -ed.'],
+['The ___ printer is in the storage room.',['breaking','broken','break','breaks'],1,'Printer yang rusak → broken.'],
+['Customers are ___ with the new service.',['satisfying','satisfied','satisfaction','satisfy'],1,'Customers merasakan → -ed.'],
+['It was an ___ experience for the interns.',['excited','exciting','excite','excitement'],1,'Pengalaman menyebabkan rasa → exciting.'],
+['The manager looked ___ after the long meeting.',['tiring','tired','tire','tires'],1,'Manajer merasakan lelah → tired.'],
+['The report ___ by the finance team is ready.',['writes','wrote','written','writing'],2,'Laporan yang ditulis → written.'],
+['The ___ news made everyone worried.',['shocked','shocking','shock','shocks'],1,'Berita menyebabkan kaget → shocking.'],
+['She felt ___ because she had too much work.',['overwhelming','overwhelmed','overwhelm','overwhelms'],1,'Dia yang merasakan → overwhelmed.'],
+['The people ___ in the lobby are our guests.',['waiting','waited','waits','to waited'],0,'Orang yang sedang menunggu → waiting.'],
+['This is a very ___ schedule. We have no free time.',['demanded','demanding','demand','demands'],1,'Jadwal yang menuntut → demanding.'],
+['All ___ items will be refunded.',['damaging','damaged','damage','damages'],1,'Barang yang rusak → damaged.']]},
+{id:'gr-18',t:'Kata Ganti',sub:'my/mine, himself, each other',info:`<div class="f">I-me-my-mine-myself · he-him-his-his-himself · they-them-their-theirs-themselves</div><ul><li><b>Subjek</b> sebelum kata kerja: I, he, they. <b>Objek</b> setelah kata kerja atau preposisi: me, him, them.</li><li><b>Possessive adjective</b> sebelum benda: <b>my</b> pen, <b>its</b> profits. <b>Possessive pronoun</b> menggantikan benda: The pen is <b>mine</b>.</li><li><b>Reflexive</b> (-self) kalau pelaku = sasaran atau untuk penekanan: He fixed it by <b>himself</b>.</li><li><b>each other</b> = saling. Awas: <b>its</b> (milik) ≠ <b>it's</b> (it is).</li></ul>`,qs:[
+['Please send the invoice to ___ by Friday.',['I','me','my','mine'],1,'Setelah preposisi → objek: me.'],
+['That is not my pen. ___ is in my bag.',['Me','My','Mine','Myself'],2,'Menggantikan "my pen" → Mine.'],
+['The company increased ___ profits last year.',["it's",'its',"their's",'it'],1,'Sebelum benda → its.'],
+['He fixed the machine by ___.',['him','his','himself','he'],2,'Dikerjakan sendiri → himself.'],
+['Anna and I trust ___ completely.',['each other','ourself','us other','one'],0,'Saling percaya → each other.'],
+['The manager asked ___ to join the meeting.',['we','us','our','ours'],1,'Objek → us.'],
+['These documents are ___, not yours.',['their','theirs','them','they'],1,'Tanpa benda setelahnya → theirs.'],
+['The CEO ___ will present the results.',['her','hers','herself','she'],2,'Penekanan: CEO sendiri → herself.'],
+['I introduced ___ to the new clients.',['me','my','myself','mine'],2,'Pelaku = sasaran → myself.'],
+['Every employee must bring ___ ID card.',['their','them','theirs','themselves'],0,'Sebelum benda → their.'],
+['You use this tool at ___ own risk.',['you','your','yours','yourselves'],1,'Sebelum benda → your.'],
+['The two teams respect ___.',['each other','each others','one other','himself'],0,'Saling menghormati → each other.']]},
+{id:'gr-19',t:'Kalimat Tidak Langsung',sub:'said that…, tense mundur',info:`<div class="f">"I <u>am</u> busy." → He said he <u>was</u> busy.</div><p>Saat melaporkan ucapan, tense <b>mundur satu langkah</b>.</p><ul><li>am/is/are → <b>was/were</b> · will → <b>would</b> · can → <b>could</b> · have → <b>had</b> · past → <b>past perfect</b>.</li><li>Waktu: tomorrow → <b>the next day</b>, yesterday → <b>the day before</b>, now → <b>then</b>.</li><li><b>say</b> (tanpa orang), <b>tell</b> + orang: She <b>told me</b> that…</li><li>Pertanyaan → <b>if / whether</b> + urutan biasa. Perintah → <b>told + orang + (not) to V1</b>.</li></ul>`,qs:[
+['He said, "I am busy." → He said that he ___ busy.',['is','was','were','be'],1,'am/is → was.'],
+['She said, "I will call you." → She said she ___ call me.',['will','would','can','did'],1,'will → would.'],
+['The manager told ___ that the deadline had changed.',['us','to us','for us','of us'],0,'tell + orang langsung.'],
+['He asked, "Where do you work?" → He asked me where I ___.',['work','worked','do work','am work'],1,'Mundur → worked, urutan biasa.'],
+['She said, "I have finished." → She said she ___ finished.',['has','had','have','was'],1,'have → had.'],
+['He asked, "Are you ready?" → He asked ___ I was ready.',['that','if','what','then'],1,'Pertanyaan ya/tidak → if.'],
+['Tom said, "I will visit tomorrow." → Tom said he would visit ___.',['tomorrow','the next day','yesterday','now'],1,'tomorrow → the next day.'],
+['The doctor ___ me to rest.',['said','told','spoke','talked'],1,'told + orang + to V1.'],
+['"Don\'t be late," she said. → She told us ___ late.',['not to be',"don't be",'to not being','not be'],0,'Perintah negatif → not to + V1.'],
+['"Can you help me?" she asked. → She asked ___ I could help her.',['that','whether','what','which'],1,'Pertanyaan ya/tidak → whether/if.'],
+['He said that he ___ the report the day before.',['sends','sent','had sent','will send'],2,'Lampau → past perfect.'],
+['Which sentence is correct?',['She told that she was tired.','She said me she was tired.','She said that she was tired.','She told to me she was tired.'],2,'said that… (tanpa orang) benar.']]},
+{id:'gr-20',t:'Phrasal Verb Kantor',sub:'set up, carry out, follow up',info:`<div class="f">verb + partikel = makna baru</div><ul><li><b>set up</b> menyiapkan · <b>carry out</b> melaksanakan · <b>look into</b> menyelidiki</li><li><b>fill out</b> mengisi formulir · <b>turn down</b> menolak · <b>follow up</b> menindaklanjuti</li><li><b>find out</b> mencari tahu · <b>put off</b> menunda · <b>come up with</b> menemukan ide</li><li><b>run out of</b> kehabisan · <b>hand in</b> menyerahkan · <b>take over</b> mengambil alih · <b>call off</b> membatalkan</li><li><b>look forward to</b> + V-ing (menantikan). Beberapa bisa dipisah: turn <b>it</b> down, tapi look <b>into</b> it.</li></ul>`,qs:[
+['Please ___ this form and return it to HR.',['fill out','fill over','fill off','fill on'],0,'fill out = mengisi formulir.'],
+['The meeting was ___ because of the storm.',['called off','called on','called up','called in'],0,'call off = membatalkan.'],
+['We are ___ the cause of the error.',['looking into','looking after','looking for to','looking up to'],0,'look into = menyelidiki.'],
+['She ___ the job offer because the salary was low.',['turned down','turned up','turned on','turned in'],0,'turn down = menolak.'],
+['We have ___ paper. Please order more.',['run out of','run into','run over','run after'],0,'run out of = kehabisan.'],
+['I look forward to ___ from you.',['hear','hearing','heard','hears'],1,'look forward to + V-ing.'],
+['Could you come up ___ a better plan?',['with','for','to','at'],0,'come up with = menemukan ide.'],
+["Don't ___ the decision. We need to act now.",['put off','put on','put up','put in'],0,'put off = menunda.'],
+['The new manager will ___ the project next month.',['take over','take off','take after','take up'],0,'take over = mengambil alih.'],
+['He ___ his report to the supervisor yesterday.',['handed in','handed up','handed on','handed at'],0,'hand in = menyerahkan.'],
+['The team will ___ the survey in March.',['carry out','carry on to','carry in','carry off'],0,'carry out = melaksanakan.'],
+['I will ___ with the client after the meeting.',['follow up','follow in','follow by','follow to'],0,'follow up = menindaklanjuti.']]}
+);
+
 
 // Part 5: [soal, pilihan, benar, penjelasan]
 const P5=[
@@ -2377,6 +2566,149 @@ const P7=[
 ['What will Budi most likely do?',['Pick up the client at 11','Move the factory tour','Cancel the visit','Go to Surabaya'],1,'Dina bilang "Yes, please".'],
 ['At 8:16, what does Budi mean by "Got it"?',['He received a package.','He understands the request.','He found a restaurant.','He bought a ticket.'],1,'"Got it" = paham.']]}
 ];
+P1.push(
+['🧑‍🔧 🔧 ⚙️',['A mechanic is repairing a machine.','A woman is cooking dinner.','A man is sleeping.','Some people are dancing.'],0],
+['👩‍💼 📞 🪑',['A woman is talking on the phone.','A woman is planting a tree.','A man is washing a car.','The room is empty.'],0],
+['🚌 🧍 🧍 🧍',['People are waiting for a bus.','A bus is being washed.','A man is riding a horse.','The street is covered with snow.'],0],
+['🧑‍🏫 📊 👥',['A man is giving a presentation.','A man is mopping the floor.','Some people are eating lunch.','A woman is closing a window.'],0],
+['🛒 🥦 🍎 🧍',['A woman is shopping for vegetables.','A man is repairing a road.','Some fruit is being thrown away.','A cart is floating on the water.'],0],
+['🏗️ 👷 👷 🧱',['Some workers are building a wall.','A man is taking a photograph.','The workers are having a meeting.','A truck is crossing a bridge.'],0],
+['🖨️ 📄 🧍',['A man is making copies.','A woman is watering plants.','The printer is being carried outside.','A man is sweeping the floor.'],0],
+['🚪 🔑 🧍‍♀️',['A woman is unlocking a door.','A woman is painting a wall.','Some keys are being sold.','The door is being removed.'],0]
+);
+P2.push(
+['How long will the repair take?',['About two hours.','At the repair shop.','Yes, it\'s broken.'],0,'How long → durasi.'],
+['Who left this umbrella here?',['I think it\'s Ken\'s.','It\'s raining outside.','Under the table.'],0,'Who → orang.'],
+['Could you send me the report by Friday?',['Sure, I\'ll do it.','It\'s on page five.','No, the reporter left.'],0,'Permintaan → setuju. Jebakan: report/reporter.'],
+['Why don\'t we take a short break?',['That sounds great.','It\'s a long way.','Yes, he broke it.'],0,'Ajakan → setuju. Jebakan: break/broke.'],
+['Where can I park my car?',['In the lot behind the building.','At around noon.','It\'s a new model.'],0,'Where → tempat.'],
+['Do you know when the manager will return?',['Next Monday, I believe.','In the manager\'s office.','Yes, it\'s a good return.'],0,'When → waktu.'],
+['Which printer is out of paper?',['The one near the window.','It was printed yesterday.','Two reams, please.'],0,'Which → pilihan.'],
+['Isn\'t the meeting scheduled for three o\'clock?',['No, it was moved to four.','Yes, I\'m a bit meeting.','In the main hall.'],0,'Pertanyaan negatif → jawab fakta.'],
+['How much does the monthly pass cost?',['Thirty dollars.','Every month.','From the ticket office.'],0,'How much → harga.'],
+['Would you rather take the train or the bus?',['The train is faster.','Yes, I would.','At the station.'],0,'Pilihan A atau B → pilih salah satu.'],
+['Have you finished the budget proposal?',['Almost, I need one more hour.','The budget is very high.','He proposed to her.'],0,'Have you finished → status. Jebakan: proposal/proposed.'],
+['What time does the store open on Sundays?',['At ten o\'clock.','It\'s open source.','On Sunday morning.'],0,'What time → jam.'],
+['Who\'s going to pick up the clients?',['Daniel offered to do it.','They\'re very picky.','At the airport lobby.'],0,'Who → orang. Jebakan: pick up/picky.'],
+['Should I book the conference room now?',['Yes, it fills up fast.','A good book, I think.','It\'s on the second floor.'],0,'Saran → ya + alasan. Jebakan: book.'],
+['Where did you put the new invoices?',['They\'re in the top drawer.','Last Thursday.','Yes, they are new.'],0,'Where → tempat.'],
+['Can you show me how to use this software?',['Of course, come over here.','It\'s a soft sofa.','Next quarter.'],0,'Permintaan → setuju. Jebakan: software/soft.'],
+['How did the interview go?',['Pretty well, I think.','Through the main door.','At nine in the morning.'],0,'How did ... go → kabar hasil.'],
+['Are you coming to the staff party?',['I have to work late, unfortunately.','It\'s a nice party dress.','Two parties tomorrow.'],0,'Yes/No question → menolak halus.'],
+['Why was the flight canceled?',['Because of the storm.','By airline mail.','Fifty passengers.'],0,'Why → because.'],
+['Whose laptop is on the desk?',['It belongs to Ms. Tan.','The desk is brown.','I lapped it twice.'],0,'Whose → pemilik.'],
+['When is the deadline for the application?',['The end of this month.','In the application room.','An online form.'],0,'When → waktu.'],
+['Do you want me to carry that box?',['No thanks, it\'s light.','Yes, a red box.','It\'s from Spain.'],0,'Tawaran → tolak halus.']
+);
+P3.push(
+{sc:[['w','Mr. Lee, the supplier just called. The new printer cartridges won\'t arrive until Wednesday.'],['m','That\'s a problem. We\'re almost out of ink, and we have to print all the contracts today.'],['w','I could borrow some from the sales department. They have a spare box.'],['m','Please do that. And ask the supplier to give us a discount for the delay.']],qs:[
+['What problem are the speakers discussing?',['A late delivery','A broken printer','A missing contract','A wrong invoice'],0],
+['What does the woman suggest?',['Buying ink at a store','Borrowing from another department','Printing tomorrow','Changing the supplier'],1],
+['What does the man want the woman to ask for?',['A refund','A new printer','A discount','A faster truck'],2]]},
+{sc:[['m','Hello, I\'d like to book a table for six people this Saturday evening.'],['w','Certainly. We have a table at seven o\'clock or at nine. Which do you prefer?'],['m','Seven would be perfect. One of my guests is allergic to nuts. Can the chef prepare something safe?'],['w','Absolutely. I\'ll write a note on the reservation. May I have your phone number?']],qs:[
+['Where does the woman most likely work?',['At a restaurant','At a bank','At a hotel','At a gym'],0],
+['What does the man say about one of his guests?',['He is late.','He has an allergy.','He is a chef.','He is a vegetarian.'],1],
+['What does the woman ask for?',['A deposit','An email address','A phone number','A credit card'],2]]},
+{sc:[['w','Kevin, have you seen the new schedule for the night shift? My name is on it three times this week.'],['m','Yes, they changed it because two people are on leave. I think it\'s only temporary.'],['w','But I have an evening course on Tuesday. Can I swap with someone?'],['m','Talk to the supervisor. She usually approves swaps if you find a replacement.']],qs:[
+['What is the woman concerned about?',['Her salary','Her work schedule','Her course fee','Her new supervisor'],1],
+['Why was the schedule changed?',['A factory closed.','Some employees are away.','A machine broke.','The course ended.'],1],
+['What does the man advise the woman to do?',['Quit the course','Ask her supervisor','Work extra hours','Call the manager at home'],1]]},
+{sc:[['m','Our website has been slow all morning. Customers keep complaining that they can\'t complete their orders.'],['w','The IT team is looking into it. They think the server is overloaded after yesterday\'s promotion.'],['m','Should we post a notice on the homepage?'],['w','Good idea. Let me draft a short apology and offer free shipping on the delayed orders.']],qs:[
+['What is the problem?',['A website is running slowly.','A promotion has ended.','A product is sold out.','A server was stolen.'],0],
+['What caused the problem, according to the woman?',['A power cut','Too many visitors','A virus','A new employee'],1],
+['What will the woman do next?',['Call customers','Write an apology notice','Delete orders','Hire more staff'],1]]}
+);
+P4.push(
+{sc:[['m','Good morning, everyone. This is a reminder that the parking lot behind Building C will be closed for resurfacing from Monday to Wednesday. Employees may use the visitor lot on Elm Street instead. Please arrive a little earlier, since spaces will be limited. Thank you for your patience.']],qs:[
+['Who is the announcement for?',['Employees','Visitors','Drivers of buses','Contractors'],0],
+['What will happen on Monday?',['A meeting','A parking lot will close','A building will open','A road sign will be installed'],1],
+['What are listeners advised to do?',['Work from home','Arrive earlier','Take the bus','Call security'],1]]},
+{sc:[['w','Hi, this is Maria from Greenfield Dental. I\'m calling to confirm your appointment tomorrow at 3 p.m. with Dr. Chen. Please remember to bring your insurance card. If you need to reschedule, call us at 555-0142 before noon today. Thank you.']],qs:[
+['What is the purpose of the call?',['To confirm an appointment','To sell insurance','To announce a closing','To offer a job'],0],
+['What should the listener bring?',['An ID photo','An insurance card','A payment check','A referral letter'],1],
+['By when must the listener call to reschedule?',['Noon today','3 p.m. tomorrow','Next week','This evening'],0]]},
+{sc:[['m','Welcome aboard the Harbor Express. Our journey to Pine Island will take approximately forty minutes. Life jackets are located under your seats. Refreshments are available at the snack bar on the upper deck. Please remain seated until the ferry has fully stopped.']],qs:[
+['Where is the announcement being made?',['On a ferry','On a plane','In a train station','At a hotel'],0],
+['How long will the trip take?',['About twenty minutes','About forty minutes','Over an hour','Two hours'],1],
+['Where can passengers buy refreshments?',['At the entrance','Under the seats','On the upper deck','At the ticket office'],2]]},
+{sc:[['w','Thank you for attending today\'s safety training. Before we begin, I\'d like to remind you that all workers on the site must wear helmets and safety shoes at all times. After the presentation, we will practice using fire extinguishers in the yard. Please sign the attendance sheet on your way out.']],qs:[
+['What is the talk mainly about?',['Safety rules','A new product','A budget plan','A company party'],0],
+['What will the listeners do after the presentation?',['Take an exam','Practice with fire extinguishers','Visit a client','Eat lunch'],1],
+['What are listeners asked to do when leaving?',['Return their helmets','Sign a sheet','Fill out a survey','Pay a fee'],1]]}
+);
+P5.push(
+['The manager asked all employees to submit their reports ___ the end of the week.',['by','since','during','between'],0,'Batas waktu → by.'],
+['Mr. Kim is responsible ___ training new technicians.',['for','of','at','with'],0,'responsible for.'],
+['The new software is ___ easier to use than the old one.',['much','very','more','most'],0,'much + comparative (easier).'],
+['We were unable to ship the order ___ the item was out of stock.',['because','although','so','however'],0,'Alasan → because + klausa.'],
+['Ms. Garcia is ___ for the quality control department.',['responsible','responsibly','responsibility','responsibilities'],0,'be + adjective.'],
+['The company plans to ___ a new branch in Surabaya next year.',['open','opens','opening','opened'],0,'plans to + V1.'],
+['___ the heavy rain, the outdoor event went ahead as planned.',['Despite','Although','Because','Unless'],0,'Despite + noun phrase.'],
+['All applications must be ___ before the deadline.',['submitted','submitting','submit','submits'],0,'must be + V3 (pasif).'],
+['The technician ___ the pump when the power went out.',['was repairing','repairs','has repaired','will repair'],0,'Past continuous + when.'],
+['Please contact the ___ department if you have questions about your salary.',['payroll','payable','paying','paid'],0,'noun adjunct: payroll department.'],
+['Our new product line is aimed ___ young professionals.',['at','in','on','from'],0,'aimed at.'],
+['The conference was ___ attended, with over 500 participants.',['well','good','best','better'],0,'adverb sebelum V3 → well attended.'],
+['If the shipment ___ late, we will contact the customer.',['arrives','will arrive','arrived','arriving'],0,'If + present simple, will + V1.'],
+['The company offers a ___ range of services to local businesses.',['wide','widely','width','widen'],0,'adjective sebelum noun.'],
+['Employees are ___ to wear identification badges at all times.',['required','requiring','requirement','require'],0,'be required to.'],
+['Neither the manager ___ the assistants were told about the change.',['nor','or','and','but'],0,'neither ... nor.'],
+['The sales figures were ___ than we had expected.',['higher','high','highest','highly'],0,'than → comparative.'],
+['Please keep this document ___ until the project is announced.',['confidential','confidentially','confide','confidence'],0,'keep + adjective.'],
+['After ___ the contract, the two companies celebrated.',['signing','signed','sign','signs'],0,'After + V-ing.'],
+['The meeting has been postponed ___ further notice.',['until','since','during','among'],0,'until further notice.'],
+['Mr. Tanaka, ___ office is on the third floor, will help you.',['whose','who','which','whom'],0,'Kepemilikan → whose.'],
+['We need someone with experience ___ project management.',['in','on','by','to'],0,'experience in.'],
+['The new policy will take ___ on January 1.',['effect','effective','effectively','effects'],0,'take effect.'],
+['Our delivery team works ___ to meet every deadline.',['hard','hardly','harder than','hardness'],0,'hard = adverb (bukan hardly).'],
+['___ the training session ends, employees will fill out a survey.',['Once','During','Despite','Between'],0,'Once + klausa.'],
+['The warehouse is large enough ___ all the equipment.',['to hold','holding','held','holds'],0,'enough + to V1.'],
+['Ms. Wu was ___ to the position of regional director last month.',['promoted','promoting','promotion','promote'],0,'was + V3.'],
+['Please do not hesitate to ___ us if you need assistance.',['contact','contacting','contacted','contacts'],0,'do not hesitate to + V1.'],
+['The airline apologized for the ___ caused by the delay.',['inconvenience','inconvenient','inconveniently','inconvenienced'],0,'the + noun.'],
+['Sales have increased ___ since the new campaign began.',['steadily','steady','steadiness','steadier'],0,'Menerangkan V3 → adverb.']
+);
+P6.push(
+{t:`<h4>To: All customers · Subject: Delivery changes</h4><p>Dear customers,</p><p>Starting next Monday, our deliveries will <span class="bl">(1)</span> between 9 a.m. and 5 p.m. instead of the evening. This change will help us deliver your orders <span class="bl">(2)</span>. If you will not be at home, you may choose a nearby pickup point. <span class="bl">(3)</span> Please note that there is no extra fee for this service. <span class="bl">(4)</span>, you can track every parcel on our website.</p>`,qs:[
+['Pilih untuk (1)',['take place','takes place','taking place','took place'],0,'will + V1.'],
+['Pilih untuk (2)',['faster','fast','fastest','fastly'],0,'deliver + object + adverb/comparative.'],
+['Pilih untuk (3)',['Pickup points are listed on our website.','The company was founded in 1990.','Our drivers wear blue uniforms.','Parcels are made of paper.'],0,'Kalimat yang nyambung dengan pickup point.'],
+['Pilih untuk (4)',['In addition','However','For example','Instead'],0,'Menambah info → In addition.']]},
+{t:`<h4>Memo · Staff Training</h4><p>All new employees must attend a two-day orientation <span class="bl">(1)</span> the first week of work. During orientation, you will learn about company rules, safety procedures, and how to use our internal systems. <span class="bl">(2)</span> Lunch will be provided on both days. <span class="bl">(3)</span> you have any questions, please contact Ms. Reyes in Human Resources. We look forward to <span class="bl">(4)</span> you to the team.</p>`,qs:[
+['Pilih untuk (1)',['during','since','while','among'],0,'during + noun (periode).'],
+['Pilih untuk (2)',['Employees will also meet their supervisors.','The cafeteria sells many kinds of cake.','Rainy days are common in July.','Please buy a new laptop.'],0,'Informasi orientasi yang relevan.'],
+['Pilih untuk (3)',['If','Unless','Although','Whether'],0,'If + klausa.'],
+['Pilih untuk (4)',['welcoming','welcome','welcomed','welcomes'],0,'look forward to + V-ing.']]},
+{t:`<h4>Notice · Maintenance</h4><p>The elevator in Building A will be out of service on Saturday for <span class="bl">(1)</span> maintenance. Technicians will inspect the motor and replace several parts. <span class="bl">(2)</span> Residents are asked to use the stairs or the elevator in Building B. We apologize <span class="bl">(3)</span> any inconvenience. Service will <span class="bl">(4)</span> on Sunday morning.</p>`,qs:[
+['Pilih untuk (1)',['routine','routinely','routines','route'],0,'adjective sebelum noun.'],
+['Pilih untuk (2)',['The work is expected to take eight hours.','The building was painted green.','Elevators are made in Germany.','Parking is free on weekends.'],0,'Info lanjutan yang relevan.'],
+['Pilih untuk (3)',['for','of','about to','with'],0,'apologize for.'],
+['Pilih untuk (4)',['resume','resumes','resuming','resumed'],0,'will + V1.']]},
+{t:`<h4>Email · Job Offer</h4><p>Dear Mr. Santoso,</p><p>We are pleased to offer you the position of Assistant Engineer at Delta Mining. Your starting salary will be <span class="bl">(1)</span> in the attached contract. <span class="bl">(2)</span> Please review the document carefully and return a signed copy by March 12. If you accept, you will begin work on April 1. <span class="bl">(3)</span>, we will arrange a short tour of the site for you. We hope you will <span class="bl">(4)</span> our team.</p>`,qs:[
+['Pilih untuk (1)',['stated','stating','state','states'],0,'be + V3 (is stated).'],
+['Pilih untuk (2)',['The contract also explains your working hours.','Our cafeteria is on the first floor.','Delta was founded by two brothers.','Please buy a new uniform.'],0,'Info kontrak yang relevan.'],
+['Pilih untuk (3)',['Before then','Because','Although','As if'],0,'Before then = sebelum tanggal itu.'],
+['Pilih untuk (4)',['join','joins','joining','joined'],0,'will + V1.']]}
+);
+P7.push(
+{t:`<h4>NOTICE — Annual Safety Inspection</h4><p>Beginning Monday, October 6, inspectors from the Regional Safety Office will visit all production areas. Each department must prepare its maintenance records, emergency exit plans, and equipment lists. Supervisors should be available throughout the inspection. Areas that fail the inspection must be corrected within fourteen days. Questions should be sent to safety@harborworks.example.</p>`,qs:[
+['What is the purpose of the notice?',['To announce an inspection','To advertise a product','To hire inspectors','To close a department'],0,'Inspeksi keselamatan tahunan.'],
+['What must departments prepare?',['Employee ID cards','Maintenance records','Sales reports','Travel plans'],1,'maintenance records disebut.'],
+['How long do departments have to fix problems?',['Seven days','Fourteen days','One month','Two months'],1,'within fourteen days.']]},
+{t:`<h4>From: Lina Wu · To: Dimas Putra · Subject: New supplier</h4><p>Hi Dimas,</p><p>I met a representative from Bright Parts yesterday. They can supply the same pumps we use now, but about 12 percent cheaper, and they promise delivery within five days. I asked for a sample, which should arrive next Wednesday. Could you test it with your team before we sign anything? If it works well, we should present the idea to the director at the monthly meeting.</p><p>Thanks,<br>Lina</p>`,qs:[
+['Why did Lina write to Dimas?',['To ask him to test a sample','To cancel a meeting','To order pumps','To report a breakdown'],0,'Meminta Dimas menguji sampel.'],
+['What is an advantage of Bright Parts?',['Larger pumps','Lower prices','A longer warranty','A closer office'],1,'12 percent cheaper.'],
+['What will happen at the monthly meeting?',['A pump will be tested.','A contract will be signed.','The idea may be presented.','A sample will arrive.'],2,'present the idea to the director.']]},
+{t:`<h4>ADVERTISEMENT — Evening English Class</h4><p>Improve your business English in just ten weeks! Classes meet Tuesday and Thursday from 6:30 to 8:00 p.m. at the City Language Center. Small groups (maximum eight students) mean more speaking practice. Register before May 1 and receive a free workbook. Students who attend at least 90 percent of the sessions will receive a certificate.</p>`,qs:[
+['How many students can be in a group?',['Six','Eight','Ten','Twelve'],1,'maximum eight students.'],
+['What is offered for early registration?',['A discount','A certificate','A free workbook','A private lesson'],2,'free workbook sebelum 1 Mei.'],
+['What must students do to receive a certificate?',['Pass a final exam','Attend most sessions','Pay in advance','Bring a friend'],1,'at least 90 percent attendance.']]},
+{t:`<h4>Chat — Site Team</h4><p><b>Arif (9:02):</b> The generator in Zone 3 stopped again. Anyone nearby?</p><p><b>Sinta (9:04):</b> I\'m at the gate. Do you need a spare fuse?</p><p><b>Arif (9:05):</b> Yes please, and bring the red toolbox from the office.</p><p><b>Sinta (9:06):</b> The office is locked. Mr. Hadi has the key.</p><p><b>Arif (9:07):</b> OK, I\'ll call him now. Please wait at the gate and I\'ll meet you there.</p>`,qs:[
+['What problem does Arif report?',['A generator stopped working.','A gate is locked.','A fuse was stolen.','A toolbox is missing.'],0,'generator stopped.'],
+['Why can\'t Sinta get the toolbox right away?',['It is broken.','The office is locked.','She is on leave.','Zone 3 is closed.'],1,'The office is locked.'],
+['What will Arif do next?',['Buy a fuse','Call Mr. Hadi','Go to the office','Repair the gate'],1,'I\'ll call him now.']]}
+);
+
 
 // Kamus cara baca: kata|cara baca|tips
 const PRON_RAW=`schedule|SKE-juul (US) / SHED-yuul (UK)|Pilih satu gaya, konsisten.
@@ -2416,7 +2748,25 @@ company|KAM-pe-ni|o dibaca seperti a.
 business|BIZ-nis|Hanya 2 suku kata.
 clothes|KLOUDHZ|Bukan "klo-tes".
 answer|AN-ser|w tidak dibaca.
-analysis|e-NA-le-sis|Tekanan di NA.`;
+analysis|e-NA-le-sis|Tekanan di NA.
+thorough|THER-ou|Akhiran -ough dibaca "ou".
+through|THRUU|th suara lidah di gigi, bukan "tru".
+library|LAI-brer-i|Ada r setelah b: "lai-bre-ri".
+February|FEB-yu-er-i|r pertama jangan dihilangkan.
+engineer|en-ji-NIIR|Tekanan di belakang.
+invoice|IN-vois|Tekanan di IN.
+deadline|DED-lain|Bukan "dit-lain".
+budget|BAJ-it|d dibaca "j".
+warranty|WOR-en-ti|Bukan "wa-ran-ti".
+itinerary|ai-TIN-e-rer-i|Tekanan di TIN.
+negotiate|ni-GOU-shi-eit|-tiate dibaca "shi-eit".
+mechanic|me-KAN-ik|ch dibaca "k".
+technician|tek-NISH-en|-cian dibaca "shen".
+maintenance|MEIN-te-nens|Bukan "main-te-nans".
+equipment|i-KWIP-ment|Tekanan di KWIP.
+efficient|i-FISH-ent|c dibaca "sh".
+voltage|VOUL-tij|-age dibaca "ij".
+vehicle|VII-i-kel|h diam.`;
 
 // Teks read-aloud (TOEIC Speaking Q1-2)
 const READA=[
@@ -2424,12 +2774,16 @@ const READA=[
 'Thank you for calling the city library. If you would like to renew a book, please press one. For information about our events, workshops, and opening hours, please press two.',
 'In today\'s business news, a local mining company announced plans to build a new processing plant. The project is expected to create three hundred jobs over the next two years.',
 'Attention, shoppers. The store will close in fifteen minutes. Please bring your items to the nearest checkout. We hope you enjoyed shopping with us today.',
-'Good morning, and welcome to the annual safety meeting. Today, we will review emergency exits, protective equipment, and the correct way to report a hazard.'
+'Good morning, and welcome to the annual safety meeting. Today, we will review emergency exits, protective equipment, and the correct way to report a hazard.',
+'Good afternoon, and welcome to Harbor Bank. For account information, please press one. To speak with a customer service representative, please press two. Our branches are open from nine to four on weekdays.',
+'Tomorrow\'s weather will be cloudy in the morning with scattered showers in the afternoon. Temperatures will reach twenty-eight degrees. Drivers should take extra care on the highway.',
+'Thank you for joining today\'s workshop on workplace safety. Before we begin, please turn off your phones and take a copy of the handout from the table near the door.',
+'Our company is pleased to announce the opening of a new training center in Bandung. The center will offer courses in electronics, programming, and technical English starting next month.'
 ];
 // Kalimat untuk latihan ucap (Speaking lab)
-const SAY_SENT=['Could you send me the report by Friday?','I would like to make a reservation for two.','The meeting has been moved to Thursday afternoon.','Please check the schedule before you leave.','Our company manufactures electronic components.','I am responsible for maintaining the equipment.','Thank you for your feedback on the proposal.','The package was delivered this morning.','We need to reduce our expenses this quarter.'];
-const RESPOND=['Do you usually eat lunch alone or with coworkers? Why?','How often do you use public transportation, and where do you go?','Describe a place in your city that you would recommend to visitors.','What kind of job would you like to have in five years? Why?','When did you last buy something online, and what did you buy?','What do you usually do to relax after a busy day?'];
-const OPINION=['Some people prefer to work in a large company, while others prefer a small company. Which do you prefer and why?','Do you agree or disagree: Technology has made people\'s work easier.','Is it better to learn new skills through online courses or in a classroom? Explain your opinion.','Should companies allow employees to work from home? Give reasons and examples.'];
+const SAY_SENT=['Could you send me the report by Friday?','I would like to make a reservation for two.','The meeting has been moved to Thursday afternoon.','Please check the schedule before you leave.','Our company manufactures electronic components.','I am responsible for maintaining the equipment.','Thank you for your feedback on the proposal.','The package was delivered this morning.','We need to reduce our expenses this quarter.','The shipment will arrive no later than Tuesday.','Could you explain how this machine works?','I would like to apply for the technician position.','Please keep the receipt for your records.','Our engineers are testing the new system.','The budget for this project has been approved.','We apologize for the inconvenience caused.','The deadline has been extended until next week.','I have been working here for about two years.','Would you mind closing the window, please?','The invoice includes the cost of maintenance.','All employees must wear safety equipment.'];
+const RESPOND=['Do you usually eat lunch alone or with coworkers? Why?','How often do you use public transportation, and where do you go?','Describe a place in your city that you would recommend to visitors.','What kind of job would you like to have in five years? Why?','When did you last buy something online, and what did you buy?','What do you usually do to relax after a busy day?','What do you usually do on weekends, and who do you spend time with?','Tell me about a time when you had to solve a problem at work or at school.','What kind of restaurant do you like, and how often do you eat out?','Describe the place where you study or work. What do you like about it?'];
+const OPINION=['Some people prefer to work in a large company, while others prefer a small company. Which do you prefer and why?','Do you agree or disagree: Technology has made people\'s work easier.','Is it better to learn new skills through online courses or in a classroom? Explain your opinion.','Should companies allow employees to work from home? Give reasons and examples.','Is it better to live close to your workplace or in a quiet area far from the city? Explain why.','Some people think a good boss is strict, and others think a good boss is friendly. What do you think?','Do you agree or disagree: Young people should learn at least two languages. Give reasons.'];
 
 // Writing: susun kalimat [petunjuk Indonesia, kalimat]
 const ORDER=[
@@ -2536,6 +2890,48 @@ ph:[['you earned it','kamu pantas mendapatkannya'],['guidance','bimbingan'],['re
 ['What does Ms. Lee offer?',['A higher salary','A recommendation letter','A free TOEIC test','A new laptop'],1,'Surat rekomendasi.'],
 ['Why is Raka taking the TOEIC test?',['To improve his job chances','Because it is required for graduation','To travel abroad','To become a teacher'],0,'"to improve my chances".']]}
 ];
+EPS.push(
+{t:'Ep 6 · Safety Briefing',set:'⛑️ 🏗️',sum:'Sebelum masuk area tambang, Raka mengikuti briefing keselamatan.',ln:[
+['m','Mr. Hadi','Good morning, everyone. Before we enter the site, I\'ll go over the safety rules.','Selamat pagi, semuanya. Sebelum masuk area, saya jelaskan aturan keselamatan.'],
+['m','Raka','Excuse me, do we need to wear a helmet inside the control room?','Permisi, apakah kita harus memakai helm di dalam ruang kontrol?'],
+['m','Mr. Hadi','No, only outdoors. But safety shoes are required in every area.','Tidak, hanya di luar ruangan. Tapi sepatu keselamatan wajib di semua area.'],
+['w','Ms. Lee','Also, please report any broken equipment immediately. Do not try to fix it yourself.','Juga, segera laporkan peralatan yang rusak. Jangan coba memperbaikinya sendiri.'],
+['m','Raka','Understood. What should we do if the alarm sounds?','Mengerti. Apa yang harus kami lakukan jika alarm berbunyi?'],
+['m','Mr. Hadi','Stop working, walk to the assembly point near the main gate, and wait for instructions.','Berhenti bekerja, jalan ke titik kumpul dekat gerbang utama, dan tunggu instruksi.'],
+['w','Ms. Lee','Please sign the attendance sheet before you go in.','Silakan tanda tangani daftar hadir sebelum masuk.']],
+ph:[['go over','menjelaskan / membahas'],['report immediately','melaporkan segera'],['assembly point','titik kumpul'],['attendance sheet','daftar hadir']],dic:5,qs:[
+['Where must safety shoes be worn?',['Only outdoors','Only in the control room','In every area','Only near the gate'],2,'"required in every area".'],
+['What should workers do if they find broken equipment?',['Fix it themselves','Report it','Ignore it','Take it home'],1,'Laporkan segera.'],
+['Where is the assembly point?',['In the control room','Near the main gate','At the parking lot','On the second floor'],1,'"near the main gate".'],
+['"Go over" in the first line means…',['Pindah ke seberang','Menjelaskan','Melompati','Mengunjungi'],1,'go over = membahas/menjelaskan.']]},
+{t:'Ep 7 · The Client Call',set:'📞 💼',sum:'Seorang klien menelepon karena pengiriman terlambat. Ms. Lee menangani dengan tenang.',ln:[
+['w','Ms. Lee','Good afternoon, this is Grace Lee from Delta Systems. How can I help you?','Selamat siang, ini Grace Lee dari Delta Systems. Ada yang bisa saya bantu?'],
+['m','Client','Hello. I ordered ten sensors two weeks ago, and they still haven\'t arrived.','Halo. Saya memesan sepuluh sensor dua minggu lalu, dan belum juga sampai.'],
+['w','Ms. Lee','I\'m very sorry about that. May I have your order number, please?','Mohon maaf sekali. Boleh saya minta nomor pesanannya?'],
+['m','Client','It\'s 4-8-2-1-6.','Nomornya 4-8-2-1-6.'],
+['w','Ms. Lee','Thank you. It seems the package was held at customs. It should be delivered by Thursday.','Terima kasih. Sepertinya paket tertahan di bea cukai. Seharusnya tiba paling lambat Kamis.'],
+['m','Client','That\'s too late. We need them for a test on Wednesday.','Itu terlalu lambat. Kami butuh untuk uji coba hari Rabu.'],
+['w','Ms. Lee','I understand. I\'ll arrange an express delivery at no extra cost and call you back this afternoon.','Saya mengerti. Saya atur pengiriman ekspres tanpa biaya tambahan dan menelepon balik sore ini.']],
+ph:[['held at customs','tertahan di bea cukai'],['no extra cost','tanpa biaya tambahan'],['call you back','menelepon balik'],['arrange','mengatur']],dic:6,qs:[
+['Why is the client calling?',['To order more sensors','To complain about a late delivery','To cancel a contract','To ask for a job'],1,'Pesanan belum datang.'],
+['Why is the package delayed?',['It was lost.','It was held at customs.','The address was wrong.','The truck broke down.'],1,'"held at customs".'],
+['When does the client need the sensors?',['Tuesday','Wednesday','Thursday','Friday'],1,'Uji coba hari Rabu.'],
+['What will Ms. Lee do?',['Offer a refund','Send an express delivery','Visit the client','Change the order'],1,'Ekspres tanpa biaya tambahan.']]},
+{t:'Ep 8 · Night Alert',set:'🌧️ 🚨',sum:'Hujan deras membuat kolam hampir meluap. Raka dan tim bergerak cepat.',ln:[
+['m','Raka','Pak Budi, the water level at the settling pond is rising very fast.','Pak Budi, level air di kolam pengendapan naik sangat cepat.'],
+['m','Pak Budi','How high is it now?','Sekarang setinggi apa?'],
+['m','Raka','Two point eight meters. The alarm will go off at three meters.','Dua koma delapan meter. Alarm akan berbunyi di tiga meter.'],
+['m','Pak Budi','Start the backup pump immediately, and I\'ll inform the control room.','Nyalakan pompa cadangan segera, dan saya kabari ruang kontrol.'],
+['m','Raka','The pump is running, but the level is still going up.','Pompanya sudah jalan, tapi levelnya masih naik.'],
+['m','Pak Budi','Open the second valve. That should reduce the pressure.','Buka katup kedua. Itu seharusnya mengurangi tekanan.'],
+['m','Raka','It\'s working. The level is dropping now.','Berhasil. Levelnya turun sekarang.']],
+ph:[['go off','berbunyi (alarm)'],['backup pump','pompa cadangan'],['reduce the pressure','mengurangi tekanan'],['inform','mengabari']],dic:3,qs:[
+['What is happening at the settling pond?',['The water level is rising.','The pump was stolen.','The sensor is broken.','The gate is locked.'],0,'Level naik cepat.'],
+['At what level will the alarm go off?',['Two meters','Two point eight meters','Three meters','Four meters'],2,'"at three meters".'],
+['What does Pak Budi tell Raka to do first?',['Call the manager','Start the backup pump','Close all valves','Go home'],1,'Nyalakan pompa cadangan.'],
+['What finally solves the problem?',['Opening the second valve','Turning off the alarm','Waiting for the rain to stop','Replacing the sensor'],0,'Katup kedua dibuka.']]}
+);
+
 
 // ===== Tambahan warga & ruangan =====
 ROOMS.push(
@@ -2622,8 +3018,8 @@ let voices=[];
 const loadV=()=>{try{voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){}};
 if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
 function vfor(s){const f=voices.find(v=>/female|zira|samantha|aria|jenny|libby|sonia|ava|allison|susan|karen/i.test(v.name))||voices.find(v=>/en-US/i.test(v.lang))||voices[0];const m=voices.find(v=>/\bmale\b|david|guy|ryan|daniel|mark|alex|fred|george|thomas/i.test(v.name)&&v!==f)||voices.find(v=>/en-GB/i.test(v.lang)&&v!==f)||voices.find(v=>v!==f)||f;return s==='m'?m:f}
-function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
-function say(parts,rate=1){stopSpeak();if(!('speechSynthesis' in window)){toast('Browser ini belum mendukung suara');return Promise.resolve()}const arr=typeof parts==='string'?[{s:'w',t:parts}]:parts;return new Promise(res=>{arr.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.t),v=vfor(p.s);if(v)u.voice=v;u.lang=(v&&v.lang)||'en-US';u.rate=rate*.95;u.pitch=p.s==='m'?.85:1.05;if(p.on)u.onstart=p.on;if(i===arr.length-1){u.onend=res;u.onerror=res}speechSynthesis.speak(u)})})}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}if(window.AU)AU.off()}
+function say(parts,rate=1){stopSpeak();if(!('speechSynthesis' in window)){toast('Browser ini belum mendukung suara');return Promise.resolve()}const arr=typeof parts==='string'?[{s:'w',t:parts}]:parts;return new Promise(res=>{arr.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.t),v=vfor(p.s);if(v)u.voice=v;u.lang=(v&&v.lang)||'en-US';u.rate=rate*.95;u.pitch=p.s==='m'?.85:1.05;u.onstart=()=>{if(window.AU)AU.on(p.s);if(p.on)p.on()};if(i===arr.length-1){u.onend=()=>{if(window.AU)AU.off();res()};u.onerror=()=>{if(window.AU)AU.off();res()}}speechSynthesis.speak(u)})})}
 
 // ---------- kemampuan halaman (mic, AI, cloud) ----------
 let DIC=null,AI=null,dH={},micOn=false;
@@ -2684,7 +3080,7 @@ function reviewQs(){const t=today();let ids=Object.keys(S.srs).filter(i=>VWI[i]&
 const SRSI=[0,1,2,4,7,15,30];
 function grQs(g){return [{t:'info',kind:g.t,html:g.info},...shuf(g.qs).map(x=>mc(x[0],x[1],x[2],x[3]))]}
 const tr=sc=>sc.map(x=>(x[0]==='m'?'M: ':'W: ')+x[1]).join('\n');
-function p1Qs(){return shuf(P1).map(x=>{const L='ABCD';return {t:'mc',q:'Pilih pernyataan yang paling cocok dengan gambar.',scene:x[0],opts:x[1],a:x[2],hide:1,noShuf:1,say:x[1].map((o,i)=>({s:i%2?'m':'w',t:L[i]+'. '+o})),ex:''}})}
+function p1Qs(l){return shuf(l||P1.slice(0,8)).map(x=>{const L='ABCD';return {t:'mc',q:'Pilih pernyataan yang paling cocok dengan gambar.',scene:x[0],opts:x[1],a:x[2],hide:1,noShuf:1,say:x[1].map((o,i)=>({s:i%2?'m':'w',t:L[i]+'. '+o})),ex:''}})}
 function p2Qs(list){return list.map(x=>({t:'mc',q:'Dengarkan pertanyaan, pilih respons terbaik.',opts:x[1],a:x[2],hide:1,noShuf:1,say:[{s:'m',t:x[0]},...x[1].map((o,i)=>({s:'w',t:'ABC'[i]+'. '+o}))],ex:'Pertanyaan: “'+x[0]+'”. '+x[3],big:1}))}
 function convQs(list){const qs=[];list.forEach(c=>{const sc=c.sc.map(x=>({s:x[0],t:x[1]}));c.qs.forEach((x,i)=>qs.push(mc(x[0],x[1],x[2],'',{say:sc,auto:i===0,tr:tr(c.sc)})))});return qs}
 function passQs(list){const qs=[];list.forEach(p=>p.qs.forEach(x=>qs.push(mc(x[0],x[1],x[2],x[3],{passage:p.t}))));return qs}
@@ -2701,20 +3097,31 @@ TH.forEach(th=>L['vc-'+th]={t:VOCAB[th].n,sub:'',v:'vocab',c:'vocab',th});
 L['vc-review']={t:'Review kosakata',sub:'Kartu yang jatuh tempo',v:'vocab',c:'vocab'};
 GRAM.forEach(g=>L[g.id]={t:g.t,sub:g.sub,v:'grammar',c:'read',b:()=>grQs(g)});
 Object.assign(L,{
- 'ls-p1':{t:'Part 1 · Foto',sub:'8 gambar, 4 pernyataan',v:'listening',c:'listen',b:p1Qs},
+ 'ls-p1':{t:'Part 1 · Foto',sub:'8 gambar, 4 pernyataan',v:'listening',c:'listen',b:()=>p1Qs()},
  'ls-p2a':{t:'Part 2 · Tanya-Jawab 1',sub:'11 soal, jebakan bunyi mirip',v:'listening',c:'listen',b:()=>p2Qs(shuf(P2.slice(0,11)))},
- 'ls-p2b':{t:'Part 2 · Tanya-Jawab 2',sub:'11 soal lanjutan',v:'listening',c:'listen',b:()=>p2Qs(shuf(P2.slice(11)))},
- 'ls-p3':{t:'Part 3 · Percakapan',sub:'4 percakapan × 3 soal',v:'listening',c:'listen',b:()=>convQs(P3)},
- 'ls-p4':{t:'Part 4 · Monolog',sub:'Pengumuman, voicemail',v:'listening',c:'listen',b:()=>convQs(P4)},
+ 'ls-p2b':{t:'Part 2 · Tanya-Jawab 2',sub:'11 soal lanjutan',v:'listening',c:'listen',b:()=>p2Qs(shuf(P2.slice(11,22)))},
+ 'ls-p2c':{t:'Part 2 · Tanya-Jawab 3',sub:'11 soal baru',v:'listening',c:'listen',b:()=>p2Qs(shuf(P2.slice(22,33)))},
+ 'ls-p2d':{t:'Part 2 · Tanya-Jawab 4',sub:'11 soal baru',v:'listening',c:'listen',b:()=>p2Qs(shuf(P2.slice(33)))},
+ 'ls-p1b':{t:'Part 1 · Foto 2',sub:'8 gambar baru',v:'listening',c:'listen',b:()=>p1Qs(P1.slice(8))},
+ 'ls-p3':{t:'Part 3 · Percakapan 1',sub:'4 percakapan × 3 soal',v:'listening',c:'listen',b:()=>convQs(P3.slice(0,4))},
+ 'ls-p3b':{t:'Part 3 · Percakapan 2',sub:'4 percakapan baru',v:'listening',c:'listen',b:()=>convQs(P3.slice(4))},
+ 'ls-p4':{t:'Part 4 · Monolog 1',sub:'Pengumuman, voicemail',v:'listening',c:'listen',b:()=>convQs(P4.slice(0,4))},
+ 'ls-p4b':{t:'Part 4 · Monolog 2',sub:'Telepon, pengumuman, pelatihan',v:'listening',c:'listen',b:()=>convQs(P4.slice(4))},
  'rd-p5a':{t:'Part 5 · Set 1',sub:'10 kalimat',v:'reading',c:'read',b:()=>shuf(P5.slice(0,10)).map(x=>mc(...x))},
  'rd-p5b':{t:'Part 5 · Set 2',sub:'10 kalimat',v:'reading',c:'read',b:()=>shuf(P5.slice(10,20)).map(x=>mc(...x))},
- 'rd-p5c':{t:'Part 5 · Set 3',sub:'10 kalimat',v:'reading',c:'read',b:()=>shuf(P5.slice(20)).map(x=>mc(...x))},
- 'rd-p6':{t:'Part 6 · Teks Rumpang',sub:'Email & pengumuman',v:'reading',c:'read',b:()=>passQs(P6)},
+ 'rd-p5c':{t:'Part 5 · Set 3',sub:'10 kalimat',v:'reading',c:'read',b:()=>shuf(P5.slice(20,30)).map(x=>mc(...x))},
+ 'rd-p5d':{t:'Part 5 · Set 4',sub:'10 kalimat baru',v:'reading',c:'read',b:()=>shuf(P5.slice(30,40)).map(x=>mc(...x))},
+ 'rd-p5e':{t:'Part 5 · Set 5',sub:'10 kalimat baru',v:'reading',c:'read',b:()=>shuf(P5.slice(40,50)).map(x=>mc(...x))},
+ 'rd-p5f':{t:'Part 5 · Set 6',sub:'10 kalimat baru',v:'reading',c:'read',b:()=>shuf(P5.slice(50)).map(x=>mc(...x))},
+ 'rd-p6':{t:'Part 6 · Teks Rumpang 1',sub:'Email & pengumuman',v:'reading',c:'read',b:()=>passQs(P6.slice(0,P6.length-4))},
+ 'rd-p6b':{t:'Part 6 · Teks Rumpang 2',sub:'Memo, notice, job offer',v:'reading',c:'read',b:()=>passQs(P6.slice(-4))},
  'rd-p7a':{t:'Part 7 · Bacaan 1',sub:'Lowongan kerja & email',v:'reading',c:'read',b:()=>passQs(P7.slice(0,2))},
- 'rd-p7b':{t:'Part 7 · Bacaan 2',sub:'Workshop & chat',v:'reading',c:'read',b:()=>passQs(P7.slice(2))},
+ 'rd-p7b':{t:'Part 7 · Bacaan 2',sub:'Workshop & chat',v:'reading',c:'read',b:()=>passQs(P7.slice(2,P7.length-4))},
+ 'rd-p7c':{t:'Part 7 · Bacaan 3',sub:'Notice, email, iklan, chat',v:'reading',c:'read',b:()=>passQs(P7.slice(-4))},
  'sp-lab1':{t:'Lab Ucapan 1',sub:'schedule, receipt, queue…',v:'speaking',c:'speak',b:()=>speakQs(PRON.slice(0,10),pick(SAY_SENT,2))},
  'sp-lab2':{t:'Lab Ucapan 2',sub:'th, w, ship vs sheep',v:'speaking',c:'speak',b:()=>speakQs(PRON.slice(10,26),pick(SAY_SENT,2)).slice(0,12)},
- 'sp-lab3':{t:'Lab Ucapan 3',sub:'huruf diam & tekanan kata',v:'speaking',c:'speak',b:()=>speakQs(PRON.slice(26),pick(SAY_SENT,2))},
+ 'sp-lab3':{t:'Lab Ucapan 3',sub:'huruf diam & tekanan kata',v:'speaking',c:'speak',b:()=>speakQs(PRON.slice(26,38),pick(SAY_SENT,2))},
+ 'sp-lab4':{t:'Lab Ucapan 4',sub:'kata teknik & kantor',v:'speaking',c:'speak',b:()=>speakQs(PRON.slice(38),pick(SAY_SENT,3))},
  'sp-read':{t:'Read Aloud',sub:'Format soal 1–2 TOEIC Speaking',v:'speaking',c:'speak',b:()=>speakQs([],pick(READA,3))},
  'wr-order1':{t:'Susun Kalimat 1',sub:'8 kalimat kantor',v:'writing',c:'write',b:()=>orderQs(ORDER.slice(0,8))},
  'wr-order2':{t:'Susun Kalimat 2',sub:'8 kalimat lanjutan',v:'writing',c:'write',b:()=>orderQs(ORDER.slice(8))},
@@ -2730,11 +3137,11 @@ BOSSN.forEach(([id,n,s])=>L[id]={t:n,sub:s,v:'boss',boss:1});
 // ---------- peta 27 minggu ----------
 const GATES=[
 {n:'Gate E',nm:'Fondasi',f:'2026-12-21',to:'2027-01-10',g:'To be, simple present & past, pola AAA/ABB, 40 kata kantor, cara baca dasar.',k:['gr-1','gr-2','vb-aaa','vb-abb1','vb-reg','vc-office','vc-meet','sp-lab1','cn-1']},
-{n:'Gate D',nm:'Waktu & Kata Kerja',f:'2027-01-11',to:'2027-02-07',g:'Present perfect, future, continuous; pola ABC; listening Part 1–2.',k:['gr-3','gr-4','gr-5','vb-abb2','vb-abc1','vb-abc2','vc-hr','ls-p1','ls-p2a','sp-lab2','cn-2','wr-order1']},
-{n:'Gate C',nm:'Bentuk Kata',f:'2027-02-08',to:'2027-03-07',g:'Pasif, word form, preposisi; Part 5 mulai digenjot; boss pertama.',k:['gr-6','gr-7','gr-8','vb-abc3','vb-aba','vc-fin','vc-mkt','rd-p5a','rd-p5b','ls-p2b','cn-3','boss-1']},
-{n:'Gate B',nm:'Percakapan',f:'2027-03-08',to:'2027-04-04',g:'Kata sambung & relative pronoun; Part 3, 4, 6; read aloud.',k:['gr-9','gr-10','ls-p3','ls-p4','rd-p6','vc-ship','vc-travel','sp-read','cn-4','wr-order2','task-respond']},
-{n:'Gate A',nm:'Baca Cepat & Menulis',f:'2027-04-05',to:'2027-05-02',g:'Gerund/infinitive, perbandingan & if; Part 7; tulis email.',k:['gr-11','gr-12','rd-p5c','rd-p7a','rd-p7b','vc-food','vc-tech','vc-health','sp-lab3','cn-5','task-pic','task-email']},
-{n:'Gate S',nm:'Simulasi',f:'2027-05-03',to:'2027-05-30',g:'Boss raid tiap minggu, review semua kosakata, opini & esai.',k:['boss-2','boss-3','vc-review','task-essay','task-opinion','rd-p7a','ls-p3']},
+{n:'Gate D',nm:'Waktu & Kata Kerja',f:'2027-01-11',to:'2027-02-07',g:'Present perfect, future, continuous; pola ABC; listening Part 1–2.',k:['gr-3','gr-4','gr-5','gr-13','vb-abb2','vb-abc1','vb-abc2','vc-hr','ls-p1','ls-p2a','sp-lab2','cn-2','wr-order1']},
+{n:'Gate C',nm:'Bentuk Kata',f:'2027-02-08',to:'2027-03-07',g:'Pasif, word form, preposisi; Part 5 mulai digenjot; boss pertama.',k:['gr-6','gr-7','gr-8','gr-14','gr-15','vb-abc3','vb-aba','vc-fin','vc-mkt','rd-p5a','rd-p5b','ls-p2b','ls-p2c','rd-p5d','cn-3','cn-6','boss-1']},
+{n:'Gate B',nm:'Percakapan',f:'2027-03-08',to:'2027-04-04',g:'Kata sambung & relative pronoun; Part 3, 4, 6; read aloud.',k:['gr-9','gr-10','gr-17','gr-18','ls-p3','ls-p3b','ls-p4','ls-p4b','rd-p6','rd-p6b','cn-7','vc-ship','vc-travel','sp-read','cn-4','wr-order2','task-respond']},
+{n:'Gate A',nm:'Baca Cepat & Menulis',f:'2027-04-05',to:'2027-05-02',g:'Gerund/infinitive, perbandingan & if; Part 7; tulis email.',k:['gr-11','gr-12','gr-16','gr-19','gr-20','rd-p5c','rd-p5e','rd-p7a','rd-p7b','rd-p7c','cn-8','sp-lab4','vc-food','vc-tech','vc-health','sp-lab3','cn-5','task-pic','task-email']},
+{n:'Gate S',nm:'Simulasi',f:'2027-05-03',to:'2027-05-30',g:'Boss raid tiap minggu, review semua kosakata, opini & esai.',k:['boss-2','boss-3','vc-review','task-essay','task-opinion','rd-p7a','ls-p3','ls-p2d','rd-p5f']},
 {n:'Final Raid',nm:'Hari H',f:'2027-05-31',to:'2027-06-27',g:'Pemanasan ringan, jaga streak, tidur cukup sebelum tes.',k:['boss-4','vc-review','sp-read','rd-p5c']}];
 const gateNow=()=>{const t=today();return GATES.findIndex(g=>t<=g.to)};
 function isDone(id){if(id.startsWith('vc-')&&id!=='vc-review'){const th=id.slice(3);return VW.filter(v=>v.th===th).every(v=>S.srs[v.id])}return !!S.done[id]}
@@ -2782,6 +3189,7 @@ function next(){
   h+=`<p class="qk">${q._r?'Ulang · ':''}${P.cnt+1} / ${P.total}</p>`;
   if(q.say&&(q.listen||q.big||q.hide))h+=`<div class="aud"><button class="big-play" data-a="play" aria-label="Putar audio">${ic('play')}</button><button class="btn sm ghost" data-a="slow">${ic('turtle')}Pelan</button></div>`;
   else if(q.say)h+=`<div class="aud"><button class="btn sm ghost" data-a="play">${ic('play')}Dengar</button><button class="btn sm ghost" data-a="slow">${ic('turtle')}Pelan</button></div>`;
+  if(((q.say&&(q.listen||q.big||q.hide||q.auto))||q.t==='speak')&&window.AU)h+=AU.stage(q);
   h+=`<h3 class="qt">${q.q||''}</h3>`;
   if(q.t==='mc')h+=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-o="${i}"><kbd>${'ABCD'[i]}</kbd><span>${q.hide?'':esc(o)}</span></button>`).join('')}</div>`;
   if(q.t==='type')h+=`<input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik jawaban…">`;
@@ -2872,7 +3280,7 @@ const star=n=>`<div class="stars">${[1,2,3].map(i=>`<svg class="i ${i<=n?'on':''
 function card(id,extra){const l=L[id],d=S.done[id]||0,rec=id===nextUp();return `<button class="dun ${isDone(id)?'done':''}" data-go="${id}">${rec?'<span class="tag rec">REKOMENDASI</span>':l.task?'<span class="tag">TUGAS</span>':''}<b>${esc(l.t)}</b><span>${esc(extra||l.sub)}</span>${l.task?'':star(d)}</button>`}
 const mast=()=>Object.values(S.srs).filter(s=>s.b>=3).length;
 const pctStars=ids=>ids.reduce((a,i)=>a+(S.done[i]||0),0)/(ids.length*3);
-function attrs(){const V=Object.keys(VG),G=GRAM.map(g=>g.id),LS=Object.keys(L).filter(i=>i.startsWith('ls-')),RD=Object.keys(L).filter(i=>i.startsWith('rd-')),SP=['sp-lab1','sp-lab2','sp-lab3','sp-read'],WR=['wr-order1','wr-order2'];
+function attrs(){const V=Object.keys(VG),G=GRAM.map(g=>g.id),LS=Object.keys(L).filter(i=>i.startsWith('ls-')),RD=Object.keys(L).filter(i=>i.startsWith('rd-')),SP=['sp-lab1','sp-lab2','sp-lab3','sp-lab4','sp-read'],WR=['wr-order1','wr-order2'];
  return [['Vocab',mast()/VW.length],['V1·V2·V3',pctStars(V)],['Grammar',pctStars(G)],['Listening',pctStars(LS)],['Reading',pctStars(RD)],['Speaking',(pctStars(SP)*4+(S.done['task-respond']?1:0)+(S.done['task-opinion']?1:0))/6],['Writing',(pctStars(WR)*2+['task-pic','task-email','task-essay'].filter(i=>S.done[i]).length)/5]]}
 function rHome(){
  const r=rankOf(S.xp),l=lvlOf(S.xp),a=lvlXp(l),b=lvlXp(l+1);
@@ -2898,14 +3306,14 @@ function rVocab(){const t=today(),due=Object.keys(S.srs).filter(i=>VWI[i]&&S.srs
  const sel=$('#vc-sel');if(!sel.options.length)sel.innerHTML=TIERS.map(([tn,ths])=>`<optgroup label="${esc(tn)}">${ths.map(th=>`<option value="${th}">${esc(VOCAB[th].n)}</option>`).join('')}</optgroup>`).join('');
  $('#vc-list').innerHTML=VW.filter(v=>v.th===sel.value).map(v=>{const b=(S.srs[v.id]||{}).b||0;return `<div class="wd"><div class="lv" title="Kekuatan ingatan"><i style="height:${b/6*100}%"></i></div><div><b>${esc(v.w)}</b> <span class="chip">${esc(v.pos)}</span><span>${esc(v.ar)}</span><span style="font-size:13px">${esc(v.ex)}</span><a href="https://youglish.com/pronounce/${encodeURIComponent(v.w)}/english" target="_blank" rel="noopener" style="font-size:13px">Klip asli ↗</a></div><button class="mini" data-say="${esc(v.w)}" aria-label="Dengar">${ic('play')}</button></div>`}).join('')}
 const grid=(sel,ids)=>{$(sel).innerHTML=ids.map(id=>card(id)).join('')};
-function rSpeak(){const cn=NPCS.clarke;$('#sp-coach').innerHTML=`${npcSvg(cn.lk,'happy')}<div style="display:grid;gap:10px"><h3 style="font-size:22px;color:var(--v3)">Partner bicara: ${esc(cn.n)}</h3><p style="color:var(--ink2)">Latihan ngobrol pakai mic. Ms. Clarke menjawab seperti orang sungguhan, membetulkan kalimatmu yang salah, dan memberi contoh jawaban kalau kamu bingung. Topiknya mengikuti soal TOEIC Speaking: deskripsi gambar, opini, rutinitas, dan lainnya.</p><div class="cta"><button class="btn" data-coach="free">${ic('mic')}Mulai ngobrol</button><button class="btn ghost" data-coach="story">Latihan terarah</button></div>${AI?'':'<p class="note">Ngobrol natural butuh AI: buka halaman ini di aplikasi Claude. Latihan terarah tetap bisa.</p>'}</div>`;grid('#sp-grid',['sp-lab1','sp-lab2','sp-lab3','sp-read','task-respond','task-opinion']);micNote();$('#sp-list').innerHTML=PRON.map(p=>`<div class="wd"><button class="mini" data-say="${esc(p.w)}" aria-label="Dengar">${ic('play')}</button><div><b>${esc(p.w)}</b><span class="cb">${esc(p.cb)}</span><span>${esc(p.tip)}</span></div><a class="mini" href="https://youglish.com/pronounce/${encodeURIComponent(p.w)}/english" target="_blank" rel="noopener" title="Dengar di video asli" style="text-decoration:none">↗</a></div>`).join('');if(!$('#sp-task').innerHTML.trim())openTask('respond',1)}
+function rSpeak(){const cn=NPCS.clarke;$('#sp-coach').innerHTML=`${npcSvg(cn.lk,'happy')}<div style="display:grid;gap:10px"><h3 style="font-size:22px;color:var(--v3)">Partner bicara: ${esc(cn.n)}</h3><p style="color:var(--ink2)">Latihan ngobrol pakai mic. Ms. Clarke menjawab seperti orang sungguhan, membetulkan kalimatmu yang salah, dan memberi contoh jawaban kalau kamu bingung. Topiknya mengikuti soal TOEIC Speaking: deskripsi gambar, opini, rutinitas, dan lainnya.</p><div class="cta"><button class="btn" data-coach="free">${ic('mic')}Mulai ngobrol</button><button class="btn ghost" data-coach="story">Latihan terarah</button></div>${AI?'':'<p class="note">Ngobrol natural butuh AI: buka halaman ini di aplikasi Claude. Latihan terarah tetap bisa.</p>'}</div>`;grid('#sp-grid',['sp-lab1','sp-lab2','sp-lab3','sp-lab4','sp-read','task-respond','task-opinion']);micNote();$('#sp-list').innerHTML=PRON.map(p=>`<div class="wd"><button class="mini" data-say="${esc(p.w)}" aria-label="Dengar">${ic('play')}</button><div><b>${esc(p.w)}</b><span class="cb">${esc(p.cb)}</span><span>${esc(p.tip)}</span></div><a class="mini" href="https://youglish.com/pronounce/${encodeURIComponent(p.w)}/english" target="_blank" rel="noopener" title="Dengar di video asli" style="text-decoration:none">↗</a></div>`).join('');if(!$('#sp-task').innerHTML.trim())openTask('respond',1)}
 function rCinema(){$('#cn-grid').innerHTML=EPS.map((e,i)=>card('cn-'+(i+1))).join('')}
 function rBoss(){$('#bs-grid').innerHTML=BOSSN.map(([id])=>card(id)).join('');$('#bs-hist').innerHTML=S.boss.length?S.boss.slice().reverse().map(b=>`<tr><td>${esc(b.d)}</td><td>${esc((BOSSN.find(x=>x[0]===b.id)||['','-'])[1])}</td><td>${b.acc}%</td><td><b>${b.est}</b></td></tr>`).join(''):'<tr><td colspan="4" class="note">Belum ada raid. Boss pertama dijadwalkan akhir Februari, tapi boleh dicoba kapan saja.</td></tr>'}
 const BADGES=[['Langkah Pertama','Selesaikan 1 sesi',()=>S.sessions>=1],['Api Kecil','Streak 3 hari',()=>S.best>=3],['Seminggu Penuh','Streak 7 hari',()=>S.best>=7],['Tak Terhentikan','Streak 30 hari',()=>S.best>=30],['Kolektor Kata','50 kata kuat diingat',()=>mast()>=50],['Kamus Berjalan','150 kata kuat diingat',()=>mast()>=150],['Penempa Verb','Semua dungeon verb selesai',()=>Object.keys(VG).every(i=>S.done[i])],['Perfeksionis','5 sesi tanpa salah',()=>S.perfects>=5],['Pembantai Boss','Kalahkan 1 boss',()=>BOSSN.some(b=>S.done[b[0]])],['Penonton Setia','Tamatkan 5 episode Cinema',()=>EPS.every((e,i)=>S.done['cn-'+(i+1)])],['Rank C','Capai 4.000 XP',()=>S.xp>=4000],['Monarch','Capai Rank S',()=>S.xp>=22000],['Warga Kota','Ngobrol dengan 10 warga berbeda',()=>Object.keys(S.talk).length>=10],['Kamus Raksasa','500 kata kuat diingat',()=>mast()>=500]];
 function badges(){BADGES.forEach(([n,,f])=>{if(!S.badges[n]&&f()){S.badges[n]=today();pend.push('LENCANA BARU: '+n);S.gems+=15}})}
 function rProf(){$('#pf-name').value=S.name;$('#pf-exam').value=S.examDate;$('#pf-goal').value=String(S.goal);$('#sh-fz').textContent=S.freeze;$('#pf-badges').innerHTML=BADGES.map(([n,d])=>`<div class="${S.badges[n]?'on':''}"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}
 function topBar(){heartTick();$('#st-streak').textContent=S.streak;$('#st-hearts').textContent=S.hearts;$('#st-gems').textContent=S.gems}
-const RV={beranda:rHome,conversation:rConv,peta:rMap,verb:rVerb,vocab:rVocab,grammar:()=>grid('#gr-grid',GRAM.map(g=>g.id)),listening:()=>grid('#ls-grid',['ls-p1','ls-p2a','ls-p2b','ls-p3','ls-p4']),reading:()=>grid('#rd-grid',['rd-p5a','rd-p5b','rd-p5c','rd-p6','rd-p7a','rd-p7b']),speaking:rSpeak,writing:()=>grid('#wr-grid',['wr-order1','wr-order2','task-pic','task-email','task-essay']),cinema:rCinema,boss:rBoss,profil:rProf};
+const RV={beranda:rHome,conversation:rConv,peta:rMap,verb:rVerb,vocab:rVocab,grammar:()=>grid('#gr-grid',GRAM.map(g=>g.id)),listening:()=>grid('#ls-grid',['ls-p1','ls-p1b','ls-p2a','ls-p2b','ls-p2c','ls-p2d','ls-p3','ls-p3b','ls-p4','ls-p4b']),reading:()=>grid('#rd-grid',['rd-p5a','rd-p5b','rd-p5c','rd-p5d','rd-p5e','rd-p5f','rd-p6','rd-p6b','rd-p7a','rd-p7b','rd-p7c']),speaking:rSpeak,writing:()=>grid('#wr-grid',['wr-order1','wr-order2','task-pic','task-email','task-essay']),cinema:rCinema,boss:rBoss,profil:rProf};
 function cur(){const h=location.hash.slice(1);return RV[h]?h:'beranda'}
 function render(){topBar();const v=cur();$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));RV[v]()}
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
@@ -2962,12 +3370,12 @@ function flushPend(){pend.splice(0).forEach(u=>toast(u))}
 // ---------- cinema ----------
 let EPI=null;
 function openEp(i){const e=EPS[i];EPI={i,sub:'en',k:-1};const box=$('#cn-player');
- box.innerHTML=`<div class="ep"><div style="display:grid;gap:12px;align-content:start"><div class="screen"><div class="bars t"></div><div class="set">${e.set}</div><div class="sub" id="cn-sub"><small>${esc(e.t)}</small>Tekan Putar untuk mulai</div><div class="bars b"></div></div><div class="cta"><button class="btn sm" data-c="play">${ic('play')}Putar</button><button class="btn sm ghost" data-c="slow">${ic('turtle')}Pelan</button><button class="btn sm ghost" data-c="stop">Stop</button><select id="cn-sm" style="width:auto"><option value="en">Subtitle: Inggris</option><option value="both">Inggris + Indonesia</option><option value="off">Tanpa subtitle</option></select><button class="btn sm" data-go="cnq-${i+1}" id="cn-quiz">Kuis episode</button></div><p class="note">${esc(e.sum)}</p></div><div class="panel"><b style="font-family:var(--ui);letter-spacing:.08em">NASKAH · klik kalimat untuk mendengar & menirukan</b><div class="lines" id="cn-lines">${e.ln.map((l,k)=>`<div class="ln" data-l="${k}" role="button" tabindex="0"><b>${esc(l[1])}:</b> ${esc(l[2])}<div class="note">${esc(l[3])}</div></div>`).join('')}</div><div class="sec" style="margin-top:14px">Frasa kunci</div>${e.ph.map(p=>`<div class="wd" style="margin-bottom:6px"><button class="mini" data-say="${esc(p[0])}" aria-label="Dengar">${ic('play')}</button><div><b style="font-size:16px">${esc(p[0])}</b><span>${esc(p[1])}</span></div><a href="https://youglish.com/pronounce/${encodeURIComponent(p[0])}/english" target="_blank" rel="noopener" class="chip" style="text-decoration:none">Klip asli ↗</a></div>`).join('')}</div></div>`;
+ box.innerHTML=`<div class="ep"><div style="display:grid;gap:12px;align-content:start"><div class="screen cs2" id="cn-scr">${AU.cinema(e,i)}<div class="bars t"></div><div class="set">${e.set}</div><div class="sub" id="cn-sub"><small>${esc(e.t)}</small>Tekan Putar untuk mulai</div><div class="bars b"></div></div><div class="cta"><button class="btn sm" data-c="play">${ic('play')}Putar</button><button class="btn sm ghost" data-c="slow">${ic('turtle')}Pelan</button><button class="btn sm ghost" data-c="stop">Stop</button><select id="cn-sm" style="width:auto"><option value="en">Subtitle: Inggris</option><option value="both">Inggris + Indonesia</option><option value="off">Tanpa subtitle</option></select><button class="btn sm" data-go="cnq-${i+1}" id="cn-quiz">Kuis episode</button></div><p class="note">${esc(e.sum)}</p></div><div class="panel"><b style="font-family:var(--ui);letter-spacing:.08em">NASKAH · klik kalimat untuk mendengar & menirukan</b><div class="lines" id="cn-lines">${e.ln.map((l,k)=>`<div class="ln" data-l="${k}" role="button" tabindex="0"><b>${esc(l[1])}:</b> ${esc(l[2])}<div class="note">${esc(l[3])}</div></div>`).join('')}</div><div class="sec" style="margin-top:14px">Frasa kunci</div>${e.ph.map(p=>`<div class="wd" style="margin-bottom:6px"><button class="mini" data-say="${esc(p[0])}" aria-label="Dengar">${ic('play')}</button><div><b style="font-size:16px">${esc(p[0])}</b><span>${esc(p[1])}</span></div><a href="https://youglish.com/pronounce/${encodeURIComponent(p[0])}/english" target="_blank" rel="noopener" class="chip" style="text-decoration:none">Klip asli ↗</a></div>`).join('')}</div></div>`;
  $('#cn-sm').addEventListener('change',e2=>{EPI.sub=e2.target.value;subShow(EPI.k)});
  box.scrollIntoView({behavior:'smooth',block:'start'})}
 function subShow(k){const e=EPS[EPI.i],s=$('#cn-sub');$$('.ln').forEach(x=>x.classList.toggle('on',+x.dataset.l===k));if(k<0)return;const l=e.ln[k];s.classList.toggle('hide',EPI.sub==='off');s.innerHTML=`<small>${esc(l[1])}</small>${esc(l[2])}${EPI.sub==='both'?`<em>${esc(l[3])}</em>`:''}`}
-function epPlay(r){const e=EPS[EPI.i];say(e.ln.map((l,k)=>({s:l[0],t:l[2],on:()=>{EPI.k=k;subShow(k)}})),r).then(()=>{if(!S.done['cn-'+(EPI.i+1)])toast('Selesai menonton. Coba kuis episodenya!')})}
-document.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){if(c.dataset.c==='play')epPlay(1);if(c.dataset.c==='slow')epPlay(.75);if(c.dataset.c==='stop')stopSpeak();return}const l=e.target.closest('.ln');if(l&&EPI){const k=+l.dataset.l,x=EPS[EPI.i].ln[k];EPI.k=k;subShow(k);say([{s:x[0],t:x[2]}])}});
+function epPlay(r){const e=EPS[EPI.i];say(e.ln.map((l,k)=>({s:l[0],t:l[2],on:()=>{EPI.k=k;subShow(k);AU.talk(l[1]);const sc=document.getElementById('cn-scr');if(sc)sc.classList.toggle('alarm',EPI.i===7&&k>=2&&k<=4)}})),r).then(()=>{if(!S.done['cn-'+(EPI.i+1)])toast('Selesai menonton. Coba kuis episodenya!')})}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){if(c.dataset.c==='play')epPlay(1);if(c.dataset.c==='slow')epPlay(.75);if(c.dataset.c==='stop')stopSpeak();return}const l=e.target.closest('.ln');if(l&&EPI){const k=+l.dataset.l,x=EPS[EPI.i].ln[k];EPI.k=k;subShow(k);say([{s:x[0],t:x[2],on:()=>AU.talk(x[1])}])}});
 
 // ---------- blitz ----------
 let BZ=null;
@@ -3569,7 +3977,55 @@ const SC={
  {c:'Kata panjang pakai <b>more</b> + kata + than.',b:[['This plan','s'],['is','x'],['more expensive','n'],['than that one','o']],a:[2]},
  {c:'Paling … = <b>the most</b> / <b>the -est</b>.',b:[['She','s'],['is','x'],['the most reliable','n']],a:[2],m:'cheer'},
  {c:'If tipe 1 (mungkin terjadi): If + present, <b>will</b> + V1.',b:[['If','x'],['it rains','s'],[',','o'],['we will stay','v']],a:[1]},
- {c:'If tipe 2 (hanya pengandaian): If + past, <b>would</b> + V1.',b:[['If','x'],['I had time','s'],[',','o'],['I would join','n']],a:[2],m:'think'}]}
+ {c:'If tipe 2 (hanya pengandaian): If + past, <b>would</b> + V1.',b:[['If','x'],['I had time','s'],[',','o'],['I would join','n']],a:[2],m:'think'}]},
+'gr-13':{act:[0,1],st:[
+ {c:'<b>Modal</b> selalu diikuti kata kerja bentuk dasar. Tanpa -s, tanpa to.',b:[['She','s'],['can','x'],['speak','v'],['English','o']],a:[0]},
+ {c:'<b>should</b> untuk saran, <b>must</b> untuk kewajiban kuat.',b:[['You','s'],['must','n'],['wear','v'],['a helmet','o']],a:[1],m:'think'},
+ {c:'<b>must not</b> artinya dilarang. Beda dengan "tidak perlu".',b:[['You','s'],['must not','bad'],['park','v'],['here','o']],a:[0]},
+ {c:'<b>may / might</b> untuk kemungkinan. <b>must be</b> untuk kesimpulan yakin.',b:[['He','s'],['must be','n'],['in a meeting','o']],a:[1]},
+ {c:'Masa lalu: modal + <b>have + V3</b>. Seharusnya tapi tidak terjadi.',b:[['I','s'],['should have','x'],['called','n'],['you','o']],a:[0],m:'cheer'}]},
+'gr-14':{act:[1,2],st:[
+ {c:'Cari <b>subjek inti</b>. Kata di antaranya tidak menentukan kata kerja.',b:[['The list','s'],['of items','t'],['is','n'],['on the desk','o']],a:[1]},
+ {c:'<b>each, every, everyone</b> selalu dianggap tunggal.',b:[['Everyone','s'],['has','n'],['a laptop','o']],a:[2]},
+ {c:'<b>both, few, many</b> selalu jamak.',b:[['Both managers','s'],['approve','n'],['the plan','o']],a:[0,1]},
+ {c:'<b>The number of</b> tunggal. <b>A number of</b> jamak.',b:[['The number of','pa'],['applicants','s'],['has','n'],['increased','v']],a:[2]},
+ {c:'Either/neither: ikut subjek <b>paling dekat</b> dengan kata kerja.',b:[['Neither the boss','s'],['nor the interns','s'],['are','n'],['ready','o']],a:[1],m:'think'}]},
+'gr-15':{act:[2,3],st:[
+ {c:'<b>a</b> sebelum bunyi konsonan, <b>an</b> sebelum bunyi vokal.',b:[['an','n'],['umbrella','o'],['a','n'],['university','o']],a:[2]},
+ {c:'<b>the</b> untuk yang sudah jelas atau hanya satu.',b:[['the','n'],['sun','o'],['the','n'],['report','o']],a:[3]},
+ {c:'Terhitung: <b>many, a few</b>. Tak terhitung: <b>much, a little</b>.',b:[['many','pa'],['chairs','o'],['much','pb'],['money','o']],a:[2]},
+ {c:'<b>few / little</b> = hampir tidak ada. <b>a few / a little</b> = ada sedikit.',b:[['little','bad'],['time','o'],['a little','good'],['time','o']],a:[3],m:'think'},
+ {c:'<b>some</b> untuk kalimat positif. <b>any</b> untuk negatif dan tanya.',b:[['some','good'],['milk','o'],['any','bad'],['milk?','o']],a:[2],m:'cheer'}]},
+'gr-16':{act:[0,3],st:[
+ {c:'Tipe 0: fakta yang selalu benar. If + present, present.',b:[['If','x'],['water boils','s'],[',','o'],['it','s'],['evaporates','v']],a:[0]},
+ {c:'Tipe 1: mungkin terjadi. If + present, <b>will</b> + V1.',b:[['If','x'],['it rains','s'],[',','o'],['we will stay','n']],a:[1]},
+ {c:'Tipe 2: hanya pengandaian. If + past, <b>would</b> + V1. Pakai <b>were</b>.',b:[['If','x'],['I were','n'],['you','s'],[',','o'],['I would go','v']],a:[0],m:'think'},
+ {c:'Tipe 3: penyesalan. If + <b>had + V3</b>, would <b>have + V3</b>.',b:[['If','x'],['she had studied','n'],[',','o'],['she would have passed','v']],a:[1]},
+ {c:'<b>Unless</b> = if not. Kata kerja setelahnya tetap positif.',b:[['Unless','n'],['you sign','v'],[',','o'],['we cannot start','o']],a:[2],m:'cheer'}]},
+'gr-17':{act:[2,1],st:[
+ {c:'<b>-ing</b> menjelaskan penyebab perasaan, biasanya benda atau situasi.',b:[['The movie','s'],['is','x'],['boring','n']],a:[1]},
+ {c:'<b>-ed</b> menjelaskan orang yang merasakannya.',b:[['I','s'],['am','x'],['bored','n']],a:[0],m:'sad'},
+ {c:'Kata benda + hasil perbuatan: <b>broken</b> printer, <b>damaged</b> items.',b:[['a','o'],['broken','n'],['printer','o']],a:[2]},
+ {c:'Setelah kata benda: <b>the report written by Tom</b>, <b>people waiting</b>.',b:[['the report','s'],['written','n'],['by Tom','o']],a:[1],m:'cheer'}]},
+'gr-18':{act:[0,1],st:[
+ {c:'Subjek sebelum kata kerja, objek sesudahnya: <b>I → me</b>, <b>they → them</b>.',b:[['She','s'],['called','v'],['me','n']],a:[0]},
+ {c:'<b>my</b> sebelum benda. <b>mine</b> menggantikan benda.',b:[['my','pa'],['pen','o'],['=','t'],['mine','pb']],a:[1]},
+ {c:'<b>its</b> = milik. <b>it\'s</b> = it is. Jangan tertukar.',b:[['its','good'],['profits','o'],["it's",'bad'],['late','o']],a:[2],m:'think'},
+ {c:'<b>-self</b> kalau pelaku dan sasaran sama.',b:[['He','s'],['fixed','v'],['it','o'],['himself','n']],a:[1]},
+ {c:'<b>each other</b> = saling.',b:[['They','s'],['respect','v'],['each other','n']],a:[0],m:'cheer'}]},
+'gr-19':{act:[1,2],st:[
+ {c:'Saat melaporkan ucapan, tense <b>mundur satu langkah</b>.',b:[['"I am busy."','o']],a:[1]},
+ {c:'am/is menjadi <b>was</b>. will menjadi <b>would</b>.',b:[['He said','s'],['he','s'],['was','n'],['busy','o']],a:[1],m:'think'},
+ {c:'Waktu ikut berubah: tomorrow → <b>the next day</b>.',b:[['tomorrow','bad'],['the next day','good']],a:[2]},
+ {c:'Pertanyaan menjadi <b>if / whether</b>, urutan kata biasa.',b:[['He asked','s'],['if','n'],['I','s'],['was ready','v']],a:[1]},
+ {c:'Perintah: <b>told + orang + to V1</b>.',b:[['She','s'],['told','v'],['us','o'],['not to be late','n']],a:[0],m:'cheer'}]},
+'gr-20':{act:[0,3],st:[
+ {c:'Kata kerja + partikel sering berarti hal baru. <b>fill out</b> = mengisi formulir.',b:[['fill','v'],['out','n'],['the form','o']],a:[0]},
+ {c:'<b>call off</b> = membatalkan. <b>put off</b> = menunda.',b:[['call off','pa'],['=','t'],['batal','pb'],['put off','pa'],['=','t'],['tunda','pb']],a:[1]},
+ {c:'<b>look into</b> = menyelidiki. <b>follow up</b> = menindaklanjuti.',b:[['We','s'],['look into','n'],['the error','o']],a:[2],m:'think'},
+ {c:'<b>run out of</b> = kehabisan. <b>come up with</b> = menemukan ide.',b:[['We','s'],['ran out of','n'],['paper','o']],a:[3]},
+ {c:'<b>look forward to</b> selalu diikuti V-ing.',b:[['I look forward to','x'],['hearing','n'],['from you','o']],a:[0],m:'cheer'}]}
+
 };
 function blkHtml(b,prev){
  return b.map((x,i)=>{const p=prev&&prev[i];let k='pop';if(p&&p[0]===x[0]&&p[1]===x[1])k='stay';else if(p&&x[2]&&p[2]===x[2])k='flip';
@@ -4086,6 +4542,79 @@ window.NV={open,paint,books:BOOKS};
 setTimeout(paint,50);
 })();
 
+
+/* ===== HV: banner ilustrasi vektor di tiap menu (vanilla, tanpa library) ===== */
+(function(){
+'use strict';
+const star=(n,h)=>{let s='';for(let i=0;i<n;i++){const x=(i*97+23)%640,y=(i*53+11)%h;s+=`<circle cx="${x}" cy="${y}" r="${i%3?1.1:1.7}" fill="#fff" opacity="${.45+(i%4)*.13}"/>`}return s};
+const hill=(c,y,o)=>`<path d="M-20 ${y}q150-${40+(o||0)} 300-6t380-8v${220-y}h-680z" fill="${c}"/>`;
+const W=(id,a,b,body)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="640" height="200" fill="url(#${id})"/>${body}`;
+const house=(x,y,w,h,c,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><path d="M${x-6} ${y+2}l${w/2+6} -${h*.55}l${w/2+6} ${h*.55}z" fill="${r}"/><rect x="${x+w/2-5}" y="${y+h*.35}" width="10" height="12" fill="#ffd36e"/>`;
+const S={
+ conversation:()=>W('hc1','#33275c','#f2a35e',star(18,70)+`<circle cx="500" cy="120" r="30" fill="#ffd9a0" opacity=".9"/>`+hill('#4a3a68',150)+`<g class="hvf">${house(60,128,46,40,'#5a4670','#8a4a5a')}${house(140,136,38,32,'#5a4670','#8a4a5a')}${house(430,130,50,38,'#5a4670','#8a4a5a')}${house(520,138,40,30,'#5a4670','#8a4a5a')}</g><rect x="300" y="70" width="26" height="98" fill="#5e4a78"/><path d="M294 72l19-28l19 28z" fill="#8a4a5a"/><circle class="hvg" cx="313" cy="94" r="8" fill="#ffd36e"/><path d="M-20 175q160-20 330-8t350-4v40h-680z" fill="#241c3c"/><g fill="#ffd36e"><circle class="hvg" cx="220" cy="150" r="3"/><circle class="hvg" cx="380" cy="152" r="3"/></g>`),
+ vocab:()=>W('hv1','#0c2a3a','#14506a',`<g opacity=".5">${star(16,100)}</g><path d="M0 200V150l60-40l50 50l70-60l60 70l80-80l70 80l80-50l60 60l70-60l40 40v90z" fill="#0b2230"/>`+['#7be0e8,300,60,46','#b48cff,200,90,34','#ffd36e,420,80,40','#6fe0a0,120,120,28','#ff8fb0,520,110,32'].map((c,i)=>{const[a,x,y,h]=c.split(',');return `<g class="hvf" style="animation-delay:-${i}s"><path d="M${x} ${y}l${h*.4} ${h*.35}l-${h*.15} ${h*.8}l-${h*.25} -${h*.1}l-${h*.25} ${h*.1}l-${h*.15} -${h*.8}z" fill="${a}" opacity=".9"/><path d="M${x} ${y}l${h*.4} ${h*.35}l-${h*.4} ${h*.2}z" fill="#fff" opacity=".35"/></g>`}).join('')+`<path d="M0 190q160-26 320-6t320-8v24H0z" fill="#07161f"/>`),
+ grammar:()=>W('hg1','#1b1442','#4a3a7a',star(34,120)+hill('#2a2058',158,10)+`<rect x="285" y="60" width="70" height="110" fill="#3a2f66"/><path d="M276 62l44-42l44 42z" fill="#6a4aa0"/><rect x="306" y="90" width="28" height="44" rx="14" fill="#ffd36e" class="hvg"/><g class="hvf">${[[110,70,'A'],[190,40,'B'],[450,50,'C'],[530,84,'D']].map(([x,y,l],i)=>`<g style="animation-delay:-${i*.8}s"><rect x="${x}" y="${y}" width="40" height="30" rx="3" fill="#c9a254"/><rect x="${x+3}" y="${y+3}" width="34" height="24" rx="2" fill="#f2e3b8"/><path d="M${x+9} ${y+12}h22M${x+9} ${y+19}h14" stroke="#8a6a2a" stroke-width="2"/></g>`).join('')}</g><path d="M-20 178q160-18 330-6t350-6v40h-680z" fill="#150f32"/>`),
+ listening:()=>W('hl1','#2a2a62','#f08a5a',`<circle cx="470" cy="116" r="34" fill="#ffe2b0" opacity=".9"/>`+hill('#4a3a68',150)+`<rect x="316" y="46" width="6" height="110" fill="#2a2240"/><path d="M319 46l-26 110h52z" fill="none" stroke="#2a2240" stroke-width="3"/><circle class="hvg" cx="319" cy="44" r="6" fill="#ff6a6a"/>${[1,2,3].map(i=>`<path class="hvw" style="animation-delay:${i*.35}s" d="M${319-i*26} 44a${i*26} ${i*26} 0 0 1 ${i*52} 0" fill="none" stroke="#ffe2b0" stroke-width="3" stroke-linecap="round"/>`).join('')}<path d="M-20 180q160-20 330-6t350-6v40h-680z" fill="#241c3c"/>`),
+ reading:()=>W('hr1','#0f2a2c','#2a6a50',star(10,50)+`<g opacity=".6">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*90-10} 150l24 -90l24 90z" fill="#0f3a32"/>`).join('')}</g>`+`<path d="M-20 160q160-24 330-6t350-8v54h-680z" fill="#14503f"/><g class="hvf"><path d="M250 150q35-44 70 0q35-44 70 0v8q-35-30-70 0q-35-30-70 0z" fill="#f2e3b8"/><path d="M320 150v8" stroke="#8a6a2a" stroke-width="3"/><circle class="hvg" cx="320" cy="116" r="30" fill="#ffd36e" opacity=".25"/></g><g class="hvg" fill="#ffe98a"><circle cx="120" cy="120" r="3"/><circle cx="520" cy="100" r="3"/><circle cx="460" cy="140" r="3"/><circle cx="170" cy="90" r="3"/></g>`),
+ speaking:()=>W('hs1','#3a1230','#7a2a50',`<path d="M0 0h80q-10 100-40 200H0zM640 0h-80q10 100 40 200h40z" fill="#a8243a"/><path d="M80 0h20q-10 100-34 200H40q30-100 40-200zM560 0h-20q10 100 34 200h26q-30-100-40-200z" fill="#7a1a2e"/><path d="M250 0l-80 200h300l-80-200z" fill="#ffe2b0" opacity=".16"/><rect y="176" width="640" height="24" fill="#2a1020"/><rect x="316" y="92" width="8" height="84" fill="#c9a254"/><ellipse cx="320" cy="84" rx="14" ry="18" fill="#d8d8e0"/><path d="M308 84h24M308 78h24M308 90h24" stroke="#8a8a98" stroke-width="2"/><g class="hvf"><path d="M130 60h80a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-50l-16 14v-14h-14a10 10 0 0 1-10-10V70a10 10 0 0 1 10-10z" fill="#fff" opacity=".92"/><circle cx="150" cy="83" r="4" fill="#7a2a50"/><circle cx="168" cy="83" r="4" fill="#7a2a50"/><circle cx="186" cy="83" r="4" fill="#7a2a50"/></g><g class="hvf" style="animation-delay:-1.4s"><path d="M430 40h80a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-14v14l-16-14h-50a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z" fill="#ffd36e" opacity=".95"/><path d="M446 58h50M446 70h32" stroke="#7a2a50" stroke-width="3" stroke-linecap="round"/></g>`),
+ writing:()=>W('hw1','#1a1a3a','#4a3a5a',star(26,80)+`<circle cx="520" cy="60" r="26" fill="#f4efd0"/><rect x="60" y="30" width="110" height="130" rx="4" fill="#12122a" stroke="#6a5038" stroke-width="6"/><path d="M115 30v130M60 95h110" stroke="#6a5038" stroke-width="3"/><rect y="150" width="640" height="50" fill="#3a2418"/><path d="M0 150h640" stroke="#6a4a30" stroke-width="4"/><g class="hvf"><path d="M230 120h190l10 30H220z" fill="#f2e3b8"/><path d="M246 128h150M244 136h120M242 144h140" stroke="#b49a68" stroke-width="2"/></g><g class="hvq"><path d="M470 140l70-86q4-6 10 0t-2 10l-64 82z" fill="#fff"/><path d="M540 52q10-8 14 2" stroke="#d9d9e0" stroke-width="3" fill="none"/></g><rect x="560" y="126" width="22" height="26" rx="4" fill="#2a2a4a"/><circle class="hvg" cx="300" cy="110" r="46" fill="#ffd36e" opacity=".14"/>`),
+ cinema:()=>W('hc2','#2a0c18','#6a1a2a',`<path d="M0 0h110q-14 100-50 200H0zM640 0H530q14 100 50 200h60z" fill="#b0283c"/><path d="M110 0h20q-14 100-44 200H60q36-100 50-200zM530 0h-20q14 100 44 200h26q-36-100-50-200z" fill="#7a1a2e"/><rect x="190" y="40" width="260" height="120" rx="4" fill="#0e0e18"/><rect x="196" y="46" width="248" height="108" fill="#3a5aa0"/><g class="hvg"><path d="M196 120l60-40l50 30l50-50l88 40v54H196z" fill="#6a8ad0"/><circle cx="380" cy="76" r="14" fill="#ffe2b0"/></g><path d="M320 0l-110 40h220z" fill="#ffe2b0" opacity=".12"/><rect y="170" width="640" height="30" fill="#1a0810"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${40+i*104}" cy="186" r="6" fill="#ffd36e" class="hvg" style="animation-delay:-${i*.3}s"/>`).join('')}`),
+ boss:()=>W('hb1','#2a0808','#a8341a',`<circle cx="470" cy="90" r="46" fill="#ffb050" opacity=".9"/><circle cx="470" cy="90" r="64" fill="#ffb050" opacity=".18" class="hvg"/>`+hill('#1a0808',150,16)+`<g fill="#0e0404"><rect x="250" y="70" width="140" height="100"/><rect x="236" y="50" width="30" height="120"/><rect x="374" y="50" width="30" height="120"/><path d="M232 50l19-30l19 30zM370 50l19-30l19 30z"/><rect x="298" y="40" width="44" height="40"/><path d="M294 40l28-26l28 26z"/></g><g fill="#ff9a3c" class="hvg"><rect x="312" y="52" width="10" height="16"/><rect x="246" y="82" width="10" height="14"/><rect x="384" y="82" width="10" height="14"/></g><path d="M-20 180q160-20 330-6t350-6v40h-680z" fill="#120404"/>`),
+ profil:()=>W('hp1','#1a1608','#5a4818',`<g opacity=".4">${[0,1,2,3,4].map(i=>`<path d="M${i*140-20} 200V80a70 70 0 0 1 140 0v120z" fill="#2a2208"/>`).join('')}</g><path d="M290 150h60v14h-60zM304 120h32v30h-32z" fill="#c9a254"/><path d="M280 74h80q0 40-40 46q-40-6-40-46z" fill="#e6bf62"/><path d="M280 84q-22 0-22 20t26 18M360 84q22 0 22 20t-26 18" fill="none" stroke="#e6bf62" stroke-width="6"/><circle class="hvg" cx="320" cy="96" r="54" fill="#ffd36e" opacity=".15"/><rect y="170" width="640" height="30" fill="#3a2e10"/>`),
+ peta:()=>W('hm1','#3a7ab0','#b8e0f0',`<g opacity=".7"><ellipse cx="130" cy="50" rx="70" ry="12" fill="#fff"/><ellipse cx="500" cy="36" rx="90" ry="12" fill="#fff"/></g><path d="M-10 130q80-20 160 0t160 0t160 0t160 0v70H-10z" fill="#2a6a9a"/><path d="M-10 160q80-16 160 0t160 0t160 0t160 0v40H-10z" fill="#1f5a88"/><path d="M80 130q20-40 56-34q26-6 44 34z" fill="#6fc97a"/><path d="M400 132q30-50 76-40q34 0 54 40z" fill="#6fc97a"/><path d="M450 96l10-24l10 24z" fill="#4aa860"/><g class="hvf"><path d="M270 150h80l-14 16h-52z" fill="#6a4a3a"/><path d="M310 150V104l34 38z" fill="#fff"/><rect x="309" y="100" width="3" height="52" fill="#4a3a2a"/></g>`)
+};
+function banner(sec){
+ const id=sec.id.replace('v-','');const f=S[id];if(!f)return;
+ const vh=sec.querySelector('.vh');if(!vh||vh.querySelector('.hvb'))return;
+ const d=document.createElement('div');d.className='hvb';d.innerHTML=`<svg viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${f()}</svg>`;
+ vh.classList.add('hvh');vh.insertBefore(d,vh.firstChild);
+}
+document.querySelectorAll('section.view').forEach(banner);
+})();
+
+
+/* ===== AU: karakter bicara, gelombang suara, adegan Cinema ===== */
+const AU=(()=>{
+ const LK={
+  m:{sk:'#e3a97c',hair:'#1f1a1a',sh:'#f4c542',pa:'#3b4a6b',hat:'cap',hc:'#d33f3f',n:'Pria'},
+  w:{sk:'#f6d0b0',hair:'#b5532f',sh:'#4aa8c9',pa:'#334155',hat:'bow',hc:'#ff7aa8',n:'Wanita'},
+  Raka:{sk:'#d79c6f',hair:'#2a1d17',sh:'#2f7dd1',pa:'#2f3a63',hat:'none',hc:'#fff',n:'RAKA'},
+  'Ms. Lee':{sk:'#f6d0b0',hair:'#1f1a1a',sh:'#8b4fb8',pa:'#334155',hat:'bow',hc:'#f4c542',n:'MS. LEE'},
+  'Pak Budi':{sk:'#c68b5e',hair:'#3a3a3a',sh:'#e08a2f',pa:'#4a3b3b',hat:'cap',hc:'#f4c542',n:'PAK BUDI'},
+  'Mr. Hadi':{sk:'#d79c6f',hair:'#2a1d17',sh:'#6fbf73',pa:'#33415a',hat:'cap',hc:'#ffffff',n:'MR. HADI'},
+  Client:{sk:'#e3a97c',hair:'#1f1a1a',sh:'#3a3f55',pa:'#222a3a',hat:'none',hc:'#fff',n:'KLIEN'},
+  Maria:{sk:'#f2c29b',hair:'#3a2a22',sh:'#e0524d',pa:'#2f3a63',hat:'beanie',hc:'#f4c542',n:'MARIA'},
+  Coach:{sk:'#f6d0b0',hair:'#3a2a22',sh:'#c9a254',pa:'#2f3a63',hat:'bow',hc:'#fff',n:'MS. CLARKE'}
+ };
+ const who=(k,key,named)=>{const L=LK[k]||LK.w;return `<div class="who" data-s="${key||''}" data-n="${k}">${GM.chib(L,'smile')}${GM.chib(L,'open').replace('class="ch ','class="ch o ')}${named?`<span class="nmt">${L.n}</span>`:''}</div>`};
+ const bars='<div class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+ function stage(q){
+  if(!q||!(q.say||q.t==='speak'))return '';
+  const parts=(!q.say||typeof q.say==='string')?[{s:'w'}]:q.say;const sp=[...new Set(parts.map(p=>p.s||'w'))];
+  const a=sp.length>1?who('m','m')+bars+who('w','w'):who(sp[0]==='m'?'m':'w',sp[0]==='m'?'m':'w')+bars;
+  return `<div class="avs ${q.t==='speak'?'warm':''}" id="au-st">${a}<span class="tag">${q.t==='speak'?'COACH':'AUDIO'}</span></div>`;
+ }
+ const off=()=>{document.querySelectorAll('.who.talk').forEach(w=>w.classList.remove('talk'))};
+ const on=(s)=>{document.querySelectorAll('.who').forEach(w=>w.classList.toggle('talk',w.dataset.s===s))};
+ const talk=n=>{document.querySelectorAll('.who').forEach(w=>w.classList.toggle('talk',w.dataset.n===n))};
+ // mic hidup -> karakter mendengarkan
+ try{new MutationObserver(()=>{const live=!!document.querySelector('.mic.live');document.querySelectorAll('.avs').forEach(s=>s.classList.toggle('hear',live))}).observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true})}catch(e){}
+ // Cinema
+ const BG={
+  office:'<rect width="640" height="320" fill="#d8dce6"/><rect y="230" width="640" height="90" fill="#8d7a64"/><rect x="40" y="40" width="150" height="110" fill="#9fd3f0"/><path d="M40 150l50-55 40 35 30-25 30 45z" fill="#6fa86a" opacity=".6"/><rect x="40" y="40" width="150" height="110" fill="none" stroke="#fff" stroke-width="6"/><path d="M115 40v110M40 95h150" stroke="#fff" stroke-width="4"/><rect x="430" y="150" width="170" height="80" rx="4" fill="#5b4636"/><rect x="455" y="95" width="90" height="58" rx="5" fill="#222"/><rect x="462" y="101" width="76" height="46" fill="#4a9ae0"/><rect x="494" y="153" width="12" height="14" fill="#222"/><rect x="250" y="60" width="120" height="70" rx="4" fill="#fff"/><path d="M262 108l22-18 20 12 24-24 22 16" fill="none" stroke="#e0524d" stroke-width="4"/>',
+  pond:'<rect width="640" height="320" fill="#a8d4f0"/><path d="M0 170q80-40 160-10t160-20 160 10 160-30v200H0z" fill="#5f8f5c"/><rect y="215" width="640" height="105" fill="#2d6f8a"/><path d="M0 235q40-8 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0" fill="none" stroke="#9bd6ea" stroke-width="3"/><rect x="470" y="100" width="10" height="120" fill="#555"/><rect x="455" y="88" width="40" height="18" rx="3" fill="#e08a2f"/><rect x="110" y="190" width="150" height="28" fill="#6d4c2f"/>',
+  site:'<rect width="640" height="320" fill="#f2d4a0"/><path d="M0 200l120-90 90 60 130-100 150 120 150-70v200H0z" fill="#b08a5c"/><path d="M0 240l160-60 150 40 170-50 160 50v100H0z" fill="#8a6a44"/><rect y="262" width="640" height="58" fill="#6d5538"/><rect x="60" y="150" width="14" height="112" fill="#e0524d"/><path d="M74 150h70l-18 16 18 16H74z" fill="#f4c542"/><rect x="480" y="190" width="120" height="72" rx="4" fill="#4a6fa5"/><rect x="495" y="204" width="34" height="26" fill="#cfe8ff"/>',
+  night:'<rect width="640" height="320" fill="#10162e"/><circle cx="520" cy="60" r="26" fill="#cfd8f0" opacity=".25"/><path d="M0 170q80-40 160-10t160-20 160 10 160-30v200H0z" fill="#172a3a"/><rect y="215" width="640" height="105" fill="#12384f"/><path d="M0 235q40-8 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0" fill="none" stroke="#3f88a8" stroke-width="3"/><rect x="470" y="100" width="10" height="120" fill="#444"/><rect x="455" y="88" width="40" height="18" rx="3" fill="#c9503c"/><circle cx="475" cy="80" r="7" fill="#fb7185"/>'
+ };
+ const SCN=[ 'office','pond','office','plant','office','site','office','night' ];
+ function cinema(e,i){
+  const names=[...new Set(e.ln.map(l=>l[1]))].slice(0,3);
+  const bg=({0:'office',1:'pond',2:'office',3:'pond',4:'office',5:'site',6:'office',7:'night'})[i]||'office';
+  return `<div class="csn"><svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice">${BG[bg]}</svg></div>${bg==='night'?'<div class="rain"></div><div class="pulse"></div>':''}<div class="cast">${names.map(n=>who(n,'',true)).join('')}</div>`;
+ }
+ return {stage,off,on,talk,cinema,who,LK};
+})();
+window.AU=AU;
 
 }
 
