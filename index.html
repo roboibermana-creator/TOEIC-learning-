@@ -163,6 +163,130 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-3px}
 @media(max-width:560px){.gmhero{grid-template-columns:1fr}.mns{gap:6px;padding:8px}.gt3 .arc{height:112px}.stg{min-height:300px}.scn .acts{min-height:96px}}
 @media (prefers-reduced-motion:reduce){.ch .bdy,.ch .eye,.gt3 .arc::after,.fly .vt{animation:none!important}}
 </style>
+<style>
+/* ===== SB: modal akun ===== */
+#au{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.74);display:grid;place-items:center;padding:16px}
+#au[hidden]{display:none!important}
+.aubox{width:min(420px,100%);background:var(--panel2);border:1px solid var(--line2);border-radius:18px;padding:20px 22px 22px;display:grid;gap:12px;box-shadow:0 30px 80px -20px #000;position:relative}
+.aubox h2{font-family:var(--ui);letter-spacing:.1em;margin:0;font-size:22px}
+.aubox .x{position:absolute;right:10px;top:10px;background:none;border:0;color:var(--ink2);cursor:pointer;padding:4px}
+.aubox label{display:grid;gap:4px;font-family:var(--ui);font-size:12px;letter-spacing:.12em;color:var(--ink2)}
+.aubox input{font:18px var(--tx);padding:11px 13px;border-radius:10px;border:1px solid var(--line2);background:rgba(10,10,11,.8);color:var(--ink);width:100%}
+.aubox form{display:grid;gap:12px}
+.autabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.autabs button{background:none;border:0;color:var(--ink2);padding:9px;font-family:var(--ui);letter-spacing:.1em;cursor:pointer}
+.autabs button.on{background:var(--gold);color:#1a1200;font-weight:700}
+.aum{margin:0;padding:9px 12px;border-radius:10px;font-size:16px;line-height:1.4}
+.aum.no{background:rgba(210,113,93,.16);color:#ff9d8a}.aum.ok{background:rgba(140,199,154,.16);color:#9be0b0}
+.auskip{background:none;border:0;color:var(--ink2);text-decoration:underline;cursor:pointer;font:inherit;padding:2px}
+#au-chip{font-family:var(--ui);font-weight:700;letter-spacing:.08em;font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--gold);color:var(--gold);background:none;cursor:pointer;white-space:nowrap}
+#au-chip.on{background:var(--gold);color:#1a1200}
+</style>
+<style id="nv-css">
+/* ===== NV: pembaca novel bergaya visual novel ===== */
+.nvs{position:relative;height:clamp(230px,38vh,330px);border-radius:20px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 20px 60px -30px #000;background:#123}
+.nvs>svg.bg{position:absolute;inset:0;width:100%;height:100%;animation:nvZoom 22s ease-in-out infinite alternate;transform-origin:50% 70%}
+@keyframes nvZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.nvs .lyr{animation:nvDrift 16s ease-in-out infinite alternate}
+@keyframes nvDrift{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+.cs{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,3vw,34px);padding:0 8px}
+.cs .ch{--w:clamp(64px,15vw,100px);animation:gmPop .5s both}
+.cs .ch.big{--w:clamp(96px,22vw,150px)}
+.cs .ch.cr{--w:clamp(70px,16vw,104px)}
+.cs .ch.cr svg{overflow:visible}
+.cs .ch.cr .bdy{animation:gmBob 3s ease-in-out infinite;transform-origin:50px 120px}
+.cs .ch.silence .bdy{animation:nvPulse 4s ease-in-out infinite}
+@keyframes nvPulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06,1.03);opacity:1}}
+.cs .ch.hoot{margin-bottom:34px}
+.cs .ch.hoot .bdy{animation:nvFloat 3.2s ease-in-out infinite}
+@keyframes nvFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+.nvfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.nvfx i{position:absolute;display:block}
+.nvfx.fire i{width:6px;height:6px;border-radius:50%;background:#ffe98a;box-shadow:0 0 10px 3px #ffe98a;animation:nvFire var(--d) ease-in-out var(--l) infinite alternate}
+@keyframes nvFire{from{transform:translate(0,0);opacity:.2}to{transform:translate(var(--x),var(--y));opacity:1}}
+.nvfx.star i{width:3px;height:3px;border-radius:50%;background:#fff;animation:nvTw var(--d) ease-in-out var(--l) infinite alternate}
+@keyframes nvTw{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.5)}}
+.nvfx.mist i{width:60%;height:34%;border-radius:50%;background:radial-gradient(closest-side,#dfe6f2cc,#dfe6f200);filter:blur(6px);animation:nvMist var(--d) linear var(--l) infinite alternate}
+@keyframes nvMist{from{transform:translateX(-20%)}to{transform:translateX(40%)}}
+.nvfx.rain i{width:2px;height:22px;background:linear-gradient(#cfe4ffcc,#cfe4ff00);animation:nvRain .7s linear var(--l) infinite;transform:rotate(14deg)}
+@keyframes nvRain{from{transform:translate(0,-30px) rotate(14deg)}to{transform:translate(-30px,300px) rotate(14deg)}}
+.nvfx.spark i{width:8px;height:8px;background:#ffe27a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:nvSpark var(--d) ease-out var(--l) infinite}
+@keyframes nvSpark{0%{transform:translateY(20px) scale(.2) rotate(0);opacity:0}30%{opacity:1}100%{transform:translateY(-120px) scale(1.2) rotate(160deg);opacity:0}}
+.nvfx.wind i{height:2px;width:70px;border-radius:2px;background:linear-gradient(90deg,#fff0,#fff9,#fff0);animation:nvWind var(--d) linear var(--l) infinite}
+@keyframes nvWind{from{transform:translateX(-90px)}to{transform:translateX(560px)}}
+.nvch{position:absolute;left:50%;top:16px;transform:translateX(-50%);text-align:center;padding:10px 20px;border-radius:14px;background:rgba(10,10,14,.72);border:1px solid var(--gold);color:#fff;font-family:var(--ui);letter-spacing:.08em;font-size:clamp(15px,3.4vw,22px);animation:nvTitle 4.2s forwards;white-space:nowrap;max-width:94%}
+.nvch small{display:block;font-size:11px;letter-spacing:.16em;color:var(--gold)}
+@keyframes nvTitle{0%{opacity:0;transform:translate(-50%,-10px)}12%,78%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+.nvpr{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}
+.nvpr.lantern{bottom:14px;margin-left:min(21vw,140px);width:clamp(40px,8vw,60px)}
+.nvpr.house{top:16%;width:clamp(90px,20vw,140px);animation:nvHouse 6s ease-in-out infinite alternate}
+@keyframes nvHouse{from{transform:translateX(-50%) rotate(-14deg) translateY(0)}to{transform:translateX(-50%) rotate(12deg) translateY(-18px)}}
+.nvglow{animation:nvGlow 2.4s ease-in-out infinite alternate}
+@keyframes nvGlow{from{opacity:.55}to{opacity:1}}
+.nvt{margin-top:12px;padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:var(--panel);display:grid;gap:10px}
+.nvtx{font-size:clamp(19px,3.8vw,24px);line-height:1.7;animation:gmFade .5s}
+.nvtr{font-size:16px;line-height:1.55;color:var(--ink2);border-left:3px solid var(--gold);padding-left:12px}
+.nvtip{min-height:44px;padding:8px 12px;border-radius:10px;background:rgba(201,162,84,.1);font-size:17px;color:var(--ink2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nvtip b{color:var(--gold);font-family:var(--ui);letter-spacing:.04em}
+.kw{border-bottom:2px dotted var(--gold);color:var(--v3);cursor:pointer;font-weight:600}
+.kw:hover,.kw.on{background:rgba(201,162,84,.25);border-radius:4px}
+.lost{display:inline-block;min-width:3.4em;border-bottom:2px dashed #8a8aa0;color:transparent;cursor:pointer;background:repeating-linear-gradient(90deg,#8a8aa044 0 6px,transparent 6px 10px);border-radius:4px;animation:nvLost 2s ease-in-out infinite alternate;user-select:none}
+@keyframes nvLost{from{opacity:.5}to{opacity:1}}
+.lost.found{color:var(--v3);background:rgba(240,215,146,.2);animation:gmPop .45s;border-bottom:2px solid var(--gold);cursor:default;font-weight:700}
+.nvlib{display:grid;gap:16px;margin:16px 0}
+.nvbook{border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:linear-gradient(135deg,rgba(60,44,14,.55),rgba(14,12,10,.92))}
+.nvbh{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:14px 18px}
+.nvbh .stg{min-height:0;width:200px;height:122px;padding:6px 4px 18px;display:flex;justify-content:center;align-items:flex-end;gap:2px;border-radius:14px}
+.nvbh .stg .ch{--w:56px}.nvbh .stg .ch.toto{--w:44px}.nvbh .stg .ch.hoot{--w:54px;margin-bottom:22px}
+.nvbh h3{font-family:var(--ui);letter-spacing:.08em;margin:0;font-size:20px}
+.nvbh .chip{margin-right:6px}
+.nvchs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:0 14px 14px}
+.nvc{position:relative;text-align:left;border:1px solid var(--line);border-radius:14px;background:rgba(12,11,10,.7);color:var(--ink);padding:12px 14px;display:grid;gap:3px;cursor:pointer;font:inherit}
+.nvc:hover:not(.lock){border-color:var(--gold);transform:translateY(-2px)}
+.nvc b{font-family:var(--ui);letter-spacing:.05em;font-size:15px}.nvc span{color:var(--ink2);font-size:14px}
+.nvc .n{font-family:var(--ui);color:var(--gold);font-size:12px;letter-spacing:.16em}
+.nvc.lock{opacity:.55;cursor:default}
+.nvc.soon{opacity:.45;border-style:dashed;cursor:default}
+.nvc.soon::after{content:"SEGERA";position:absolute;right:10px;top:10px;font-family:var(--ui);font-size:10px;letter-spacing:.16em;color:var(--gold)}
+@media(max-width:560px){.nvbh{grid-template-columns:1fr}.nvbh .stg{width:100%}}
+@media (prefers-reduced-motion:reduce){.nvs>svg.bg,.nvs .lyr,.nvfx i,.nvpr.house,.cs .ch .bdy{animation:none!important}}
+/* overlay (sama dengan #gm) */
+#nv{position:fixed;inset:0;z-index:56;display:flex;flex-direction:column;background:radial-gradient(1200px 600px at 50% -10%,#241a0b 0,#0a0a0b 60%)}
+#nv[hidden]{display:none!important}
+#nv-st{width:min(820px,100%);margin:0 auto;display:grid;gap:12px}
+/* hewan & makhluk */
+.ch.hoot .wg{transform-box:fill-box}
+.ch.hoot .wl{transform-origin:100% 20%;animation:nvFlapL .45s ease-in-out infinite alternate}
+.ch.hoot .wr{transform-origin:0 20%;animation:nvFlapR .45s ease-in-out infinite alternate}
+@keyframes nvFlapL{from{transform:rotate(18deg)}to{transform:rotate(-24deg)}}
+@keyframes nvFlapR{from{transform:rotate(-18deg)}to{transform:rotate(24deg)}}
+.ch.toto .tail{transform-box:fill-box;transform-origin:0 100%;animation:nvWag .3s ease-in-out infinite alternate}
+@keyframes nvWag{from{transform:rotate(-18deg)}to{transform:rotate(26deg)}}
+.ch.toto{--w:clamp(54px,12vw,78px)}
+.ch.sil{--w:clamp(120px,28vw,190px);margin-bottom:6px}
+.ch.sil .bdy{animation:nvSway 3.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes nvSway{0%,100%{transform:skewX(-3deg) scaleY(1)}50%{transform:skewX(4deg) scaleY(1.06)}}
+.ch.sil .eyg{animation:nvGlow 1.4s ease-in-out infinite alternate}
+.nvlit{position:absolute;inset:0;pointer-events:none;background:radial-gradient(closest-side at 54% 78%,rgba(255,226,140,.26),rgba(255,226,140,0) 70%);animation:nvGlow 2.2s ease-in-out infinite alternate}
+/* kuis */
+.nvq{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--panel);display:grid;gap:12px}
+.nvq .qn{font-family:var(--ui);letter-spacing:.14em;font-size:12px;color:var(--gold)}
+.nvq h3{font-size:clamp(19px,3.8vw,24px);line-height:1.4;letter-spacing:.02em;font-weight:600}
+.nvo{display:grid;gap:10px}
+.nvo button{text-align:left;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line2);background:rgba(20,18,14,.8);font-size:18px;line-height:1.35;transition:transform .15s,border-color .15s}
+.nvo button:hover:not(:disabled){border-color:var(--gold);transform:translateX(3px)}
+.nvo button.ok{border-color:#7be0a0;background:rgba(80,200,130,.16);animation:gmPop .4s}
+.nvo button.no{border-color:#ff7a66;background:rgba(240,90,70,.15);animation:gmShake .45s}
+.nvo button:disabled{cursor:default}
+.nvres{text-align:center;display:grid;gap:12px;justify-items:center;padding:6px 0}
+.nvres h2{font-size:clamp(26px,6vw,38px);letter-spacing:.08em}
+.nvwl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.nvwl span{padding:6px 12px;border-radius:99px;border:1px solid var(--line2);background:rgba(201,162,84,.08);font-size:15px}
+.nvwl span b{color:var(--v3);margin-right:6px}
+.nvct{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nvct .btn,.nvct .mini{flex:none}
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -218,6 +342,7 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-3px}
   <a href="#beranda">BERANDA</a><a href="#conversation">CONVERSATION</a><a href="#peta">PETA</a><a href="#verb">V1·V2·V3</a><a href="#vocab">VOCAB</a><a href="#grammar">GRAMMAR</a><a href="#listening">LISTENING</a><a href="#reading">READING</a><a href="#speaking">SPEAKING</a><a href="#writing">WRITING</a><a href="#cinema">CINEMA</a><a href="#boss">BOSS</a><a href="#profil">PROFIL</a>
  </nav>
  <div class="stats">
+  <button id="au-chip" type="button" aria-label="Akun dan sinkron">MASUK</button>
   <span class="pill f" title="Streak hari berturut-turut"><svg class="i"><use href="#i-fire"/></svg><b id="st-streak">0</b></span>
   <span class="pill h" title="Nyawa (pulih 1 tiap 30 menit)"><svg class="i"><use href="#i-heart"/></svg><b id="st-hearts">5</b></span>
   <span class="pill g" title="Permata"><svg class="i"><use href="#i-gem"/></svg><b id="st-gems">0</b></span>
@@ -537,7 +662,9 @@ header.classic h1 em{display:block;font-style:normal;background:linear-gradient(
 
 <!-- ================= READING ================= -->
 <section class="view" id="v-reading">
- <div class="vh"><h1>Reading</h1><p>Part 5 kalimat tidak lengkap, Part 6 teks rumpang, Part 7 pemahaman bacaan (email, iklan, pengumuman). Target di tes asli: ±30 detik per soal Part 5.</p></div>
+ <div class="vh"><h1>Reading</h1><p>Baca novel bergambar bab demi bab: ketuk kata untuk artinya, kembalikan kata yang dicuri Keheningan, lalu jawab kuis bab. Di bawahnya ada latihan Part 5, 6, 7 gaya tes asli.</p></div>
+ <div id="nv-lib"></div>
+ <h2 style="margin:26px 0 6px">Latihan Soal TOEIC</h2><p class="note" style="margin-bottom:10px">Part 5, 6, dan 7 gaya tes asli.</p>
  <div class="grid" id="rd-grid"></div>
 </section>
 
@@ -615,6 +742,7 @@ header.classic h1 em{display:block;font-style:normal;background:linear-gradient(
 </style>
 <section class="view" id="v-profil">
  <div class="vh"><h1>Profil &amp; Toko</h1><p>Atur tanggal tes dan target harian. Progres tersimpan otomatis <span id="sync">di browser ini</span>.</p></div>
+ <div class="cta" style="margin:6px 0 14px"><button class="btn sm" id="pf-au" type="button">Akun &amp; sinkron antar perangkat</button></div>
  <div class="sys"><h3>PENGATURAN</h3><div class="form">
   <label>Nama hunter<input type="text" id="pf-name" placeholder="Nama kamu"></label>
   <label>Tanggal tes TOEIC<input type="date" id="pf-exam"></label>
@@ -747,6 +875,9 @@ header.classic h1 em{display:block;font-style:normal;background:linear-gradient(
  <div class="gmt"><span id="gm-title">GAME</span><span id="gm-xp">+0 XP</span></div>
  <div class="gmb"><div id="gm-st"></div></div>
  <div class="gmf" id="gm-ft"></div>
+</div>
+<div id="au" hidden role="dialog" aria-modal="true" aria-labelledby="au-t">
+ <div class="aubox"><button class="x" data-au="close" aria-label="Tutup"><svg class="i" style="width:22px;height:22px"><use href="#i-x"/></svg></button><h2 id="au-t">Masuk</h2><div id="au-body"></div></div>
 </div>
 <div class="toast" id="toast" aria-live="polite"></div>
 
@@ -2466,7 +2597,7 @@ const DEF={v:1,xp:0,gems:30,hearts:5,heartTs:Date.now(),streak:0,best:0,lastDay:
 let S=Object.assign({},DEF);
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign({},DEF,j)}catch(e){}
 let cloudDoc=null,cloudT=0;
-function save(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(cloudDoc){clearTimeout(cloudT);cloudT=setTimeout(()=>cloudDoc.set({state:JSON.stringify(S),at:S.updatedAt}).catch(()=>{}),2500)}}
+function save(){S.updatedAt=Date.now();if(window.SB)SB.queue();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(cloudDoc){clearTimeout(cloudT);cloudT=setTimeout(()=>cloudDoc.set({state:JSON.stringify(S),at:S.updatedAt}).catch(()=>{}),2500)}}
 
 // ---------- nyawa, streak, XP ----------
 const HMAX=5,HREG=30*60e3;
@@ -3539,6 +3670,422 @@ document.addEventListener('DOMContentLoaded',paintHero);
 if(document.readyState!=='loading')paintHero();
 window.addEventListener('hashchange',()=>setTimeout(paintHero,30));
 })();
+
+/* ===== SB: login & sinkron progres ke Supabase (fetch biasa, tanpa library) ===== */
+(function(){
+'use strict';
+const URL0='https://dkkfesgesqeduquklads.supabase.co',KEY0='sb_publishable_4VvfLvrkeX-IDt1x6HQPvA__nqMtuE-',APP='toeic',SK='lw-auth-v1';
+let ses=null,tq=0,busy=false,lastSync=0,mode='in',msg='',msgKind='',err=false;
+try{ses=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
+const store=()=>{try{ses?localStorage.setItem(SK,JSON.stringify(ses)):localStorage.removeItem(SK)}catch(e){}};
+const nowS=()=>Math.floor(Date.now()/1000);
+
+async function api(path,o){
+ o=o||{};const h=Object.assign({apikey:KEY0,'Content-Type':'application/json'},o.headers||{});
+ if(o.auth&&ses)h.Authorization='Bearer '+ses.access_token;
+ const r=await fetch(URL0+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined});
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const m=(j&&(j.msg||j.error_description||j.message||j.error))||('HTTP '+r.status);const e=new Error(m);e.status=r.status;throw e}
+ return j;
+}
+function id2(m){
+ m=String(m||'');
+ if(/invalid login/i.test(m))return 'Email atau password salah.';
+ if(/not confirmed/i.test(m))return 'Email belum dikonfirmasi. Cek kotak masuk emailmu.';
+ if(/already (registered|been registered)/i.test(m))return 'Email ini sudah terdaftar. Coba tab Masuk.';
+ if(/at least \d+ char/i.test(m))return 'Password minimal 6 karakter.';
+ if(/rate limit|too many|over_/i.test(m))return 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.';
+ if(/valid email|invalid format/i.test(m))return 'Format email belum benar.';
+ if(/failed to fetch|networkerror|load failed/i.test(m))return 'Tidak bisa menghubungi server. Cek koneksi internet, atau buka versi web di GitHub Pages.';
+ return m;
+}
+function setSes(j){ses={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||nowS()+(j.expires_in||3600),user:{id:j.user.id,email:j.user.email}};store()}
+async function fresh(){
+ if(!ses)return false;if(ses.expires_at-60>nowS())return true;
+ try{const j=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:ses.refresh_token}});setSes(j);return true}
+ catch(e){if(e.status===400||e.status===401||e.status===403){ses=null;store();paint()}return false}
+}
+async function signUp(email,pw){
+ const j=await api('/auth/v1/signup',{method:'POST',body:{email,password:pw}});
+ if(j&&j.access_token&&j.user){setSes(j);return 'in'}return 'confirm';
+}
+async function signIn(email,pw){
+ const j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw}});
+ setSes(j);
+}
+async function signOut(){
+ try{if(ses)await api('/auth/v1/logout',{method:'POST',auth:true})}catch(e){}
+ ses=null;store();msg='';paint();
+}
+
+/* ---- data progres ---- */
+async function pull(){
+ if(!await fresh())return null;
+ const rows=await api('/rest/v1/progress?select=state,updated_at&user_id=eq.'+ses.user.id+'&app=eq.'+APP,{auth:true});
+ return rows&&rows[0]||null;
+}
+async function push(){
+ if(!await fresh())return;
+ await api('/rest/v1/progress?on_conflict=user_id,app',{method:'POST',auth:true,headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
+  body:[{user_id:ses.user.id,app:APP,state:S,updated_at:new Date(S.updatedAt||Date.now()).toISOString()}]});
+ lastSync=Date.now();err=false;
+}
+async function profile(){
+ if(!S.name||!await fresh())return;
+ try{await api('/rest/v1/profiles?on_conflict=user_id',{method:'POST',auth:true,headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:[{user_id:ses.user.id,display_name:S.name}]})}catch(e){}
+}
+async function sync(manual){
+ if(!ses||busy)return;busy=true;paint();
+ try{
+  const row=await pull();
+  const rts=row?Date.parse(row.updated_at)||0:0,lts=S.updatedAt||0,rs=row&&row.state;
+  if(rs&&typeof rs==='object'&&rs.xp!=null&&rts>lts+1000){
+   try{if((S.xp||0)>0)localStorage.setItem(KEY+'-cadangan',JSON.stringify(S))}catch(e){}
+   S=Object.assign({},DEF,rs);S.updatedAt=rts;
+   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+   try{render()}catch(e){}toast('Progres dimuat dari akunmu');
+  }else if(!row||lts>rts+1000){await push();if(manual)toast('Progres tersimpan ke akunmu')}
+  else if(manual)toast('Sudah sinkron');
+  lastSync=Date.now();err=false;profile();
+ }catch(e){err=true;msg=id2(e.message);msgKind='no';if(manual)toast('Gagal sinkron: '+msg)}
+ busy=false;paint();
+}
+function queue(){
+ if(!ses)return;clearTimeout(tq);
+ tq=setTimeout(async()=>{try{await push()}catch(e){err=true}paint()},3000);
+}
+
+/* ---- tampilan ---- */
+function chipText(){return ses?(ses.user.email||'AKUN').split('@')[0].slice(0,10).toUpperCase():'MASUK'}
+function ago(t){if(!t)return 'belum';const s=Math.round((Date.now()-t)/1000);return s<10?'baru saja':s<60?s+' dtk lalu':s<3600?Math.round(s/60)+' mnt lalu':Math.round(s/3600)+' jam lalu'}
+function paint(){
+ const c=document.getElementById('au-chip');if(c){c.textContent=chipText();c.classList.toggle('on',!!ses)}
+ const sy=document.getElementById('sync');if(sy&&ses)sy.textContent='di akun '+ses.user.email+' (sinkron antar perangkat)';
+ const b=document.getElementById('au-body');if(!b||document.getElementById('au').hidden)return;
+ const m=msg?`<p class="aum ${msgKind}">${esc(msg)}</p>`:'';
+ if(ses){
+  document.getElementById('au-t').textContent='Akunmu';
+  b.innerHTML=`<p>Masuk sebagai <b>${esc(ses.user.email)}</b></p><p class="note">Progres tersimpan otomatis ke akunmu dan bisa dibuka di HP maupun laptop. Terakhir sinkron: <b>${busy?'sedang berjalan…':err?'gagal, akan dicoba lagi':ago(lastSync)}</b>.</p>${m}<div class="cta"><button class="btn" data-au="sync" ${busy?'disabled':''}>Sinkronkan sekarang</button><button class="btn ghost" data-au="out">Keluar</button></div>`;
+ }else{
+  document.getElementById('au-t').textContent=mode==='in'?'Masuk':'Daftar';
+  b.innerHTML=`<div class="autabs"><button class="${mode==='in'?'on':''}" data-au="m-in">Masuk</button><button class="${mode==='up'?'on':''}" data-au="m-up">Daftar</button></div>`+
+   `<form id="au-f" novalidate><label>Email<input type="email" id="au-e" autocomplete="email" inputmode="email" placeholder="nama@email.com" required></label>`+
+   `<label>Password<input type="password" id="au-p" autocomplete="${mode==='in'?'current-password':'new-password'}" placeholder="minimal 6 karakter" required></label>${m}`+
+   `<button class="btn" type="submit" id="au-go" ${busy?'disabled':''}>${mode==='in'?'Masuk':'Buat akun'}</button></form>`+
+   `<button class="auskip" data-au="close">Main tanpa akun</button><p class="note" style="font-size:14px">Akun membuat progresmu aman dan bisa dibuka di perangkat lain. Tanpa akun, progres tersimpan di browser ini saja.</p>`;
+ }
+}
+function open(){msg='';msgKind='';document.getElementById('au').hidden=false;paint();const e=document.getElementById('au-e');if(e)setTimeout(()=>e.focus(),50)}
+function close(){document.getElementById('au').hidden=true}
+async function submit(){
+ const e=(document.getElementById('au-e').value||'').trim(),p=document.getElementById('au-p').value||'';
+ if(!e||!p){msg='Isi email dan password dulu.';msgKind='no';paint();return}
+ busy=true;msg='';paint();
+ try{
+  if(mode==='up'){
+   const r=await signUp(e,p);
+   if(r==='confirm'){busy=false;mode='in';msg='Akun dibuat. Kami kirim email konfirmasi ke '+e+'. Klik link di email itu, lalu masuk di sini.';msgKind='ok';paint();return}
+  }else await signIn(e,p);
+  busy=false;msg='';toast('Berhasil masuk');paint();await sync(false);
+ }catch(x){busy=false;msg=id2(x.message);msgKind='no';paint()}
+}
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-au]');
+ if(ev.target.closest('#au-chip')||ev.target.closest('#pf-au')){open();return}
+ if(ev.target.id==='au'){close();return}
+ if(!t)return;const a=t.dataset.au;
+ if(a==='close')close();else if(a==='m-in'){mode='in';msg='';paint()}else if(a==='m-up'){mode='up';msg='';paint()}
+ else if(a==='sync')sync(true);else if(a==='out')signOut();
+});
+document.addEventListener('submit',ev=>{if(ev.target.id==='au-f'){ev.preventDefault();submit()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!document.getElementById('au').hidden)close()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ses&&Date.now()-lastSync>60000)sync(false)});
+window.SB={queue,sync,open,user:()=>ses&&ses.user};
+paint();if(ses)sync(false);
+})();
+
+/* ===== NV: pembaca novel bergaya visual novel (vanilla, tanpa library) ===== */
+(function(){
+'use strict';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $n=s=>document.querySelector(s);
+const chib=GM.chib;
+
+/* ---------- tokoh ---------- */
+const LK={
+ L:{n:'LIRA',sk:'#f2c29b',hair:'#5a3a2a',sh:'#d9663f',pa:'#3a4a7a',hat:'bow',hc:'#f4c542'},
+ T:{n:'TOMO',sk:'#d79c6f',hair:'#2a1d17',sh:'#5a8f5a',pa:'#5b4636',hat:'cap',hc:'#8a6a3a'},
+ M:{n:'MARA',sk:'#e7c3a2',hair:'#dcdce2',sh:'#7b5ea8',pa:'#4a3b5a',hat:'none',hc:'#fff'},
+ C:{n:'PELL',sk:'#c98f68',hair:'#7a2a2a',sh:'#2f6f8f',pa:'#233b4d',hat:'cap',hc:'#c0392b'},
+ D:{n:'DOROTHY',sk:'#f6d0b0',hair:'#6b3a1e',sh:'#4a86e0',pa:'#4a86e0',hat:'bow',hc:'#ff7aa8'},
+ A:{n:'SCARECROW',sk:'#d8b46a',hair:'#c9a24a',sh:'#8a6a3a',pa:'#5b4a8a',hat:'cap',hc:'#6b4a2a'},
+ U:{n:'HENRY',sk:'#e3a97c',hair:'#9a9a9a',sh:'#7a6a5a',pa:'#3b3b4b',hat:'cap',hc:'#5a4a3a'},
+ E:{n:'EM',sk:'#f2c29b',hair:'#a8a8a8',sh:'#9a6a8a',pa:'#4a3a4a',hat:'none',hc:'#fff'},
+ F:{n:'FARMER',sk:'#d79c6f',hair:'#555',sh:'#a85a3a',pa:'#3b4a6b',hat:'cap',hc:'#c9a24a'}
+};
+function owl(){return `<div class="ch hoot"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="bdy"><path class="wg wl" d="M28 46q-22 6-16 36q14-4 20-22z" fill="#8c6238"/><path class="wg wr" d="M72 46q22 6 16 36q-14-4-20-22z" fill="#8c6238"/><ellipse cx="50" cy="58" rx="25" ry="30" fill="#b98b5a"/><ellipse cx="50" cy="68" rx="15" ry="19" fill="#f3dcb4"/><path d="M26 36l-3-17 15 9zM74 36l3-17-15 9z" fill="#8c6238"/><circle cx="39" cy="44" r="10" fill="#fff"/><circle cx="61" cy="44" r="10" fill="#fff"/><circle cx="40" cy="45" r="5" fill="#2a1b1b"/><circle cx="62" cy="45" r="5" fill="#2a1b1b"/><circle cx="41.6" cy="43" r="1.6" fill="#fff"/><circle cx="63.6" cy="43" r="1.6" fill="#fff"/><path d="M46 52l4 8 4-8z" fill="#f4a23a"/><path d="M42 86l-2 8m6-8v8m12-8v8m6-8l2 8" stroke="#f4a23a" stroke-width="3" stroke-linecap="round"/></g></svg></div>`}
+function toto(){return `<div class="ch toto"><svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="76" rx="30" ry="4" fill="#000" opacity=".28"/><g class="bdy"><path class="tail" d="M20 40q-14-6-14-20q10 4 18 14z" fill="#1d1b22"/><ellipse cx="42" cy="50" rx="26" ry="17" fill="#1d1b22"/><rect x="22" y="56" width="9" height="19" rx="4.5" fill="#1d1b22"/><rect x="52" y="56" width="9" height="19" rx="4.5" fill="#1d1b22"/><circle cx="72" cy="38" r="16" fill="#1d1b22"/><path d="M62 26l-4-14 12 8zM82 26l7-12-14 6z" fill="#2c2a34"/><ellipse cx="82" cy="45" rx="9" ry="7" fill="#3a3744"/><circle cx="90" cy="42" r="3" fill="#000"/><circle cx="70" cy="35" r="3" fill="#fff"/><circle cx="71" cy="35" r="1.6" fill="#000"/><path d="M80 52q5 5 10 0" fill="none" stroke="#ee7b88" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>`}
+function sil(){return `<div class="ch sil"><svg viewBox="0 0 100 130" aria-hidden="true"><g class="bdy"><path d="M10 128q-10-50 6-84q14-34 34-34t34 34q16 34 6 84q-8-10-14 0q-8-10-14 0q-8-10-12 0q-8-10-14 0q-8-10-14 0q-6-10-12 0z" fill="#10111d" opacity=".93"/><path d="M26 60q24-18 48 0" fill="none" stroke="#2c2f55" stroke-width="3" opacity=".6"/><g class="eyg"><ellipse cx="38" cy="52" rx="7" ry="9" fill="#bfe6ff"/><ellipse cx="62" cy="52" rx="7" ry="9" fill="#bfe6ff"/><ellipse cx="38" cy="53" rx="2.6" ry="5" fill="#10111d"/><ellipse cx="62" cy="53" rx="2.6" ry="5" fill="#10111d"/></g></g></svg></div>`}
+function actor(code){
+ const [k,m]=code.split(':');
+ if(k==='H')return owl();
+ if(k==='O')return toto();
+ if(k==='S')return sil();
+ const pose=m==='cheer'?'cheer':'';
+ return chib(LK[k],m||'smile',pose,false).replace('class="ch ','class="ch cr ');
+}
+
+/* ---------- latar belakang (SVG vektor datar) ---------- */
+const hills=(c1,c2,y)=>`<path class="lyr" d="M-20 ${y+14}q120-60 240-14t220-10t240 10v120h-700z" fill="${c1}"/><path d="M-20 ${y+44}q160-50 300-8t380 4v120h-680z" fill="${c2}"/>`;
+const stars=n=>{let s='';for(let i=0;i<n;i++){const x=(i*97+23)%640,y=(i*53+11)%150;s+=`<circle cx="${x}" cy="${y}" r="${i%3?1.2:1.8}" fill="#fff" opacity="${.5+(i%4)*.12}"/>`}return s};
+const trees=(c,y,n,sc)=>{let s='';for(let i=0;i<n;i++){const x=i*(680/n)-20+(i%2)*14,h=(70+(i*37)%50)*sc;s+=`<path d="M${x} ${y}l${22*sc} ${-h}l${22*sc} ${h}z" fill="${c}"/><path d="M${x+4} ${y-h*.45}l${18*sc} ${-h*.7}l${18*sc} ${h*.7}z" fill="${c}"/>`}return s};
+const BG={
+ village:()=>`<defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a4a"/><stop offset=".55" stop-color="#9c4f6a"/><stop offset="1" stop-color="#f2a35e"/></linearGradient></defs><rect width="640" height="330" fill="url(#gv)"/>${stars(26)}<circle cx="470" cy="190" r="36" fill="#ffd9a0" opacity=".9"/>${hills('#3a2f5e','#241d3f',190)}<g class="lyr"><rect x="70" y="214" width="46" height="40" fill="#4a3a60"/><path d="M62 216l31-24l31 24z" fill="#6a3a4a"/><rect x="86" y="228" width="12" height="14" fill="#ffd36e"/><rect x="170" y="226" width="40" height="34" fill="#4a3a60"/><path d="M164 228l26-20l26 20z" fill="#6a3a4a"/><rect x="182" y="238" width="10" height="12" fill="#ffd36e"/><rect x="540" y="222" width="44" height="38" fill="#4a3a60"/><path d="M533 224l29-22l29 22z" fill="#6a3a4a"/><rect x="554" y="236" width="11" height="13" fill="#ffd36e"/></g><rect x="300" y="110" width="28" height="120" fill="#52406c"/><path d="M294 112l20-30l20 30z" fill="#6a3a4a"/><rect x="308" y="124" width="12" height="16" fill="#2a1d3a"/><circle class="nvglow" cx="314" cy="132" r="9" fill="#ffd36e"/><circle class="nvglow" cx="314" cy="132" r="22" fill="#ffd36e" opacity=".25"/><path d="M-20 300q160-26 330-10t350-4v50h-680z" fill="#1d1730"/>`,
+ tower:()=>`<defs><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a22"/><stop offset="1" stop-color="#1c130f"/></linearGradient><linearGradient id="gtw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2250"/><stop offset="1" stop-color="#5a4a7a"/></linearGradient></defs><rect width="640" height="330" fill="url(#gt)"/><path d="M240 250V110a80 80 0 0 1 160 0v140z" fill="url(#gtw)"/><path d="M240 250V110a80 80 0 0 1 160 0v140z" fill="none" stroke="#6a5038" stroke-width="8"/><path d="M320 30v220M240 130h160" stroke="#6a5038" stroke-width="4"/><g class="lyr"><rect x="40" y="90" width="110" height="12" fill="#5a4030"/><rect x="48" y="60" width="14" height="30" fill="#a8453f"/><rect x="66" y="66" width="12" height="24" fill="#3f7f6a"/><rect x="82" y="56" width="16" height="34" fill="#c9a24a"/><rect x="500" y="130" width="110" height="12" fill="#5a4030"/><rect x="512" y="104" width="22" height="26" fill="#7a5a8a"/><rect x="540" y="110" width="16" height="20" fill="#c97a3f"/></g><rect x="0" y="250" width="640" height="80" fill="#2a1d16"/><path d="M0 250h640" stroke="#5a4030" stroke-width="4"/><rect x="292" y="40" width="56" height="44" rx="6" fill="#8a6a3a"/><circle class="nvglow" cx="320" cy="62" r="12" fill="#ffd36e"/><circle class="nvglow" cx="320" cy="62" r="34" fill="#ffd36e" opacity=".22"/>`,
+ night:()=>`<defs><linearGradient id="gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0e2a"/><stop offset="1" stop-color="#2c2a5a"/></linearGradient></defs><rect width="640" height="330" fill="url(#gn)"/>${stars(46)}<circle cx="520" cy="70" r="30" fill="#f4efd0"/><circle cx="508" cy="62" r="30" fill="url(#gn)" opacity=".35"/>${hills('#1c1a3a','#12112a',210)}`,
+ road:()=>`<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b66a"/><stop offset=".5" stop-color="#f4d9a0"/><stop offset="1" stop-color="#8fc07a"/></linearGradient></defs><rect width="640" height="330" fill="url(#gr)"/><circle cx="130" cy="150" r="40" fill="#fff4cf" opacity=".9"/>${hills('#8fb36e','#6a9a5e',170)}<g class="lyr">${trees('#3f7a4a',220,8,.7)}</g><path d="M250 330l60-120h20l60 120z" fill="#c9a96a"/>`,
+ forest:()=>`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a2c"/><stop offset="1" stop-color="#1d4a3a"/></linearGradient></defs><rect width="640" height="330" fill="url(#gf)"/><g class="lyr" opacity=".6">${trees('#0f3a32',250,9,1.5)}</g>${trees('#14503f',290,7,1.1)}<rect y="270" width="640" height="60" fill="#0e2a22"/><ellipse cx="320" cy="300" rx="260" ry="14" fill="#2a6a50" opacity=".5"/>`,
+ valley:()=>`<defs><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a4a"/><stop offset="1" stop-color="#6a4a8a"/></linearGradient></defs><rect width="640" height="330" fill="url(#gy)"/>${stars(24)}<path class="lyr" d="M-20 250l90-70l70 50l80-80l90 90l90-60l80 70l90-60l70 40v70h-660z" fill="#3a2c5c" opacity=".7"/><path d="M0 268h232v62H0z" fill="#241d34"/><path d="M640 268H408v62h232z" fill="#241d34"/><path d="M232 268l24 62h128l24-62z" fill="#0c0816"/><g class="nvglow"><rect x="216" y="270" width="208" height="9" rx="4.5" fill="#ffe08a"/><path d="M226 270v-20M256 270v-20M288 270v-20M320 270v-20M352 270v-20M384 270v-20M414 270v-20M222 250h196" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/></g>`,
+ camp:()=>`<defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0e2a"/><stop offset="1" stop-color="#2c2a5a"/></linearGradient></defs><rect width="640" height="330" fill="url(#gc)"/>${stars(40)}${hills('#1c1a3a','#12112a',200)}<g class="lyr">${trees('#0d1d2a',230,7,.8)}</g><rect y="285" width="640" height="45" fill="#14221f"/><path d="M360 296l10-26l10 26z" fill="#ff9a3c"/><path d="M366 296l4-14l4 14z" fill="#ffe08a"/><circle class="nvglow" cx="370" cy="286" r="36" fill="#ffb35a" opacity=".3"/>`,
+ mist:()=>`<defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d98b4"/><stop offset="1" stop-color="#d8dde8"/></linearGradient></defs><rect width="640" height="330" fill="url(#gm)"/><g class="lyr"><ellipse cx="140" cy="150" rx="190" ry="34" fill="#fff" opacity=".55"/><ellipse cx="500" cy="190" rx="220" ry="38" fill="#fff" opacity=".6"/><ellipse cx="320" cy="110" rx="170" ry="26" fill="#fff" opacity=".45"/></g><rect y="236" width="640" height="94" fill="#7885a6" opacity=".75"/><path d="M0 250q80-12 160 0t160 0t160 0t160 0v80H0z" fill="#9aa6c2" opacity=".8"/><g class="lyr"><path d="M240 262h160l-18 24H258z" fill="#6a4a3a"/><path d="M318 262V200l50 46z" fill="#e8e0cc"/><rect x="316" y="196" width="3" height="68" fill="#4a3a2a"/></g>`,
+ gate:()=>`<defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".6" stop-color="#ffe0a0"/><stop offset="1" stop-color="#fff4d0"/></linearGradient></defs><rect width="640" height="330" fill="url(#gg)"/><g class="nvglow" opacity=".5"><path d="M320 200L120 0h60zM320 200L320 0h50zM320 200L520 0h-60z" fill="#fff"/></g><rect x="214" y="70" width="26" height="200" fill="#d9a83a"/><rect x="400" y="70" width="26" height="200" fill="#d9a83a"/><path d="M200 72a120 120 0 0 1 240 0v18H200z" fill="#e8bd4a"/><path d="M228 270V150a92 92 0 0 1 184 0v120z" fill="#fff8e0" opacity=".85"/><circle class="nvglow" cx="320" cy="176" r="30" fill="#fff" opacity=".85"/><rect y="270" width="640" height="60" fill="#c9a96a"/>${hills('#e9c07a','#d9a860',250)}`,
+ kansas:()=>`<defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa0a8"/><stop offset="1" stop-color="#d9cdb4"/></linearGradient></defs><rect width="640" height="330" fill="url(#gk)"/><g class="lyr"><ellipse cx="130" cy="70" rx="110" ry="24" fill="#7a808a"/><ellipse cx="480" cy="52" rx="140" ry="26" fill="#6e747e"/></g><rect y="230" width="640" height="100" fill="#c9b27a"/><path d="M0 232h640" stroke="#b09a64" stroke-width="3"/><rect x="420" y="170" width="90" height="62" fill="#a8896a"/><path d="M410 172l55-44l55 44z" fill="#6a4a3a"/><rect x="446" y="196" width="22" height="36" fill="#5a3a2a"/><rect x="482" y="186" width="16" height="16" fill="#f0e0b0"/><rect x="120" y="150" width="6" height="84" fill="#8a7a5a"/><g class="lyr"><path d="M123 150l-30-14m30 14l30-14m-30 14l-14 30m14-30l14 30" stroke="#8a7a5a" stroke-width="5"/></g>`,
+ cyclone:()=>`<defs><linearGradient id="gcy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3a3a"/><stop offset="1" stop-color="#6a7a70"/></linearGradient></defs><rect width="640" height="330" fill="url(#gcy)"/><g class="lyr" opacity=".7"><ellipse cx="320" cy="50" rx="320" ry="40" fill="#1e2a2a"/></g><path d="M180 60h280q-40 60-60 100q-20 60-60 150h-30q-10-90-40-150q-30-40-90-100z" fill="#3b4846" opacity=".85"/><path d="M200 80h240M222 120h196M250 160h140M280 210h80" stroke="#9aa8a0" stroke-width="5" opacity=".55" stroke-linecap="round"/><rect y="290" width="640" height="40" fill="#5a5a44"/>`,
+ oz:()=>`<defs><linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb6e8"/><stop offset="1" stop-color="#d9f0f8"/></linearGradient></defs><rect width="640" height="330" fill="url(#go)"/><g class="lyr"><ellipse cx="140" cy="60" rx="70" ry="16" fill="#fff"/><ellipse cx="470" cy="90" rx="90" ry="18" fill="#fff"/></g>${hills('#6fc97a','#4aa860',170)}<g fill="#fff"><circle cx="60" cy="262" r="5"/><circle cx="130" cy="290" r="5"/><circle cx="560" cy="270" r="5"/><circle cx="500" cy="300" r="5"/></g><g fill="#ff7aa8"><circle cx="90" cy="280" r="5"/><circle cx="590" cy="296" r="5"/><circle cx="450" cy="268" r="5"/></g><path d="M240 330l70-130h20l70 130z" fill="#f2c94a"/><path d="M262 300h96M282 262h58M296 228h32" stroke="#c99a1a" stroke-width="3"/>`,
+ corn:()=>{let c='';for(let i=0;i<22;i++){const x=i*30-6;c+=`<path d="M${x} 330V190" stroke="#d9b24a" stroke-width="5"/><path d="M${x} 230l-14-16m14 28l14-16" stroke="#c9a24a" stroke-width="4" stroke-linecap="round"/>`}return `<defs><linearGradient id="gcn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cbfe8"/><stop offset="1" stop-color="#f4e8c0"/></linearGradient></defs><rect width="640" height="330" fill="url(#gcn)"/><g class="lyr"><ellipse cx="170" cy="60" rx="80" ry="16" fill="#fff"/></g><rect y="200" width="640" height="130" fill="#e6c868"/><g class="lyr">${c}</g><rect x="306" y="110" width="8" height="130" fill="#7a5a3a"/><rect x="274" y="150" width="72" height="8" fill="#7a5a3a"/>`}
+};
+BG.dusk=()=>BG.road().replace('#f6b66a','#d9704a').replace('#f4d9a0','#f2b27a').replace('#fff4cf','#ffd9a0');
+const bg=k=>`<svg class="bg" viewBox="0 0 640 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(BG[k]||BG.village)()}</svg>`;
+
+function fxHtml(k){
+ if(!k||reduce)return '';
+ const n={fire:16,star:20,mist:3,rain:26,spark:9,wind:6}[k]||0;let h='';
+ for(let i=0;i<n;i++){
+  const r=(a,b)=>a+((i*7919+13)%97)/97*(b-a);
+  if(k==='fire')h+=`<i style="left:${r(6,94)}%;top:${r(30,88)}%;--x:${r(-30,30)}px;--y:${r(-40,-6)}px;--d:${r(1.6,3.4)}s;--l:${r(0,2)}s"></i>`;
+  else if(k==='star')h+=`<i style="left:${r(3,97)}%;top:${r(2,40)}%;--d:${r(1.2,3)}s;--l:${r(0,2)}s"></i>`;
+  else if(k==='mist')h+=`<i style="left:${i*22-10}%;top:${44+i*12}%;--d:${14+i*5}s;--l:-${i*4}s"></i>`;
+  else if(k==='rain')h+=`<i style="left:${r(0,100)}%;--l:-${r(0,1)}s"></i>`;
+  else if(k==='spark')h+=`<i style="left:${r(20,80)}%;top:${r(40,80)}%;--d:${r(1.8,3.2)}s;--l:${r(0,2.4)}s"></i>`;
+  else if(k==='wind')h+=`<i style="top:${r(14,70)}%;--d:${r(2.4,4.2)}s;--l:-${r(0,3)}s"></i>`;
+ }
+ return `<div class="nvfx ${k}">${h}</div>`;
+}
+
+/* ---------- format teks: {kata=arti} kata kunci, [kata=arti] kata yang dicuri Keheningan ---------- */
+const esc2=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmt(t){
+ return esc2(t).replace(/\{([^=}]+)=([^}]+)\}/g,'<span class="kw" data-m="$2" tabindex="0">$1</span>')
+  .replace(/\[([^=\]]+)=([^\]]+)\]/g,'<span class="lost" data-m="$2" data-w="$1" tabindex="0" aria-label="kata hilang">$1</span>');
+}
+const plain=t=>t.replace(/\{([^=}]+)=[^}]+\}/g,'$1').replace(/\[([^=\]]+)=[^\]]+\]/g,'$1');
+const words=t=>{const o=[];t.replace(/[{\[]([^=}\]]+)=([^}\]]+)[}\]]/g,(_,w,m)=>{o.push([w,m])});return o};
+
+/* ---------- isi buku ---------- */
+const BOOKS=[
+{id:'lantern',t:'THE LAST LANTERN',sub:'Novel fantasi orisinal bersambung',lv:'Level B1',cast:['L:smile','H','T:smile'],cap:'Lira dan Tomo menembus Keheningan, kabut yang mencuri suara dan kata.',chs:[
+ {t:'The Dimming Light',ti:'Cahaya yang Meredup',pg:[
+  {b:'village',c:'L:smile',fx:'fire',t:`Every evening, Lira climbed the {hill=bukit} to light the {lanterns=lentera} of Lumen Village. It was her {job=pekerjaan}, and she loved it.`,i:`Setiap sore, Lira mendaki bukit untuk menyalakan lentera-lentera Desa Lumen. Itu pekerjaannya, dan dia menyukainya.`},
+  {b:'village',c:'L:think',fx:'star',t:`But tonight something was wrong. The big lantern on the {tower=menara} was getting {weaker=lebih lemah}. Its light was as small as a {candle=lilin}.`,i:`Tapi malam ini ada yang salah. Lentera besar di menara semakin lemah. Cahayanya sekecil lilin.`},
+  {b:'tower',c:'L:sad,M:flat',lit:1,t:`Old Mara, the head keeper, looked {worried=khawatir}. “This light has {protected=melindungi} our village for a [thousand=seribu] years,” she said. “If it goes out, the Silence will come.”`,i:`Mara tua, kepala penjaga, tampak khawatir. “Cahaya ini sudah melindungi desa kita selama seribu tahun,” katanya. “Kalau padam, Keheningan akan datang.”`},
+  {b:'tower',c:'L:think,M:flat',t:`“What is the Silence?” Lira asked. “A cold mist that {steals=mencuri} sounds,” said Mara. “First the songs disappear. Then the words. At last, people [forget=lupa] even their own names.”`,i:`“Apa itu Keheningan?” tanya Lira. “Kabut dingin yang mencuri suara,” kata Mara. “Pertama lagu-lagu menghilang. Lalu kata-kata. Akhirnya orang lupa bahkan namanya sendiri.”`},
+  {b:'night',c:'L:open,H',fx:'wind',t:`{Suddenly=tiba-tiba}, an owl flew through the window with a {letter=surat}. It was Hoot, the {messenger=kurir} of the Royal Office.`,i:`Tiba-tiba, seekor burung hantu terbang melalui jendela membawa sebuah surat. Dia Hoot, kurir dari Kantor Kerajaan.`},
+  {b:'tower',c:'L:flat,M:sad,H',lit:1,t:`The letter said: “The Last Lantern must be {relit=dinyalakan lagi} with fire from the Gate of Dawn before the next full moon. Please send your best keeper.” Mara's hands were {shaking=gemetar}. “I am too old for such a long trip,” she said.`,i:`Surat itu berbunyi: “Lentera Terakhir harus dinyalakan lagi dengan api dari Gerbang Fajar sebelum bulan purnama berikutnya. Mohon kirim penjaga terbaik Anda.” Tangan Mara gemetar. “Aku terlalu tua untuk perjalanan sepanjang itu,” katanya.`},
+  {b:'village',c:'L:cheer,T:smile',fx:'fire',t:`“I will go,” said Lira. At the door stood Tomo, the carpenter's {apprentice=murid magang}. “You will need someone to [carry=membawa] the bags and {fix=memperbaiki} things when they break,” he smiled.`,i:`“Aku yang akan pergi,” kata Lira. Di pintu berdiri Tomo, murid magang tukang kayu. “Kamu butuh seseorang untuk membawa tas dan memperbaiki barang yang rusak,” katanya sambil tersenyum.`},
+  {b:'road',c:'L:smile,T:smile,H',fx:'spark',lit:1,t:`At {sunrise=matahari terbit}, Lira, Tomo and Hoot left the village. Mara gave Lira a small lantern. “Keep it close,” she said. “It will [show=menunjukkan] you the way when the road disappears.”`,i:`Saat matahari terbit, Lira, Tomo, dan Hoot meninggalkan desa. Mara memberi Lira sebuah lentera kecil. “Simpan dekat-dekat,” katanya. “Lentera ini akan menunjukkan jalan saat jalannya menghilang.”`}
+ ],qs:[
+  ['What is the problem at the beginning of the story?',['The village has no food.','The big lantern is getting weak.','Lira has lost her job.','Tomo is very sick.'],1,'Lentera besar di menara semakin lemah.'],
+  ['What does the Silence do?',['It steals sounds and words.','It burns the forest.','It stops the rain.','It builds new towers.'],0,'Keheningan adalah kabut dingin yang mencuri suara.'],
+  ['Who brings the letter to the tower?',['Tomo','Mara','Hoot','A farmer'],2,'Hoot, burung hantu kurir Kantor Kerajaan.'],
+  ['Why does Tomo want to join Lira?',['He wants to buy lanterns.','He can carry bags and fix things.','He is afraid of Mara.','He wants to become a king.'],1,'Dia bisa membawa tas dan memperbaiki barang yang rusak.']
+ ]},
+ {t:'The Whisper Forest',ti:'Hutan Bisikan',pg:[
+  {b:'forest',c:'L:smile,T:smile,H',fx:'mist',t:`After two days, they {reached=tiba di} the Whisper Forest. The trees were tall, and the air was {strangely=anehnya} quiet. Even the birds did not sing.`,i:`Setelah dua hari, mereka tiba di Hutan Bisikan. Pohon-pohonnya tinggi, dan udaranya anehnya sunyi. Bahkan burung-burung tidak bernyanyi.`},
+  {b:'forest',c:'H,L:flat,T:flat',fx:'mist',t:`“The Silence has been here,” Hoot whispered. “Be {careful=hati-hati}. It likes to take the words you say too [loudly=dengan keras].”`,i:`“Keheningan pernah ke sini,” bisik Hoot. “Hati-hati. Dia suka mengambil kata-kata yang kamu ucapkan terlalu keras.”`},
+  {b:'forest',c:'L:open,T:sad',lit:1,fx:'fire',t:`Tomo stepped on a {branch=dahan}. CRACK! The mist moved closer. Lira held up her lantern, and its warm light {pushed=mendorong} the mist [away=menjauh].`,i:`Tomo menginjak sebuah dahan. KRAK! Kabut bergerak mendekat. Lira mengangkat lenteranya, dan cahaya hangatnya mendorong kabut menjauh.`},
+  {b:'forest',c:'L:think,T:think',t:`Soon they came to a {fork=percabangan} in the path. A broken {sign=papan petunjuk} lay on the ground. “Our {schedule=jadwal} says we must reach the river by tomorrow,” said Tomo. “But which way is right?”`,i:`Tak lama mereka sampai di persimpangan jalan. Sebuah papan petunjuk yang rusak tergeletak di tanah. “Jadwal kita bilang kita harus sampai sungai besok,” kata Tomo. “Tapi jalan mana yang benar?”`},
+  {b:'forest',c:'L:cheer,T:open,H',fx:'fire',t:`Then a cloud of {fireflies=kunang-kunang} appeared. They flew down the left path like tiny stars. “They want us to [follow=mengikuti] them,” said Lira.`,i:`Lalu segerombolan kunang-kunang muncul. Mereka terbang menyusuri jalan kiri seperti bintang-bintang kecil. “Mereka ingin kita mengikuti mereka,” kata Lira.`},
+  {b:'valley',c:'L:open,T:sad',fx:'star',t:`The path ended at a deep {valley=lembah}. There was no bridge. Lira lifted her lantern, and a bridge of light slowly {appeared=muncul} across the dark.`,i:`Jalan itu berakhir di sebuah lembah yang dalam. Tidak ada jembatan. Lira mengangkat lenteranya, dan jembatan cahaya perlahan muncul melintasi kegelapan.`},
+  {b:'valley',c:'T:sad,L:smile,H',fx:'spark',t:`Tomo did not want to look down. “Do not worry,” said Hoot. “Just [count=hitung] your steps.” They {crossed=menyeberang} one by one, and the mist could not follow.`,i:`Tomo tidak mau melihat ke bawah. “Jangan khawatir,” kata Hoot. “Hitung saja langkahmu.” Mereka menyeberang satu per satu, dan kabut tidak bisa mengikuti.`},
+  {b:'camp',c:'L:smile,T:smile,H',fx:'fire',t:`On the other side they made a small {camp=perkemahan}. Lira wrote in her {notebook=buku catatan}: “Day three. We are [safe=aman], but the lantern feels heavier. I think it can feel the danger too.”`,i:`Di seberang, mereka membuat perkemahan kecil. Lira menulis di buku catatannya: “Hari ketiga. Kami aman, tapi lentera ini terasa makin berat. Kurasa ia juga bisa merasakan bahaya.”`}
+ ],qs:[
+  ['Why were the birds not singing?',['It was too cold.','The Silence had been in the forest.','They were sleeping.','Tomo had scared them.'],1,'Udara sunyi karena Keheningan pernah ada di hutan itu.'],
+  ['What pushed the mist away?',['Hoot’s wings','Lira’s lantern light','A strong wind','Tomo’s shout'],1,'Cahaya hangat lentera Lira mendorong kabut.'],
+  ['What showed them the way at the fork?',['A map','A broken sign','Fireflies','A farmer'],2,'Kunang-kunang terbang menyusuri jalan kiri.'],
+  ['How did they cross the valley?',['By boat','By a bridge of light','By a long rope','By flying on Hoot'],1,'Lentera memunculkan jembatan cahaya.']
+ ]},
+ {t:'The Sea of Mist',ti:'Lautan Kabut',pg:[
+  {b:'mist',c:'L:open,T:open,H',fx:'mist',t:`On the fifth day they {arrived=tiba} at the Sea of Mist. It was an {endless=tak berujung} white ocean. There was no land and no sky, only a soft grey wall.`,i:`Pada hari kelima mereka tiba di Lautan Kabut. Itu adalah samudra putih tak berujung. Tidak ada daratan dan langit, hanya dinding abu-abu yang lembut.`},
+  {b:'mist',c:'T:think,L:think',fx:'mist',t:`A small boat waited at the shore. A sign on it said: “Ferry Service – Captain Pell. {Closed=tutup} until further {notice=pemberitahuan}.”`,i:`Sebuah perahu kecil menunggu di tepi pantai. Papan di atasnya berbunyi: “Layanan Feri – Kapten Pell. Tutup sampai pemberitahuan lebih lanjut.”`},
+  {b:'mist',c:'C:flat,L:smile,T:smile',fx:'mist',t:`Captain Pell, a tall woman with a red scarf, sat on the boat. “No {customers=pelanggan} for months,” she said. “Everyone is [afraid=takut] of the mist.”`,i:`Kapten Pell, seorang wanita jangkung berselendang merah, duduk di perahu. “Sudah berbulan-bulan tidak ada pelanggan,” katanya. “Semua orang takut pada kabut.”`},
+  {b:'mist',c:'L:open,C:think,T:flat',fx:'mist',t:`“We must cross {urgently=segera},” said Lira. “I can pay with three silver coins.” Captain Pell thought for a moment. “Keep your coins. Just {promise=berjanji} me that you will bring the light back.”`,i:`“Kami harus menyeberang segera,” kata Lira. “Aku bisa membayar dengan tiga koin perak.” Kapten Pell berpikir sejenak. “Simpan koinmu. Berjanjilah saja bahwa kamu akan membawa cahaya itu kembali.”`},
+  {b:'mist',c:'L:sad,T:sad,C:flat,H',fx:'mist',t:`The boat moved slowly. Soon the shore {disappeared=menghilang}. {Voices=suara-suara} came out of the mist, the voices of people who had lost their words. “Help… me… my… name…”`,i:`Perahu bergerak pelan. Tak lama pantai menghilang. Suara-suara keluar dari kabut, suara orang-orang yang telah kehilangan kata-katanya. “Tolong… aku… namaku…”`},
+  {b:'mist',c:'L:sad,S,T:sad',fx:'wind',t:`Then the Silence rose from the water like a giant {shadow=bayangan}. “Give me your words,” it said in a soft, cold voice. “It is so much [easier=lebih mudah] to be quiet.”`,i:`Lalu Keheningan muncul dari air seperti bayangan raksasa. “Berikan kata-katamu padaku,” katanya dengan suara lembut dan dingin. “Jauh lebih mudah untuk diam.”`},
+  {b:'mist',c:'L:cheer,S,T:open',lit:1,fx:'spark',t:`Lira felt her voice becoming {weak=lemah}. But she remembered Mara's songs. She began to sing, and the lantern shone [brighter=lebih terang] with every {note=nada}.`,i:`Lira merasa suaranya semakin lemah. Tapi dia teringat lagu-lagu Mara. Dia mulai bernyanyi, dan lentera bersinar lebih terang dengan setiap nada.`},
+  {b:'gate',c:'L:cheer,T:cheer,C:smile,H',fx:'spark',t:`The shadow broke into small pieces and {melted=meleleh} away. In front of them, at last, stood the golden Gate of Dawn. “We made it,” Tomo whispered. But the biggest {challenge=tantangan} was still ahead.`,i:`Bayangan itu pecah menjadi serpihan kecil dan meleleh. Di hadapan mereka, akhirnya, berdiri Gerbang Fajar yang keemasan. “Kita berhasil,” bisik Tomo. Tapi tantangan terbesar masih menanti.`}
+ ],qs:[
+  ['What does the sign on the boat say?',['The ferry is closed until further notice.','The ferry is free today.','The boat is for sale.','The ferry leaves at noon.'],0,'Papan bertuliskan layanan feri tutup sampai pemberitahuan lebih lanjut.'],
+  ['Why does Captain Pell have no customers?',['Her boat is broken.','The tickets are too expensive.','People are afraid of the mist.','She lives far away.'],2,'Semua orang takut pada kabut.'],
+  ['What does Captain Pell ask Lira to do?',['Pay three silver coins','Sing a song','Promise to bring the light back','Leave Tomo on the shore'],2,'Dia menolak koin dan minta Lira berjanji membawa cahaya kembali.'],
+  ['How does Lira stop the Silence?',['By singing','By running away','By paying it','By closing her eyes'],0,'Dia bernyanyi dan lenteranya makin terang.']
+ ]}
+],soon:['Chapter 4 · The Gate of Dawn','Chapter 5 · The Keeper’s Fire']},
+{id:'oz',t:'THE WIZARD OF OZ',sub:'Klasik domain publik, diceritakan ulang',lv:'Level A2',cast:['D:smile','O','A:smile'],cap:'Dorothy dan Toto menyusuri jalan bata kuning menuju Kota Zamrud.',chs:[
+ {t:'The Cyclone',ti:'Angin Puyuh',pg:[
+  {b:'kansas',c:'D:smile,O,U:smile,E:smile',t:`Dorothy lived on a small {farm=pertanian} in Kansas with her Uncle Henry, her Aunt Em, and her little dog Toto. The land was {flat=datar} and grey, and the sun was hot.`,i:`Dorothy tinggal di sebuah ladang kecil di Kansas bersama Paman Henry, Bibi Em, dan anjing kecilnya, Toto. Tanahnya datar dan kelabu, dan mataharinya terik.`},
+  {b:'kansas',c:'U:open,E:sad,D:open,O',fx:'wind',t:`One afternoon, Uncle Henry looked at the sky and became worried. “A {cyclone=angin puyuh} is coming,” he shouted. “Run to the [cellar=ruang bawah tanah]!”`,i:`Suatu sore, Paman Henry menatap langit dan menjadi cemas. “Angin puyuh datang,” teriaknya. “Lari ke ruang bawah tanah!”`},
+  {b:'cyclone',c:'D:open,O',fx:'rain',t:`Dorothy ran back for Toto, but it was too late. The wind {lifted=mengangkat} the whole house into the air!`,i:`Dorothy berlari kembali untuk mengambil Toto, tapi sudah terlambat. Angin mengangkat seluruh rumah ke udara!`},
+  {b:'cyclone',c:'D:sad,O',fx:'wind',t:`The house {spun=berputar} round and round. Dorothy felt afraid at first, but the house {rocked=terayun} gently, like a baby's bed. At last she fell [asleep=tertidur].`,i:`Rumah itu berputar-putar. Awalnya Dorothy takut, tapi rumah itu terayun lembut seperti ayunan bayi. Akhirnya dia tertidur.`},
+  {b:'oz',c:'D:open,O',fx:'spark',t:`She woke up with a bump. The house had {landed=mendarat} in a beautiful country with green fields, bright flowers and a clear blue {stream=aliran sungai}.`,i:`Dia terbangun karena hentakan. Rumah itu telah mendarat di negeri yang indah dengan ladang hijau, bunga-bunga cerah, dan aliran sungai biru yang jernih.`},
+  {b:'oz',c:'D:smile,O',fx:'spark',t:`Dorothy looked around with wide eyes. “This place is so {different=berbeda} from home,” she said to Toto. “I wonder who lives here.”`,i:`Dorothy memandang sekeliling dengan mata lebar. “Tempat ini sangat berbeda dari rumah,” katanya pada Toto. “Aku penasaran siapa yang tinggal di sini.”`},
+  {b:'oz',c:'D:cheer,O',fx:'spark',t:`Near the door lay a pair of shiny silver {shoes=sepatu}. They were a little big, but Dorothy put them on. A road of yellow bricks began right there. “Let's [follow=ikuti] it to the Emerald City,” she told Toto.`,i:`Dekat pintu tergeletak sepasang sepatu perak mengilap. Sedikit kebesaran, tapi Dorothy memakainya. Sebuah jalan bata kuning dimulai tepat di sana. “Ayo kita ikuti sampai Kota Zamrud,” katanya pada Toto.`}
+ ],qs:[
+  ['Where does Dorothy live at the beginning?',['In a big city','On a farm in Kansas','On a boat','In a castle'],1,'Dia tinggal di ladang kecil di Kansas.'],
+  ['What does Uncle Henry tell Dorothy to do?',['Run to the cellar','Close the windows','Call the police','Feed the dog'],0,'Dia berteriak agar lari ke ruang bawah tanah.'],
+  ['What happens to the house?',['It burns down.','The wind lifts it into the air.','It falls into a river.','It is sold.'],1,'Angin mengangkat seluruh rumah ke udara.'],
+  ['What does Dorothy find near the door?',['A map','A pair of silver shoes','A basket of bread','A letter'],1,'Sepasang sepatu perak mengilap.']
+ ]},
+ {t:'The Scarecrow',ti:'Orang-orangan Sawah',pg:[
+  {b:'road',c:'D:smile,O',fx:'wind',t:`Dorothy and Toto walked along the yellow road for many hours. They were {hungry=lapar}, so Dorothy opened her small basket and shared some bread with Toto.`,i:`Dorothy dan Toto berjalan di jalan kuning selama berjam-jam. Mereka lapar, jadi Dorothy membuka keranjang kecilnya dan berbagi roti dengan Toto.`},
+  {b:'corn',c:'D:open,O,A:smile',t:`In the middle of a cornfield stood a {scarecrow=orang-orangan sawah} on a tall pole. To her surprise, he {winked=mengedipkan mata} at her! “Good afternoon,” he said.`,i:`Di tengah ladang jagung berdiri seorang orang-orangan sawah di atas tiang tinggi. Mengejutkan, dia mengedipkan mata padanya! “Selamat sore,” katanya.`},
+  {b:'corn',c:'D:smile,A:open,O',t:`“Can you help me down?” he asked. “I am tired of standing here and watching the birds.” Dorothy lifted him [carefully=dengan hati-hati] off the pole.`,i:`“Bisakah kamu menurunkanku?” tanyanya. “Aku capek berdiri di sini dan mengawasi burung.” Dorothy mengangkatnya dengan hati-hati dari tiang.`},
+  {b:'corn',c:'A:sad,D:think,O',t:`“Thank you,” said the Scarecrow. “But I have a {problem=masalah}. My head is full of {straw=jerami}, so I have no brain. I cannot think [properly=dengan benar].”`,i:`“Terima kasih,” kata Orang-orangan Sawah. “Tapi aku punya masalah. Kepalaku penuh jerami, jadi aku tidak punya otak. Aku tidak bisa berpikir dengan benar.”`},
+  {b:'road',c:'D:smile,A:cheer,O',fx:'spark',t:`“The Wizard of Oz may help you,” said Dorothy. “I am going to see him too, because I want to go home.” The Scarecrow smiled. “Then please let me {join=ikut bergabung} you.”`,i:`“Penyihir Oz mungkin bisa menolongmu,” kata Dorothy. “Aku juga akan menemuinya, karena aku ingin pulang.” Orang-orangan Sawah tersenyum. “Kalau begitu, biarkan aku ikut denganmu.”`},
+  {b:'road',c:'A:open,D:smile,O',fx:'wind',t:`They walked together, and Toto ran happily ahead. The Scarecrow {stumbled=tersandung} sometimes, but he always [got=bangkit] up with a laugh.`,i:`Mereka berjalan bersama, dan Toto berlari riang di depan. Orang-orangan Sawah kadang tersandung, tapi dia selalu bangkit sambil tertawa.`},
+  {b:'dusk',c:'D:smile,A:smile,F:smile,O',fx:'star',t:`That evening they reached a small house. The farmer {offered=menawarkan} them dinner. Dorothy was glad she was no longer [alone=sendirian] on this long trip.`,i:`Sore itu mereka sampai di sebuah rumah kecil. Sang petani menawarkan makan malam. Dorothy senang dia tidak lagi sendirian dalam perjalanan panjang ini.`}
+ ],qs:[
+  ['What does the Scarecrow do when Dorothy sees him?',['He runs away.','He winks at her.','He sings a song.','He closes his eyes.'],1,'Dia mengedipkan mata dan menyapa.'],
+  ['Why can the Scarecrow not think properly?',['He is very tired.','He has no brain.','He is hungry.','He is afraid of birds.'],1,'Kepalanya penuh jerami, tanpa otak.'],
+  ['Where are Dorothy and the Scarecrow going?',['Home to Kansas','To a farm','To see the Wizard of Oz','To a cornfield'],2,'Mereka akan menemui Penyihir Oz.'],
+  ['What does Dorothy do for the Scarecrow?',['She lifts him down from the pole.','She gives him her shoes.','She buys him dinner.','She paints his face.'],0,'Dia menurunkannya dengan hati-hati dari tiang.']
+ ]}
+],soon:['Chapter 3 · The Tin Woodman','Chapter 4 · The Cowardly Lion']}
+];
+
+/* ---------- state & overlay ---------- */
+let N=null;
+const sfxs=n=>{try{sfx(n)}catch(e){}};
+function ensure(){
+ if($n('#nv'))return;
+ const d=document.createElement('div');d.id='nv';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','nv-title');
+ d.innerHTML=`<div class="gmh"><button class="x" id="nv-x" aria-label="Keluar"><svg class="i" style="width:26px;height:26px"><use href="#i-x"/></svg></button><div class="gmbar"><i id="nv-bar"></i></div></div><div class="gmt"><span id="nv-title">NOVEL</span><span id="nv-xp"></span></div><div class="gmb"><div id="nv-st"></div></div><div class="gmf" id="nv-ft"></div>`;
+ document.body.appendChild(d);
+}
+const foot=h=>{$n('#nv-ft').innerHTML=`<div class="gmfi">${h}</div>`};
+function close(){
+ try{stopSpeak()}catch(e){}
+ N=null;const o=$n('#nv');if(o)o.hidden=true;document.body.classList.remove('lock');
+ try{render()}catch(e){}paint();
+}
+function open(bi,ci){
+ ensure();const bk=BOOKS[bi],ch=bk&&bk.chs[ci];if(!ch)return;
+ N={bi,ci,bk,ch,pi:0,mode:'page',tr:false,found:0,qi:0,right:0,qs:ch.qs.map(q=>q.slice())};
+ $n('#nv').hidden=false;document.body.classList.add('lock');
+ $n('#nv-title').textContent=bk.t+' · '+(ci+1);
+ page();
+}
+const chId=()=>'nv-'+N.bk.id+'-'+(N.ci+1);
+
+function sceneHtml(p,title){
+ const cast=(p.c||'').split(',').filter(Boolean);
+ const who=cast.map(actor).join('');
+ const ti=title?`<div class="nvch"><small>${esc2(N.bk.t)} · CHAPTER ${N.ci+1}</small>${esc2(N.ch.t)}</div>`:'';
+ return `<div class="nvs">${bg(p.b)}${fxHtml(p.fx)}${p.lit?'<div class="nvlit"></div>':''}<div class="cs">${who}</div>${ti}</div>`;
+}
+function page(){
+ N.mode='page';const p=N.ch.pg[N.pi],n=N.ch.pg.length;
+ $n('#nv-bar').style.width=((N.pi+1)/(n+1)*100)+'%';
+ $n('#nv-xp').textContent=`Halaman ${N.pi+1}/${n}`;
+ $n('#nv-st').innerHTML=`${sceneHtml(p,N.pi===0)}<div class="nvt"><div class="nvtx" id="nv-tx">${fmt(p.t)}</div>${N.tr?`<div class="nvtr">${esc2(p.i)}</div>`:''}<div class="nvtip" id="nv-tip"><span class="note">Ketuk kata bergaris titik untuk artinya${/\[/.test(p.t)?'. Kata yang kosong dicuri Keheningan: ketuk untuk mengembalikannya':''}.</span></div></div>`;
+ const last=N.pi===n-1;
+ foot(`<div class="sctl nvct"><button class="btn ghost" id="nv-prev" ${N.pi?'':'disabled'}>Kembali</button><button class="mini" id="nv-say" aria-label="Dengarkan">${ic('play')}</button><button class="btn ghost" id="nv-tr">${N.tr?'Sembunyikan arti':'Terjemahan'}</button></div><button class="btn" id="nv-next">${last?'Mulai kuis bab':'Lanjut'}</button>`);
+}
+function tip(el){
+ const t=$n('#nv-tip');if(!t||!el)return;
+ document.querySelectorAll('#nv-tx .kw.on').forEach(x=>x.classList.remove('on'));
+ if(el.classList.contains('lost')){
+  if(!el.classList.contains('found')){el.classList.add('found');N.found++;sfxs('ok');
+   t.innerHTML=`<b>${esc2(el.dataset.w)}</b> = ${esc2(el.dataset.m)} <span class="note">Kata kembali! Terkumpul ${N.found}.</span>`}
+  else t.innerHTML=`<b>${esc2(el.dataset.w)}</b> = ${esc2(el.dataset.m)}`;
+ }else{el.classList.add('on');t.innerHTML=`<b>${esc2(el.textContent)}</b> = ${esc2(el.dataset.m)}`}
+ try{say(el.dataset.w||el.textContent,.85)}catch(e){}
+}
+
+/* ---------- kuis bab ---------- */
+function quiz(){
+ N.mode='quiz';
+ if(N.qi>=N.qs.length)return result();
+ const q=N.qs[N.qi],n=N.ch.pg.length;
+ $n('#nv-bar').style.width=((n+N.qi/N.qs.length)/(n+1)*100)+'%';
+ $n('#nv-xp').textContent=`Kuis ${N.qi+1}/${N.qs.length}`;
+ const idx=shuf(q[1].map((_,i)=>i));
+ $n('#nv-st').innerHTML=`<div class="nvq"><div class="qn">PERTANYAAN ${N.qi+1} DARI ${N.qs.length}</div><h3>${esc2(q[0])}</h3><div class="nvo">${idx.map(i=>`<button data-o="${i}">${esc2(q[1][i])}</button>`).join('')}</div></div>`;
+ foot(`<span class="note">Pilih jawaban yang paling sesuai dengan cerita.</span>`);
+}
+function answer(btn){
+ const q=N.qs[N.qi],o=+btn.dataset.o,ok=o===q[2];
+ document.querySelectorAll('.nvo button').forEach(b=>{b.disabled=true;if(+b.dataset.o===q[2])b.classList.add('ok')});
+ if(!ok)btn.classList.add('no');else N.right++;
+ sfxs(ok?'ok':'bad');
+ foot(`<div class="fb ${ok?'ok':'no'}"><b class="hd">${ok?['Benar!','Tepat!','Mantap!'][N.qi%3]:'Belum tepat'}</b>${esc2(q[3])}</div><button class="btn" id="nv-qn">${N.qi===N.qs.length-1?'Lihat hasil':'Lanjut'}</button>`);
+ const b=$n('#nv-qn');if(b)b.focus();
+}
+function result(){
+ const n=N.qs.length,acc=N.right/n,stars=acc>=.95?3:acc>=.75?2:1,perfect=N.right===n;
+ const xp=N.right*5+10+N.found*2+(perfect?15:0);
+ try{
+  const id=chId();S.done[id]=Math.max(S.done[id]||0,stars);S.sessions++;quest('lessons',1);quest('read',1);
+  if(perfect){S.perfects++;quest('perfect',1)}
+  addXp(xp);badges();save();
+ }catch(e){}
+ const wl=[];N.ch.pg.forEach(p=>words(p.t).forEach(w=>{if(!wl.some(x=>x[0].toLowerCase()===w[0].toLowerCase()))wl.push(w)}));
+ const bk=N.bk,hasNext=N.ci<bk.chs.length-1;
+ $n('#nv-bar').style.width='100%';$n('#nv-xp').textContent='+'+xp+' XP';
+ $n('#nv-st').innerHTML=`<div class="nvres"><div class="nvs" style="width:100%;height:210px">${bg(N.ch.pg[N.ch.pg.length-1].b)}${fxHtml('spark')}<div class="cs">${(bk.cast[0]?bk.cast:[]).map(actor).join('')}</div></div><h2>BAB SELESAI</h2><div class="stars">${[1,2,3].map(i=>`<svg class="i ${i<=stars?'on':''}" style="width:40px;height:40px"><use href="#i-star"/></svg>`).join('')}</div><p>${N.right} dari ${n} benar · +${xp} XP${N.found?` · ${N.found} kata dikembalikan`:''}</p><div class="nvwl">${wl.map(w=>`<span><b>${esc2(w[0])}</b>${esc2(w[1])}</span>`).join('')}</div></div>`;
+ foot(`<button class="btn ghost" id="nv-again">Baca ulang bab</button><button class="btn" id="nv-fin">${hasNext?'Bab berikutnya':'Selesai'}</button>`);
+ N.mode='result';sfxs('lvl');
+}
+
+/* ---------- perpustakaan ---------- */
+function paint(){
+ const h=$n('#nv-lib');if(!h)return;
+ const dn=id=>{try{return S.done[id]||0}catch(e){return 0}};
+ const stars=n=>`<div class="stars">${[1,2,3].map(i=>`<svg class="i ${i<=n?'on':''}"><use href="#i-star"/></svg>`).join('')}</div>`;
+ h.innerHTML=`<div class="nvlib">${BOOKS.map((bk,bi)=>{
+  const done=bk.chs.filter((_,ci)=>dn('nv-'+bk.id+'-'+(ci+1))>0).length;
+  return `<div class="nvbook"><div class="nvbh"><div class="stg warm">${bk.cast.map(actor).join('')}</div><div><h3>${esc2(bk.t)}</h3><p style="color:var(--ink2);margin:4px 0 8px">${esc2(bk.cap)}</p><span class="chip">${esc2(bk.lv)}</span><span class="chip">${esc2(bk.sub)}</span><span class="chip">${done}/${bk.chs.length} bab</span></div></div><div class="nvchs">${bk.chs.map((c,ci)=>{
+   const id='nv-'+bk.id+'-'+(ci+1),lock=ci>0&&!dn('nv-'+bk.id+'-'+ci);
+   return `<button class="nvc ${lock?'lock':''}" ${lock?'disabled':`data-nv="${bi}:${ci}"`}><span class="n">BAB ${ci+1}</span><b>${esc2(c.t)}</b><span>${esc2(c.ti)} · ${c.pg.length} halaman</span>${lock?'<span class="note">Selesaikan bab sebelumnya</span>':dn(id)?stars(dn(id)):'<span class="note">Belum dibaca</span>'}</button>`}).join('')}${bk.soon.map(s=>`<div class="nvc soon"><span class="n">${esc2(s.split(' · ')[0].toUpperCase())}</span><b>${esc2(s.split(' · ')[1])}</b></div>`).join('')}</div></div>`}).join('')}</div>`;
+}
+
+/* ---------- event ---------- */
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-nv]');
+ if(c&&!c.closest('#nv')){const [bi,ci]=c.dataset.nv.split(':').map(Number);open(bi,ci);return}
+ if(!N||!e.target.closest('#nv'))return;
+ const t=e.target;
+ const w=t.closest('.kw,.lost');if(w){tip(w);return}
+ if(t.closest('#nv-x')){close();return}
+ if(t.closest('#nv-next')){if(N.pi<N.ch.pg.length-1){N.pi++;page()}else{N.qi=0;N.right=0;quiz()}return}
+ if(t.closest('#nv-prev')){if(N.pi>0){N.pi--;page()}return}
+ if(t.closest('#nv-say')){say(plain(N.ch.pg[N.pi].t),.9);return}
+ if(t.closest('#nv-tr')){N.tr=!N.tr;page();return}
+ const o=t.closest('.nvo button');if(o&&!o.disabled){answer(o);return}
+ if(t.closest('#nv-qn')){N.qi++;quiz();return}
+ if(t.closest('#nv-again')){const{bi,ci}=N;open(bi,ci);return}
+ if(t.closest('#nv-fin')){const{bi,ci,bk}=N;if(ci<bk.chs.length-1)open(bi,ci+1);else close();return}
+});
+document.addEventListener('keydown',e=>{
+ if(!N)return;
+ if(e.key==='Escape'){close();return}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.kw,.lost')){e.preventDefault();tip(e.target)}
+ if(N.mode==='page'){if(e.key==='ArrowRight'&&!e.target.matches('input,textarea'))$n('#nv-next')&&$n('#nv-next').click();if(e.key==='ArrowLeft')$n('#nv-prev')&&$n('#nv-prev').click()}
+});
+addEventListener('hashchange',()=>setTimeout(paint,30));
+window.NV={open,paint,books:BOOKS};
+setTimeout(paint,50);
+})();
+
 
 }
 
