@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0a0b"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TOEIC Hunter</title>
 <meta name="claude:search" content="Aplikasi latihan TOEIC bergaya game: kuis interaktif ala Duolingo dengan XP, streak, nyawa, quest harian dan boss battle. Berisi latihan V1-V2-V3, kosakata TOEIC, grammar, listening, reading, speaking dengan cara baca, writing, dan drama audio. Tampilan hitam-emas klasik dengan pilar, patung marmer dan relief.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0a0a0b;--ink:#efe8d8;--ink2:#a69e8c;--ink3:#7d7565;--v0:#5c4419;--v1:#c9a254;--v2:#e2c27a;--v3:#f0d792;--glow:#c9a254;--line:rgba(201,162,84,.26);--line2:rgba(201,162,84,.5);--panel:rgba(17,16,15,.84);--panel2:rgba(22,20,17,.95);--up:#8cc79a;--down:#d2715d;--gold:#e2c27a;--dk:#1a1206;--ui:"Cinzel","Trajan Pro",Georgia,serif;--tx:"EB Garamond","Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
@@ -402,116 +400,6 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-3px}
 .pill.f{color:#FB923C}.pill.h{color:var(--down)}.pill.g{color:#67E8F9}
 @media(max-width:860px){.top{flex-wrap:wrap;height:auto;padding:8px 12px;gap:6px}.nav{order:3;flex-basis:100%;height:40px}.mark span{display:none}.stats{margin-left:auto}}
 
-/* SIDEBAR */
-.nav a::before{content:attr(data-i);margin-right:10px;font-size:16px;filter:saturate(.7)}
-@media(min-width:861px){
- .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,4,11,.96)}
- body{padding-left:216px}
- .top{margin-left:-216px;padding-left:24px}
- .nav{position:fixed;left:0;top:58px;bottom:0;width:216px;height:auto;flex:none;flex-direction:column;gap:2px;padding:14px 10px;overflow-y:auto;background:linear-gradient(180deg,rgba(8,7,14,.97),rgba(5,4,11,.97));border-right:1px solid var(--line);z-index:19}
- .nav a{height:42px;padding:0 14px;border-radius:9px;font-size:14px}
- .nav a:hover{background:rgba(201,162,84,.08)}
- .nav a[aria-current=page]{background:linear-gradient(90deg,rgba(201,162,84,.30),rgba(201,162,84,.05));box-shadow:inset 3px 0 0 var(--v2)}
- .nav a[aria-current=page]::after{display:none}
- .nav::-webkit-scrollbar{display:block;width:6px}.nav::-webkit-scrollbar-thumb{background:rgba(201,162,84,.25);border-radius:3px}
- .nav{scrollbar-width:thin}
-}
-@media(max-width:860px){.nav a::before{margin-right:6px}}
-/* ===== BH: Beranda tema terang krem-hijau (hanya #v-beranda) ===== */
-#v-beranda{--ink:#1d3b2a;--ink2:#4a6455;--ink3:#7b8f82;--line:rgba(29,59,42,.14);--line2:rgba(29,59,42,.28);--v1:#3f7a3a;--v2:#3f7a3a;--v3:#2b6a2b;--glow:#8fc36a;--panel:#fff;--up:#4caf50;--down:#d9644a;
- color:var(--ink);background:#f6f8f1;border-radius:30px;padding:clamp(14px,3vw,34px);position:relative;overflow:hidden;box-shadow:0 30px 80px -40px #000}
-#v-beranda::before{content:"";position:absolute;right:-120px;top:-100px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#dff0cf 0,rgba(223,240,207,0) 68%);pointer-events:none}
-#v-beranda>*{position:relative}
-#v-beranda header.classic{background:none;border:0;min-height:0;box-shadow:none;border-radius:0;overflow:visible}
-#v-beranda header.classic::before,#v-beranda header.classic::after{display:none}
-#v-beranda .col,#v-beranda .laurel,#v-beranda .frieze,#v-beranda .statue{display:none!important}
-#v-beranda .hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:10px;align-items:center;min-height:0;padding:0}
-#v-beranda .hero-txt{padding:10px 0}
-#v-beranda header.classic .eyebrow{color:var(--v3);letter-spacing:.2em;display:flex;align-items:center;gap:8px}
-#v-beranda header.classic .eyebrow::before{content:"";width:9px;height:9px;background:#3f7a3a;transform:rotate(45deg)}
-#v-beranda header.classic h1{font-family:var(--ui);font-weight:700;font-size:clamp(44px,6.6vw,88px);line-height:.95;letter-spacing:.01em;color:#1d3b2a;text-shadow:4px 4px 0 #bfe3a4;margin:12px 0 14px;text-transform:none}
-#v-beranda header.classic h1 em{display:block;background:none;-webkit-text-fill-color:#3f7a3a;color:#3f7a3a;font-size:.52em;letter-spacing:.04em;text-shadow:none;margin-top:8px}
-#v-beranda .lede{color:var(--ink2);border-left:3px solid #3f7a3a;padding-left:14px;max-width:470px;font-size:17px}
-#v-beranda .rank .r{background:#1f3d2b;color:#fff;border:0;border-radius:16px;box-shadow:0 8px 18px -8px #1f3d2b}
-#v-beranda .rank{color:var(--ink)}
-#v-beranda .btn{background:#1f3d2b;color:#fff;border:0;border-radius:999px;box-shadow:0 10px 22px -10px #1f3d2b}
-#v-beranda .btn:hover{box-shadow:0 14px 28px -10px #1f3d2b}
-#v-beranda .btn.ghost{background:#fff;color:#1d3b2a;border:1px solid var(--line2);box-shadow:none}
-#v-beranda .btn svg{fill:currentColor}
-#v-beranda .bar{background:rgba(29,59,42,.1)}
-#v-beranda .bar i{background:linear-gradient(90deg,#5fae45,#a8d98a);box-shadow:none}
-#v-beranda .xpline small{color:var(--ink2)}
-#v-beranda .note{color:var(--ink3)}
-.bha{position:relative;min-height:340px}
-.bha svg{width:100%;height:auto;display:block;overflow:visible}
-.bha .isl{animation:bhFloat 6s ease-in-out infinite}
-.bha .cld{animation:bhDrift 9s ease-in-out infinite alternate}
-.bha .cld.b{animation-duration:12s;animation-delay:-4s}
-.bha .wf{stroke-dasharray:14 10;animation:bhFall .7s linear infinite}
-.bha .win{animation:bhWin 3s ease-in-out infinite}
-.bha .bird{animation:bhBird 7s ease-in-out infinite alternate}
-.bha .chip2{position:absolute;right:2%;bottom:14%;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid var(--line);font-family:var(--ui);font-weight:700;letter-spacing:.06em;font-size:13px;color:#1d3b2a;box-shadow:0 8px 20px -10px rgba(29,59,42,.5)}
-.bha .chip2 i{width:8px;height:8px;border-radius:50%;background:#4caf50;box-shadow:0 0 0 4px rgba(76,175,80,.25)}
-@keyframes bhFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes bhDrift{from{transform:translateX(-8px)}to{transform:translateX(10px)}}
-@keyframes bhFall{to{stroke-dashoffset:-24}}
-@keyframes bhWin{0%,100%{opacity:1}50%{opacity:.65}}
-@keyframes bhBird{from{transform:translate(0,0)}to{transform:translate(26px,-10px)}}
-.bhf{margin:30px 0 8px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:20px;align-items:center}
-.bhf .tx .ey{display:flex;align-items:center;gap:8px;font-family:var(--ui);font-weight:700;letter-spacing:.2em;font-size:12.5px;color:var(--v3);text-transform:uppercase}
-.bhf .tx .ey::before,.bhc .ey::before{content:"";width:9px;height:9px;background:#3f7a3a;transform:rotate(45deg)}
-.bhf .tx h2{font-family:var(--ui);font-weight:700;font-size:clamp(34px,4vw,52px);line-height:1;margin:10px 0;color:#1d3b2a}
-.bhf .tx h2 em{font-style:normal;color:#3f7a3a;display:block}
-.bhf .tx p{color:var(--ink2);max-width:330px}
-.bhr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:center;perspective:1100px}
-.bhk{display:block;position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 24px 50px -22px rgba(29,59,42,.7);transition:transform .35s,box-shadow .35s;transform-style:preserve-3d}
-.bhk:nth-child(1){transform:rotateY(14deg) scale(.92)}
-.bhk:nth-child(3){transform:rotateY(-14deg) scale(.92)}
-.bhk:nth-child(2){transform:scale(1.04)}
-.bhk:hover{transform:translateY(-6px) scale(1.06)!important}
-.bhk svg{position:absolute;inset:0;width:100%;height:100%}
-.bhk::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.72))}
-.bhk .lb{position:absolute;left:12px;top:12px;z-index:2;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.88);color:#1d3b2a;font-family:var(--ui);font-weight:700;font-size:12px;letter-spacing:.08em}
-.bhk .cp{position:absolute;left:14px;right:14px;bottom:14px;z-index:2}
-.bhk .cp b{display:block;font-family:var(--ui);font-size:19px;letter-spacing:.03em}
-.bhk .cp span{font-size:12.5px;line-height:1.35;opacity:.92;display:block}
-#v-beranda .home{margin-top:26px}
-#v-beranda .sys,#v-beranda .panel{border:0;border-radius:24px;background:#fff;box-shadow:0 18px 40px -24px rgba(29,59,42,.45);color:var(--ink);backdrop-filter:none}
-#v-beranda .sys>h3{color:#2b6a2b;border-bottom:1px solid var(--line);letter-spacing:.2em}
-#v-beranda .sys>h3 svg{color:#3f7a3a}
-#v-beranda .quest{border-color:var(--line)}
-#v-beranda .quest .ck{border-color:#3f7a3a}
-#v-beranda .quest.dn .ck{background:#4caf50;border-color:#4caf50;color:#fff}
-#v-beranda .attr .k{background:#e4f1d8;color:#1d3b2a}
-#v-beranda .heat i{background:rgba(29,59,42,.07)}
-#v-beranda .heat i.l1{background:#cfe8bb}#v-beranda .heat i.l2{background:#8fcb6c}#v-beranda .heat i.l3{background:#3f9a3a;box-shadow:none}
-#v-beranda .count b{color:#1d3b2a;text-shadow:none}
-#v-beranda .orb .core{background:radial-gradient(circle at 50% 35%,#6fbf52,#2b6a2b);color:#fff}
-#v-beranda .orb .core span{color:#dff0cf}
-#v-beranda .orb .core b{text-shadow:none;color:#fff}
-#v-beranda .orb svg circle:first-of-type{stroke:rgba(29,59,42,.12)}
-#v-beranda .orb svg circle#orb-val{filter:none;stroke:#4caf50}
-.bhc{position:relative;margin:30px -34px -34px;padding:60px 20px 44px;text-align:center;overflow:hidden;min-height:300px;color:#1d3b2a}
-.bhc svg.hl{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0}
-.bhc .in{position:relative;z-index:1;display:grid;gap:10px;justify-items:center}
-.bhc .ey{display:flex;align-items:center;gap:8px;font-family:var(--ui);font-weight:700;letter-spacing:.2em;font-size:12.5px;color:var(--v3);text-transform:uppercase}
-.bhc h2{font-family:var(--ui);font-size:clamp(30px,4vw,46px);line-height:1.05;color:#1d3b2a}
-.bhc p{color:var(--ink2)}
-.bhc .soc{display:flex;gap:10px;margin-top:6px}
-.bhc .soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.85);border:1px solid var(--line);font-size:19px;text-decoration:none;box-shadow:0 8px 18px -10px rgba(29,59,42,.5);transition:transform .2s}
-.bhc .soc a:hover{transform:translateY(-3px)}
-@media(max-width:900px){#v-beranda .hero-in{grid-template-columns:1fr}.bhf{grid-template-columns:1fr}.bha{min-height:0}.bhr{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bhk .cp b{font-size:15px}.bhk .cp span{display:none}.bhc{margin:30px -14px -14px}}
-
-@media(min-width:861px){
-body:has(#v-beranda.on){background:#e9efe0}
-body:has(#v-beranda.on) .nav{background:#fbfcf6;border-right:1px solid rgba(29,59,42,.12);box-shadow:8px 0 30px -22px rgba(29,59,42,.5)}
-body:has(#v-beranda.on) .nav a{color:#4a6455}
-body:has(#v-beranda.on) .nav a:hover{color:#1d3b2a;background:#eef4e4}
-body:has(#v-beranda.on) .nav a[aria-current=page]{color:#fff;background:#1f3d2b;border-radius:14px;margin:0 8px}
-body:has(#v-beranda.on) .nav a[aria-current=page]::after{display:none}
-}
-.bhc{min-height:340px;padding-bottom:150px}
-.bhc svg.hl{height:62%}
 /* ===== TY: Tryout ===== */
 #ty{position:fixed;inset:0;z-index:57;display:flex;flex-direction:column;background:radial-gradient(1200px 600px at 50% -10%,#241a0b 0,#0a0a0b 60%)}
 #ty[hidden]{display:none!important}
@@ -534,14 +422,205 @@ body:has(#v-beranda.on) .nav a[aria-current=page]::after{display:none}
 .tyres .rv b.g{color:var(--up)}.tyres .rv b.r{color:var(--down)}
 .tygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .tygrid .dun{text-align:left}
-@media(prefers-reduced-motion:reduce){.bha .isl,.bha .cld,.bha .wf,.bha .win,.bha .bird{animation:none!important}}
+/* ===== GS: Grammar Shorts ===== */
+.gst{display:flex;gap:4px;overflow-x:auto;margin-top:14px;scrollbar-width:thin}
+.gst button{flex:none;display:flex;align-items:baseline;gap:8px;min-height:42px;padding:9px 14px;font:600 15.5px var(--bd);color:var(--ink2);background:rgba(255,255,255,.05)}
+.gst button:hover{color:var(--ink);background:rgba(255,255,255,.1)}
+.gst button[aria-selected=true]{background:var(--sba);color:var(--sbt)}
+.gst button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.gst small{font-size:13px;font-weight:500;opacity:.75}
+.gsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin:14px 0 4px}
+.gsc{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:8px;min-height:176px;padding:14px;background:#17324f;color:#fff;text-align:left;font-family:var(--bd);transition:background .15s}
+.gsc:hover{background:#1f4268}
+@media(max-width:520px){.gsc{min-height:0}}
+.gsc .ga{font-size:14.5px;line-height:1.3;color:#a9c4de}
+.gsc .ge{font-size:20px;line-height:1.25;font-weight:600}
+.gsc .ge b{display:inline;font:inherit;color:#ffd36e;padding:0;border:0}
+.gsc>b{font-family:var(--bd);font-size:14.5px;font-weight:600;line-height:1.25;padding-top:10px;border-top:2px solid rgba(255,255,255,.14);color:#dbe8f4;padding-right:24px}
+.gsc.dn::after{content:"✓";position:absolute;right:14px;bottom:13px;color:#7fe0a5;font-weight:700}
+#gs{position:fixed;inset:0;z-index:58;display:flex;align-items:center;justify-content:center;background:rgba(3,6,14,.94)}
+#gs[hidden]{display:none!important}
+#gs .gsp{position:relative;width:min(420px,94vw);height:min(94vh,780px);border-radius:26px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0,#12396f 0,#071329 62%,#040a18 100%);box-shadow:0 30px 80px -20px #000,0 0 0 1px rgba(143,194,255,.25);display:flex;flex-direction:column;color:#fff;font-family:var(--bd)}
+#gs .gsp::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(143,194,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(143,194,255,.06) 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
+#gs .seg{position:relative;display:flex;gap:4px;padding:12px 14px 0;z-index:2}
+#gs .seg i{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+#gs .seg i.dn{background:#8fc2ff}
+#gs .seg i.on::after{content:"";display:block;height:100%;width:100%;background:#8fc2ff;transform-origin:0 50%;animation:gsFill var(--d,6s) linear forwards}
+#gs.pz .seg i.on::after{animation-play-state:paused}
+@keyframes gsFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#gs .gtop{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:13px;letter-spacing:.14em;color:#8fc2ff;font-weight:700}
+#gs .gtop button{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:16px}
+#gs .scn2{position:relative;z-index:1;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 22px;text-align:center}
+#gs .hd{font-family:var(--ds);font-weight:400;font-size:clamp(46px,13vw,62px);letter-spacing:0;line-height:1;color:#fff;animation:gsUp .5s both}
+#gs .lb2{font-size:15px;font-weight:700;letter-spacing:.1em;color:#8fc2ff;margin-bottom:-6px;animation:gsUp .5s .1s both}
+#gs .bx{min-width:70%;max-width:100%;padding:14px 18px;border-radius:16px;border:2px solid rgba(143,194,255,.55);background:rgba(20,70,140,.32);font-size:clamp(24px,7vw,32px);font-weight:700;line-height:1.2;animation:gsPop .55s both}
+#gs .bx.b2{animation-delay:.9s;border-color:#ffd36e;background:rgba(255,211,110,.12)}
+#gs .bx b{color:#ffd36e;text-shadow:0 0 14px rgba(255,211,110,.7);animation:gsGlow 1.2s ease-in-out infinite alternate}
+#gs .bx.bad{border-color:#ff7a8a;background:rgba(255,90,110,.14)}
+#gs .bx.bad b{color:#ff9aa6;text-shadow:none;text-decoration:line-through wavy #ff7a8a}
+#gs .bx.good{border-color:#6ee7a0;background:rgba(80,220,140,.13);animation-delay:1s}
+#gs .bx.good b{color:#9bffc4;text-shadow:0 0 14px rgba(110,231,160,.6)}
+#gs .id{font-size:16px;color:#b6cdea;font-weight:600;animation:gsUp .5s 1.2s both}
+#gs .arrow{font-size:26px;color:#8fc2ff;animation:gsBounce 1s infinite}
+#gs .qo{display:grid;gap:10px;width:100%}
+#gs .qo button{padding:12px 16px;border-radius:14px;border:2px solid rgba(143,194,255,.5);background:rgba(20,70,140,.3);font-size:22px;font-weight:700;color:#fff;text-align:left}
+#gs .qo button.good{border-color:#6ee7a0;background:rgba(80,220,140,.22)}
+#gs .qo button.bad{border-color:#ff7a8a;background:rgba(255,90,110,.2)}
+@media(max-height:720px){#gs .scn2{gap:7px}#gs .hd{font-size:36px}#gs .bx{padding:8px 14px;font-size:22px}#gs .arrow{font-size:14px;line-height:1}#gs .cast{height:66px}#gs .cast .who{--w:48px}#gs .cap{min-height:52px;margin-top:12px;font-size:15.5px}#gs .ctl{padding:4px 14px 10px}#gs .qo{gap:6px}#gs .qo button{padding:7px 14px;font-size:18px}#gs .gtop{padding:4px 14px}}
+#gs.ask .seg i.on::after{animation:none;transform:scaleX(0)}#gs .ctl button:disabled{opacity:.3;cursor:default}#gs.ask .qo button{border-color:#ffd36e}#gs .qo button:hover{background:rgba(40,105,190,.5)}
+#gs .hold .b2,#gs .hold .good,#gs .hold .id{opacity:0!important;animation:none!important}#gs .bx.b2,#gs .bx.good{animation-delay:0s!important}#gs .id{animation-delay:.25s!important}
+#gs .cast{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px;height:84px;pointer-events:none}
+#gs .cast .who{--w:64px;position:relative}
+#gs .cast .who .nmt{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);font-size:10px;letter-spacing:.14em;color:#8fc2ff;font-weight:700;white-space:nowrap}
+#gs .cap{position:relative;z-index:2;margin:14px 16px 6px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.45);min-height:60px;flex:none;font-size:17px;font-weight:700;line-height:1.3;text-align:center;display:grid;place-items:center}
+#gs .cap.en{color:#ffd36e}
+#gs .ctl{position:relative;z-index:2;display:flex;justify-content:center;gap:12px;padding:6px 14px 16px}
+#gs .ctl button{min-width:46px;height:42px;border-radius:21px;padding:0 14px;background:rgba(255,255,255,.14);color:#fff;font-size:16px;font-weight:700}
+#gs .ctl button.pr{background:#8fc2ff;color:#06142e}
+@keyframes gsUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes gsPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes gsGlow{to{filter:brightness(1.25)}}
+@keyframes gsBounce{50%{transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){#gs *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* ===== PX: onboarding, statistik, pengingat, PWA ===== */
+#ob{position:fixed;inset:0;z-index:59;display:grid;place-items:center;background:rgba(3,6,14,.88);padding:16px}
+#ob[hidden]{display:none!important}
+#ob .card{width:min(480px,100%);padding:22px;border-radius:22px;background:#f6f8f1;color:#1d3b2a;display:grid;gap:12px;box-shadow:0 30px 80px -20px #000}
+#ob h2{font-family:var(--ui);font-size:30px;line-height:1.05}
+#ob label{display:grid;gap:4px;font-size:13px;letter-spacing:.08em;font-weight:700;color:#4a6455}
+#ob input,#ob select{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(29,59,42,.3);background:#fff;color:#1d3b2a;font-size:16px}
+#ob .btn{background:#1f3d2b;color:#fff;border-radius:999px}
+#ob .btn.ghost{background:#fff;color:#1d3b2a;border:1px solid rgba(29,59,42,.3)}
+.pxs{display:grid;gap:14px}
+.pxt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.pxt div{padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.pxt b{display:block;font-family:var(--ui);font-size:28px;color:var(--v3)}
+.pxt span{font-size:12px;letter-spacing:.1em;color:var(--ink2);font-weight:700}
+.pxb{display:grid;gap:6px}
+.pxb .r{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;font-size:13px}
+.pxc svg{width:100%;height:150px;display:block}#px-box [hidden]{display:none!important}.tyres .panel .cta{margin-top:12px}
+@font-face{font-family:"Jersey 15";src:url(fonts/jersey15.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Cinzel";src:url(fonts/cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/garamond.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/garamond-i.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Rajdhani";src:url(fonts/rajdhani.woff2) format("woff2");font-weight:600 700;font-display:swap}
+/* ===== WD: sidebar + Beranda dunia blok ===== */
+:root{--sbw:236px;--sb:#12110f;--sbi:#b3aa97;--sbh:#efe8d8;--sbd:#75705f;--sba:#d9b45f;--sbt:#1a1206;--sbl:rgba(255,255,255,.07);--ds:"Jersey 15","Rajdhani",sans-serif;--bd:"Atkinson Next",system-ui,sans-serif}
+body:has(#v-beranda.on){--sb:#1d4230;--sbi:#c3d8c4;--sbh:#fff;--sbd:#86ab90;--sba:#f4c33f;--sbt:#1b2c14;--sbl:rgba(255,255,255,.1);background:#eff4ea}
+body:has(#v-beranda.on) .scene{display:none}
+.nav,.nav a{font-family:var(--bd)}
+.nav{background:var(--sb);display:flex;flex-direction:column;gap:0;color:var(--sbi)}
+.nav a{display:flex;align-items:center;gap:11px;height:35px;flex:none;padding:0 12px;margin:0 0 1px;border-radius:0;font-weight:500;font-size:15.5px;letter-spacing:0;color:var(--sbi);text-decoration:none;position:relative;transition:color .12s,background .12s}
+.nav a::before,.nav a::after{content:none!important}
+.nav a svg{width:24px;height:24px;flex:none;color:var(--sbd)}
+.nav a svg .o{fill:var(--sbd);opacity:.45}
+.nav a:hover{color:var(--sbh);background:var(--sbl)}
+.nav a:hover svg{color:var(--sba)}
+.nav a:focus-visible,.nbr:focus-visible,#wd-menu:focus-visible{outline:2px solid var(--sba);outline-offset:2px}
+.nav a[aria-current=page]{color:var(--sbt);font-weight:700;background:var(--sba);box-shadow:none}
+.nav a[aria-current=page] svg,.nav a[aria-current=page] svg .o{color:var(--sbt)}
+.nav a[aria-current=page] svg .o{fill:#fff;opacity:.85}
+.nbr{display:flex;align-items:center;gap:10px;padding:0 12px 14px;font-family:var(--ds)!important;font-weight:600;font-size:29px;line-height:1;color:var(--sbh)}
+.nbr svg{width:30px;height:30px}
+.ngr{padding:13px 12px 5px;font-size:13px;font-weight:600;color:var(--sbd);line-height:1.2}
+.nav a.nme{margin-top:auto;padding:13px 14px 14px;height:auto!important;display:grid!important;grid-template-columns:40px 1fr;gap:3px 11px!important;border-top:2px solid var(--sbl)}
+.nme .av{align-self:center;grid-row:1/3;width:40px;height:40px;display:grid;place-items:center;background:var(--sba);color:var(--sbt);font-family:var(--ds)!important;font-weight:700;font-size:34px;line-height:40px;text-align:center}
+.nme b{font-size:15px;line-height:1.15;color:var(--sbh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nme small{font-size:12.5px;line-height:1.2;color:var(--sbi)}
+.nme .xb{grid-column:1/3;height:6px;margin-top:6px;background:rgba(0,0,0,.35)}
+.nme .xb i{display:block;height:100%;background:var(--sba)}
+.nme[aria-current=page] b,.nme[aria-current=page] small{color:var(--sbt)!important}
+.nme[aria-current=page] .av{background:var(--sbt);color:var(--sba)}.nme[aria-current=page] .xb i{background:var(--sbt)}.nme[aria-current=page] .xb{background:rgba(0,0,0,.18)}
+#wd-menu{display:none}
+.top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.stats .pill,#au-chip{font-family:var(--bd);font-weight:700;letter-spacing:0;border-radius:0;height:34px;border:0;background:#1b1916;font-size:15px}
+#au-chip{padding:0 13px;color:var(--v3)}#au-chip.on{background:var(--gold);color:#1a1200}
+body:has(#v-beranda.on) .stats .pill{background:#fff;color:#1c3324}
+body:has(#v-beranda.on) .stats .pill.f svg{color:#e2711d}body:has(#v-beranda.on) .stats .pill.h svg{color:#d4483b}body:has(#v-beranda.on) .stats .pill.g svg{color:#2a8fc4}
+body:has(#v-beranda.on) #au-chip{background:#1d4230;color:#fff}
+@media(min-width:861px){
+ body{padding-left:var(--sbw)}
+ .top{position:absolute;top:14px;right:20px;left:auto;margin:0;padding:0;height:auto;background:none!important;border:0;z-index:20}
+ .top .mark{display:none}
+ .nav{position:fixed;left:0;top:0;bottom:0;width:var(--sbw);height:auto;padding:18px 0 0 14px;overflow:visible;border:0;box-shadow:none;z-index:21}
+ .nav a[aria-current=page]:not(.nme){margin-right:-9px;clip-path:polygon(0 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,0 100%)}
+ .nav a.nme{margin-left:-14px;margin-bottom:0}
+ body main{padding-top:64px}
+}
+@media(min-width:861px) and (max-height:735px){.nav{overflow-y:auto;overflow-x:hidden}.nav a[aria-current=page]:not(.nme){margin-right:0}}
+@media(max-width:860px){
+ .top{position:sticky;flex-wrap:nowrap;height:54px;padding:0 12px;gap:8px;background:#12110f!important;border:0}
+ body:has(#v-beranda.on) .top{background:#1d4230!important}
+ .mark i{display:none}.mark span{display:block;font-family:var(--ds);font-weight:400;font-size:25px;letter-spacing:0;color:#fff}
+ #wd-menu{display:grid;place-items:center;width:44px;height:44px;margin-left:-8px;color:#fff;background:none;border:0}
+ #wd-menu svg{width:24px;height:24px}
+ .stats{gap:4px}.stats .pill{padding:0 8px;gap:4px}
+ .stats .pill.g{display:none}
+ .nav{position:fixed;left:0;top:0;bottom:0;width:min(280px,82vw);height:auto;padding:18px 0 0;overflow-y:auto;transform:translateX(-102%);visibility:hidden;transition:transform .2s ease-out,visibility 0s .2s;z-index:60}
+ .nav a{height:42px;padding:0 18px}.nbr,.ngr{padding-left:18px}
+ .mo .nav{transform:none;visibility:visible;transition:transform .2s ease-out}
+ .mo::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:19}
+ .mo .top{z-index:60}
+}
+@media(max-width:480px){.mark span{display:none}}
+body main:has(#v-beranda.on){max-width:none;padding:0}
+#v-beranda{--ink:#1c3324;--ink2:#4b6353;--ink3:#64796b;--line:#d5e0d0;--g:#3f8f3a;font-family:var(--bd);font-size:16.5px;line-height:1.5;color:var(--ink);animation:none}
+#v-beranda h1,#v-beranda h2{font-family:var(--ds);font-weight:400;letter-spacing:0;text-transform:none;color:inherit}
+.wh{position:relative;height:540px;overflow:hidden;background:#a9d9ee}
+.wh canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.wh .tx{position:absolute;left:clamp(18px,3.2vw,44px);top:62px;max-width:min(760px,64%);color:#16321f}
+.wh.dk .tx{color:#fff}
+.wh h1{font-size:clamp(50px,6vw,80px)!important;line-height:.9!important}
+.wh .tx p{margin:12px 0 20px;font-size:19px;line-height:1.45;max-width:30em}
+.wh .tx p b{font-weight:700}
+.wb{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;background:#1d4230;color:#fff;font:700 17px var(--bd);cursor:pointer;text-decoration:none;clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))}
+.wb:hover{background:#2b5f45}.wb:active{transform:translateY(2px)}
+.wb.y{background:#f4c33f;color:#1b2c14}.wb.y:hover{background:#ffd45c}
+.wb:focus-visible,.wc:focus-visible,.wk a:focus-visible{outline:3px solid #1d4230;outline-offset:2px}
+.wh .bt{display:flex;flex-wrap:wrap;gap:10px}
+.wg{position:absolute;bottom:14px;transform:translateX(-50%);width:max-content;max-width:130px;text-align:center;color:#f0dfc8;font-size:14px;line-height:1.25;text-decoration:none}
+.wg b{display:block;font-family:var(--ds);font-weight:400;font-size:24px;line-height:1}
+.wg.past{opacity:.6}.wg.now{color:#ffd45c}.wg:hover b{text-decoration:underline}
+.wm{max-width:1180px;margin:0 auto;padding:36px clamp(16px,3.2vw,44px) 64px;display:grid;gap:44px}
+.wm h2{font-size:36px!important;line-height:1.1;margin:0}
+.w2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px}
+.whd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.whd span{font-size:15px;color:var(--ink2)}
+.wx{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;height:20px;margin-bottom:8px}
+.wx i{background:#d3dfcd}.wx i.on{background:var(--g)}
+#q-list .quest{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:2px solid var(--line);font-size:17px}
+#q-list .quest:last-child{border:0}
+#q-list .quest .ck{width:22px;height:22px;border:3px solid #9db49f;border-radius:0;background:none;color:#fff;font-size:14px;display:grid;place-items:center}
+#q-list .quest.dn .ck{background:var(--g);border-color:var(--g)}
+#q-list .quest.dn p{color:var(--ink3);text-decoration:line-through}
+#q-list .quest small{font:600 15px var(--bd);color:var(--ink2)}
+.wf{display:block;width:100%;aspect-ratio:7/4;image-rendering:pixelated}
+.wn{font-size:15px;color:var(--ink2);margin-top:10px}
+.w3{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px}
+.wc{display:grid;grid-template-rows:auto 1fr;text-align:left;background:#fff;color:var(--ink);border:0;padding:0;cursor:pointer;font-family:var(--bd);text-decoration:none}
+.wc canvas{width:100%;height:170px;display:block;image-rendering:pixelated;object-fit:cover}
+.wc>span{padding:14px 16px 17px;display:block}
+.wc b{display:block;font-size:18.5px;line-height:1.25;font-weight:700}
+.wc small{display:block;margin-top:3px;font-size:15px;color:var(--ink2)}
+.wc:hover b{text-decoration:underline;text-underline-offset:3px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.wk a{display:grid;gap:8px;justify-items:stretch;color:var(--ink);text-decoration:none;font-size:15.5px;font-weight:600;min-width:0}
+.wk .cl{height:120px;display:flex;flex-direction:column-reverse;gap:3px}
+.wk .cl i{flex:1;background:#dbe5d5}.wk .cl i.on{background:var(--g)}
+.wk a:hover .cl i{background:#c9d8c1}.wk a:hover .cl i.on{background:#327630}
+.wk .low{color:#a8421f}.wk .low .cl i.on{background:#d96a34}
+.wk small{display:block;font-weight:500;font-size:14.5px;color:var(--ink2)}
+@media(max-width:900px){.w2{grid-template-columns:1fr;gap:36px}.w3{grid-template-columns:1fr 1fr}.w3 .wc:first-child{grid-column:1/3}}
+@media(max-width:860px){.wh{height:520px}.wh .tx{top:26px;right:18px;max-width:none}.wg:not(.now):not(.end){display:none}.wk{grid-template-columns:1fr;gap:10px}.wk a{grid-template-columns:96px 1fr 44px;align-items:center;gap:12px}.wk .cl{height:18px;flex-direction:row}.wk small{text-align:right}.wc canvas{height:130px}}
+@media(max-width:480px){.wh .bt .wb{padding:0 18px}.w3{gap:12px}.wc>span{padding:12px}.wc b{font-size:16.5px}}
+
 
 </style>
 <header class="top">
- <div class="mark"><i>&#9670;</i><span>TOEIC HUNTER</span></div>
- <nav class="nav" id="nav" aria-label="Menu utama">
-  <a href="#beranda" data-i="🏠">BERANDA</a><a href="#conversation" data-i="💬">CONVERSATION</a><a href="#peta" data-i="🗺️">PETA</a><a href="#verb" data-i="⚡">V1·V2·V3</a><a href="#vocab" data-i="📖">VOCAB</a><a href="#grammar" data-i="✍️">GRAMMAR</a><a href="#listening" data-i="🎧">LISTENING</a><a href="#reading" data-i="📚">READING</a><a href="#speaking" data-i="🎤">SPEAKING</a><a href="#writing" data-i="📝">WRITING</a><a href="#cinema" data-i="🎬">CINEMA</a><a href="#boss" data-i="👹">BOSS</a><a href="#tryout" data-i="🏁">TRYOUT</a><a href="#profil" data-i="🛡️">PROFIL</a>
- </nav>
+ <button id="wd-menu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"></button>
+ <div class="mark"><span>TOEIC Hunter</span></div>
+ <nav class="nav" id="nav" aria-label="Menu utama"></nav>
  <div class="stats">
   <button id="au-chip" type="button" aria-label="Akun dan sinkron">MASUK</button>
   <span class="pill f" title="Streak hari berturut-turut"><svg class="i"><use href="#i-fire"/></svg><b id="st-streak">0</b></span>
@@ -657,45 +736,18 @@ header.classic h1 em{display:block;font-style:normal;background:linear-gradient(
 @media(max-width:980px){.home{grid-template-columns:1fr}.hr{grid-template-columns:1fr}}
 </style>
 <section class="view" id="v-beranda">
- <header class="classic">
-  <div class="col l"></div><div class="col r"></div>
-  <div class="hero-in">
-   <div class="hero-txt">
-    
-    <div class="eyebrow">Practice · Codex TOEIC · <span id="h-role">Des 2026 → Jun 2027</span></div>
-    <h1>TOEIC Hunter <em id="h-ala">ala Vierr</em></h1>
-    <p class="lede" id="h-blurb">Belajar sedikit tiap hari, naik rank pelan-pelan. Sesi pendek 3–5 menit, nyawa terbatas, quest harian, warga kota untuk diajak ngobrol, dan boss tiap bulan.</p>
-    <div class="rank"><span class="r" id="h-rank">E</span><div><div id="h-rankname">RANK E · PEMULA</div><div class="note" id="h-lvl">LEVEL 1</div></div></div>
-    <div class="xpline"><div class="bar"><i id="h-xpbar"></i></div><small><span id="h-xp">0 XP</span><span id="h-next">menuju level 2</span></small></div>
-    <div class="cta" style="margin-top:16px"><button class="btn" id="h-go"><svg class="i"><use href="#i-play"/></svg>Lanjutkan quest</button><a class="btn ghost" href="#conversation">Masuk kota</a><a class="btn ghost" href="#peta">Lihat peta</a><button class="btn ghost" id="h-blitz">Blitz 60 detik</button></div>
-    <p class="note" id="h-gonote" style="margin-top:8px"></p>
-   </div>
-   <div class="bha" id="bh-art" aria-hidden="true"></div>
-  </div>
- </header>
- <section class="bhf" aria-label="Fitur unggulan">
-  <div class="tx"><div class="ey">Fitur unggulan</div><h2>Belajar jadi <em>petualangan.</em></h2><p>Ngobrol dengan warga kota, baca novel bergambar, lalu uji dirimu lewat simulasi ber-timer.</p></div>
-  <div class="bhr">
-   <a class="bhk" href="#conversation"><span id="bh-t1"></span><span class="lb">Conversation</span><span class="cp"><b>Kota Lingua</b><span>Ngobrol pakai mic dengan warga kota.</span></span></a>
-   <a class="bhk" href="#reading"><span id="bh-t2"></span><span class="lb">Reading</span><span class="cp"><b>Novel Bergambar</b><span>Baca cerita, tebak kata yang hilang.</span></span></a>
-   <a class="bhk" href="#tryout"><span id="bh-t3"></span><span class="lb">Tryout</span><span class="cp"><b>Simulasi TOEIC</b><span>Soal ber-timer + laporan per Part.</span></span></a>
-  </div>
- </section>
- <div class="home">
-  <div class="hr">
-   <div style="display:grid;gap:16px;align-content:start">
-    <div class="sys"><h3><svg class="i"><use href="#i-bolt"/></svg>QUEST HARIAN<span class="note" style="margin-left:auto;letter-spacing:.06em" id="q-reset"></span></h3><div id="q-list"></div></div>
-    <div class="sys"><h3><svg class="i"><use href="#i-star"/></svg>ATRIBUT HUNTER</h3><div id="h-attr"></div></div>
-   </div>
-   <div style="display:grid;gap:16px;align-content:start">
-    <div class="orb"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6627"/><stop offset="1" stop-color="#f0d792"/></linearGradient></defs><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="9"/><circle id="orb-val" cx="100" cy="100" r="84" fill="none" stroke="url(#og)" stroke-width="9" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="527.8" stroke-dashoffset="527.8" style="transition:stroke-dashoffset 1s;filter:drop-shadow(0 0 6px #c9a254)"/></svg><div class="core"><div><b id="orb-n">0</b><span id="orb-g">/ 100 XP</span></div></div></div>
-    <div class="note" style="text-align:center;font-family:var(--ui);font-weight:700;letter-spacing:.12em" id="orb-cap">TARGET HARI INI</div>
-    <div class="panel"><div class="note" style="font-family:var(--ui);font-weight:700;letter-spacing:.14em">MENUJU TES</div><div class="count"><b id="h-days">0</b><span>hari lagi</span></div><div class="note" id="h-exam"></div></div>
-    <div class="panel"><div class="note" style="font-family:var(--ui);font-weight:700;letter-spacing:.14em;margin-bottom:8px">28 HARI TERAKHIR</div><div class="heat" id="h-heat"></div></div>
-   </div>
-  </div>
+ <div class="wh" id="wh"><canvas id="wh-c" aria-hidden="true"></canvas>
+  <div class="tx"><h1 id="w-hi"></h1><p id="w-next"></p><div class="bt"><button class="wb y" id="h-go" type="button">Lanjutkan</button><button class="wb" id="h-blitz" type="button">Blitz 60 detik</button></div></div>
+  <div id="w-gates"></div>
  </div>
- <section class="bhc" aria-label="Ajakan"><div id="bh-hills"></div><div class="in"><div class="ey">Siap mulai?</div><h2>Satu sesi pendek hari ini,<br>skor naik pelan-pelan.</h2><p>Lanjutkan quest terakhirmu atau coba Blitz 60 detik.</p><button class="btn" id="bh-go2">Lanjutkan quest</button></div></section>
+ <div class="wm">
+  <div class="w2">
+   <div><div class="whd"><h2>Hari ini</h2><span id="w-xp"></span></div><div class="wx" id="w-bar" aria-hidden="true"></div><div id="q-list"></div><p class="wn" id="q-reset"></p></div>
+   <div><div class="whd"><h2>Kebun 28 hari</h2><span id="w-days"></span></div><canvas class="wf" id="w-farm" width="140" height="80" role="img"></canvas><p class="wn">Satu petak satu hari. Makin banyak XP, makin tinggi tanamannya.</p></div>
+  </div>
+  <div><div class="whd"><h2>Lanjut dari sini</h2></div><div class="w3" id="w-cards"></div></div>
+  <div><div class="whd"><h2>Kemampuanmu</h2><span id="w-weak"></span></div><div class="wk" id="w-skill"></div></div>
+ </div>
 </section>
 
 
@@ -859,6 +911,7 @@ header.classic h1 em{display:block;font-style:normal;background:linear-gradient(
 <!-- ================= GRAMMAR ================= -->
 <section class="view" id="v-grammar">
  <div class="vh"><h1>Grammar Arena</h1><p>20 bab yang paling sering diuji di Part 5 &amp; 6. Tiap bab dibuka adegan animasi singkat (karakter dan kata-kata yang bergerak), lalu ronde game isi kalimat.</p></div>
+ <div class="sys" style="margin-bottom:14px"><h3>66 GRAMMAR SHORTS</h3><p class="note">Satu menit per bab: Raka menjelaskan bedanya dengan bahasa Indonesia, Maya mengucapkan contohnya, lalu satu soal.</p><div class="gst" id="gs-tabs" role="tablist" aria-label="Kategori"></div><div class="gsgrid" id="gs-grid"></div></div>
  <div class="grid" id="gr-grid"></div>
  <div class="sys ai-only" style="width:100%;margin-top:22px;flex-direction:column;align-items:stretch;gap:10px"><h3><svg class="i"><use href="#i-bolt"/></svg>TANYA TUTOR AI</h3><p class="note">Bingung soal grammar atau arti kalimat? Tanya di sini, jawaban dalam Bahasa Indonesia.</p><textarea id="tu-q" style="min-height:80px" placeholder="Contoh: kapan pakai 'since' dan 'for'?"></textarea><div><button class="btn sm" id="tu-go">Tanya</button></div><div class="out" id="tu-out"></div></div>
 </section>
@@ -2717,7 +2770,7 @@ P2.push(
 ['Where can I park my car?',['In the lot behind the building.','At around noon.','It\'s a new model.'],0,'Where → tempat.'],
 ['Do you know when the manager will return?',['Next Monday, I believe.','In the manager\'s office.','Yes, it\'s a good return.'],0,'When → waktu.'],
 ['Which printer is out of paper?',['The one near the window.','It was printed yesterday.','Two reams, please.'],0,'Which → pilihan.'],
-['Isn\'t the meeting scheduled for three o\'clock?',['No, it was moved to four.','Yes, I\'m a bit meeting.','In the main hall.'],0,'Pertanyaan negatif → jawab fakta.'],
+['Isn\'t the meeting scheduled for three o\'clock?',['No, it was moved to four.','Yes, I\'m in a meeting.','In the main hall.'],0,'Pertanyaan negatif → jawab fakta.'],
 ['How much does the monthly pass cost?',['Thirty dollars.','Every month.','From the ticket office.'],0,'How much → harga.'],
 ['Would you rather take the train or the bus?',['The train is faster.','Yes, I would.','At the station.'],0,'Pilihan A atau B → pilih salah satu.'],
 ['Have you finished the budget proposal?',['Almost, I need one more hour.','The budget is very high.','He proposed to her.'],0,'Have you finished → status. Jebakan: proposal/proposed.'],
@@ -3290,8 +3343,37 @@ let voices=[];
 const loadV=()=>{try{voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){}};
 if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
 function vfor(s){const f=voices.find(v=>/female|zira|samantha|aria|jenny|libby|sonia|ava|allison|susan|karen/i.test(v.name))||voices.find(v=>/en-US/i.test(v.lang))||voices[0];const m=voices.find(v=>/\bmale\b|david|guy|ryan|daniel|mark|alex|fred|george|thomas/i.test(v.name)&&v!==f)||voices.find(v=>/en-GB/i.test(v.lang)&&v!==f)||voices.find(v=>v!==f)||f;return s==='m'?m:f}
-function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}if(window.AU)AU.off()}
-function say(parts,rate=1){stopSpeak();if(!('speechSynthesis' in window)){toast('Browser ini belum mendukung suara');return Promise.resolve()}const arr=typeof parts==='string'?[{s:'w',t:parts}]:parts;return new Promise(res=>{arr.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.t),v=vfor(p.s);if(v)u.voice=v;u.lang=(v&&v.lang)||'en-US';u.rate=rate*.95;u.pitch=p.s==='m'?.85:1.05;u.onstart=()=>{if(window.AU)AU.on(p.s);if(p.on)p.on()};if(i===arr.length-1){u.onend=()=>{if(window.AU)AU.off();res()};u.onerror=()=>{if(window.AU)AU.off();res()}}speechSynthesis.speak(u)})})}
+/*VOD*/const VOD={"15lstu3":["gs1",0.22,3.016],"1w91wdv":["gs1",3.496,3.886],"hmi1vg":["gs1",7.642,5.494],"1cw5f4j":["gs1",13.397,0.874],"u9rh2d":["gs1",14.53,5.663],"187deat":["gs1",20.453,0.932],"5hkooy":["gs1",21.645,1.176],"1jeb2sd":["gs1",23.08,1.808],"1955xut":["gs1",25.148,1.959],"8yc7uu":["gs1",27.368,0.938],"1x9v02h":["gs1",28.565,5.082],"tzwmdi":["gs1",33.907,0.862],"xbj9tu":["gs1",35.029,0.996],"3czp89":["gs1",36.285,4.45],"10r20dl":["gs1",40.995,1.762],"z4llmq":["gs2",0.22,4.02],"1s487mx":["gs2",4.5,4.6],"1l3xyud":["gs2",9.36,1.048],"10bg623":["gs2",10.668,5.698],"173wds5":["gs2",16.626,1.843],"1wycsz":["gs2",18.729,1.425],"z05w0y":["gs2",20.414,3.271],"1h5g96":["gs2",23.945,1.199],"1d49hdx":["gs2",25.404,5.483],"autkny":["gs2",31.147,0.804],"1qg5wsb":["gs2",32.211,3.95],"1xjvydx":["gs2",36.421,1.611],"1nuliri":["gs3",0.22,4.38],"s078nc":["gs3",4.86,5.79],"qeob8":["gs3",10.91,1.82],"16a5ypj":["gs3",12.99,5.483],"lv9een":["gs3",18.733,2.528],"snod1e":["gs3",21.521,1.93],"1ph9y4o":["gs3",23.711,2.267],"1g9ajt2":["gs3",26.238,1.187],"52p5x":["gs3",27.685,5.808],"13wtoo0":["gs3",33.753,1.083],"gzevs2":["gs3",35.096,3.84],"1b8qf2z":["gs3",39.196,1.913],"ei5877":["gs4",0.22,4.96],"r9bcfh":["gs4",5.44,1.379],"qz48d4":["gs4",7.079,6.772],"1xc4ndn":["gs4",14.111,4.914],"7000nl":["gs4",19.284,0.856],"19ecpvv":["gs4",20.401,2.435],"h3t8h8":["gs4",23.096,1.733],"187cuzi":["gs4",25.089,3.863],"100lmj4":["gs4",29.212,0.874],"vp1mqk":["gs4",30.346,3.637],"1af5w46":["gs4",34.242,2.946],"flax3n":["gs5",0.22,3.974],"19mwq3g":["gs5",4.454,6.232],"1m7u5yb":["gs5",10.945,0.938],"1mz243x":["gs5",12.143,5.773],"1be1gv3":["gs5",18.176,2.534],"1l590bs":["gs5",20.97,1.274],"1luvbgf":["gs5",22.504,5.129],"aj2fcy":["gs5",27.893,1.309],"1x58993":["gs5",29.462,5.558],"dxr98r":["gs5",35.28,1.147],"1y91e2y":["gs5",36.686,3.387],"2w48pl":["gs5",40.334,3.3],"1v40cj5":["gs6",0.22,3.991],"54ya2q":["gs6",4.471,5.547],"u15cjw":["gs6",10.278,1.158],"1puefl9":["gs6",11.696,4.171],"i3m6l4":["gs6",16.127,2.261],"1a52lsg":["gs6",18.648,1.228],"1u9oeer":["gs6",20.135,3.201],"1kc96re":["gs6",23.597,2.458],"q2erm7":["gs6",26.315,4.699],"1qjy8pp":["gs6",31.274,1.675],"1hk3koo":["gs6",33.209,4.275],"1krayw7":["gs6",37.744,1.959],"1apofm7":["gs7",0.22,3.155],"1wrzcze":["gs7",3.635,6.841],"1nufpir":["gs7",10.736,1.17],"1q2xjtr":["gs7",12.166,7.329],"1q7jh74":["gs7",19.755,1.721],"hli56o":["gs7",21.736,1.234],"u0ez23":["gs7",23.229,2.215],"111853f":["gs7",25.704,1.326],"n2pnyj":["gs7",27.29,3.689],"5iklev":["gs7",31.24,1.164],"jxjk0p":["gs7",32.663,2.354],"15hofu5":["gs7",35.277,1.942],"32apc0":["gs8",0.22,4.897],"1nzqd5m":["gs8",5.377,3.945],"14n4p4k":["gs8",9.581,2.888],"1e0hgej":["gs8",12.729,6.94],"j0fzqz":["gs8",19.929,1.129],"9aw534":["gs8",21.318,2.157],"1edpce8":["gs8",23.734,2.662],"e1puav":["gs8",26.656,1.286],"1h2nb6y":["gs8",28.202,4.107],"x957mz":["gs8",32.569,1.396],"1hxw6pv":["gs8",34.225,2.766],"18sz5ie":["gs8",37.251,1.663],"1lnma18":["gs9",0.22,5.448],"1baw5pp":["gs9",5.928,5.709],"14lluiv":["gs9",11.897,1.593],"1jx4trh":["gs9",13.751,6.261],"jwczzd":["gs9",20.271,4.316],"ihnuns":["gs9",24.847,1.704],"cpu76l":["gs9",26.811,1.605],"1s6e9th":["gs9",28.676,2.203],"11mck4x":["gs9",31.139,5.256],"nongcu":["gs9",36.656,1.152],"k3xjcm":["gs9",38.068,4.45],"z7dde2":["gs9",42.777,2.621],"ghdyau":["gs10",0.22,4.966],"1b3p629":["gs10",5.446,4.055],"k6s94c":["gs10",9.761,1.077],"1gjregi":["gs10",11.098,3.672],"1jine8":["gs10",15.029,1.239],"dnnmy9":["gs10",16.529,1.907],"qs8mnt":["gs10",18.696,3.26],"2ciy09":["gs10",22.215,1.698],"1azdwij":["gs10",24.173,1.831],"1cknbf8":["gs10",26.265,3.979],"3nvspe":["gs10",30.504,2.29],"7d0y4c":["gs11",0.22,3.817],"15odnw3":["gs11",4.297,3.736],"pxre9c":["gs11",8.292,0.996],"9p1o2c":["gs11",9.548,0.932],"13sfm3v":["gs11",10.74,6.394],"y1df3f":["gs11",17.394,1.506],"acf2jg":["gs11",19.16,1.268],"1h64agh":["gs11",20.689,1.147],"7b3icv":["gs11",22.095,1.599],"q1x6w":["gs11",23.954,2.905],"19t45az":["gs11",27.12,2.377],"1f0i25j":["gs11",29.757,1.739],"gl30ho":["gs12",0.22,3.927],"1gzg95u":["gs12",4.407,2.203],"11qisjb":["gs12",6.87,0.978],"1t9ostg":["gs12",8.108,5.425],"c2y1h2":["gs12",13.793,1.367],"1n5dkqn":["gs12",15.42,1.739],"1aefkbb":["gs12",17.419,3.515],"1f2tjg7":["gs12",21.194,2.017],"16eosdg":["gs12",23.471,4.119],"5l7njr":["gs12",27.849,0.845],"10v5v5e":["gs12",28.954,3.428],"2vko35":["gs12",32.642,1.872],"6c50ux":["gs13",0.22,5.32],"7woxfc":["gs13",5.8,4.241],"1g8s1u7":["gs13",10.301,0.909],"aqfxmg":["gs13",11.469,5.28],"7o6w6e":["gs13",17.009,1.164],"pxo54l":["gs13",18.433,1.21],"kyaf7n":["gs13",19.903,1.878],"1t1dd0l":["gs13",22.041,1.466],"1ctbutw":["gs13",23.767,3.95],"z0cw1u":["gs13",27.977,1.065],"yrgaq2":["gs13",29.302,2.784],"fm69g9":["gs13",32.346,1.861],"188f118":["gs14",0.22,5.082],"1ikwtfz":["gs14",5.562,3.631],"191t50":["gs14",9.453,1.477],"1abai7y":["gs14",11.191,4.31],"4yk5tm":["gs14",15.761,2.099],"179vbmm":["gs14",18.119,1.588],"uy48ww":["gs14",19.967,2.882],"1cb6h47":["gs14",23.109,1.274],"1q7rpij":["gs14",24.643,2.215],"tzj9tj":["gs14",27.118,1.785],"1et83zx":["gs14",29.163,3.289],"1cevm8u":["gs14",32.712,1.721],"1jxka6n":["gs15",0.22,3.689],"1p9438b":["gs15",4.169,4.258],"13wbanq":["gs15",8.687,0.81],"1r492tn":["gs15",9.757,6.284],"eeuntc":["gs15",16.301,2.406],"49ft7o":["gs15",18.967,0.961],"3u8g10":["gs15",20.188,3.59],"ymproc":["gs15",24.038,2.186],"1jo2smp":["gs15",26.484,3.387],"1a2ac7m":["gs15",30.131,0.833],"vshmb9":["gs15",31.224,2.795],"10vmxm2":["gs15",34.279,1.681],"gl1sqx":["gs16",0.22,1.866],"1sh2qeh":["gs16",2.346,5.431],"e1rx99":["gs16",8.037,2.203],"1puo7zg":["gs16",10.5,5.849],"10kuus1":["gs16",16.608,2.081],"1hxpu9a":["gs16",18.949,1.773],"1yh7tgj":["gs16",20.983,2.087],"1rkvdh9":["gs16",23.33,2.011],"9u5jic":["gs16",25.601,3.399],"1rvl2mt":["gs16",29.26,0.833],"1ufof7p":["gs16",30.353,5.152],"7f1w1x":["gs16",35.765,3.01],"tedgbd":["gs17",0.22,4.212],"1iyz0lw":["gs17",4.692,2.023],"rahfk3":["gs17",6.975,1.147],"15ikzhu":["gs17",8.381,1.274],"89xbuw":["gs17",9.915,5.001],"18tp0ld":["gs17",15.176,1.982],"fp31lq":["gs17",17.419,1.797],"126zzt9":["gs17",19.475,1.611],"113pare":["gs17",21.346,1.448],"tdyse":["gs17",23.055,4.92],"w17dbm":["gs17",28.234,2.801],"64ibhj":["gs17",31.295,1.385],"f30k0r":["gs18",0.22,4.037],"15n0b3g":["gs18",4.517,4.357],"wnd8pt":["gs18",9.134,1.065],"1lr6ibo":["gs18",10.459,4.374],"1glb1r5":["gs18",15.093,2.296],"1w7wces":["gs18",17.649,1.367],"3jqpgs":["gs18",19.276,1.924],"5pt96h":["gs18",21.461,1.216],"mcugzk":["gs18",22.937,4.008],"al8jxd":["gs18",27.205,0.967],"140becw":["gs18",28.432,3.19],"1b0ed0y":["gs18",31.881,2.18],"ozul80":["gs19",0.22,3.381],"1qclfc0":["gs19",3.861,3.027],"9jlqpt":["gs19",7.149,1.419],"1a13efc":["gs19",8.828,4.037],"1b7hc83":["gs19",13.125,4.444],"9ow4zo":["gs19",17.829,1.419],"jr2hk4":["gs19",19.508,2.551],"qyp2vx":["gs19",22.32,1.222],"1cso19s":["gs19",23.802,4.891],"s6wa86":["gs19",28.952,0.67],"g0rxrf":["gs19",29.883,2.987],"1oisjk":["gs19",33.13,2.784],"15eomcz":["gs20",0.22,2.29],"15dz8y4":["gs20",2.77,4.368],"l8z3o1":["gs20",7.398,1.019],"11qn21l":["gs20",8.677,5.599],"1c40895":["gs20",14.536,1.599],"10kw85z":["gs20",16.395,1.686],"vrrmao":["gs20",18.342,1.228],"i734a":["gs20",19.829,1.524],"1mo2bdn":["gs20",21.613,2.702],"1i9y64i":["gs20",24.575,0.763],"fe4wbx":["gs20",25.599,2.302],"skb78l":["gs20",28.16,2.128],"rbsyuu":["gs0",0.22,2.104],"1s4zf5":["gs0",2.584,1.611],"c3l2d1":["gs0",4.455,1.495],"13mzc8v":["gs0",6.21,0.856],"oy1f0v":["gs0",7.326,0.868],"fer4op":["gs0",8.454,1.054],"u490ea":["gs0",9.768,2.487],"1x4pjni":["gs0",12.515,1.773],"kalo6g":["gs0",14.549,3.753],"kfqak":["ep1",0.22,3.974],"c6nphw":["ep1",4.454,4.786],"1uv5jt7":["ep1",9.5,3.846],"x19kvm":["ep1",13.606,4.496],"15njhko":["ep1",18.361,2.499],"1241gpo":["ep1",21.121,4.798],"1jm2vrd":["ep1",26.178,2.244],"z46x2k":["ep2",0.22,4.391],"1vg03fw":["ep2",4.871,2.197],"lzq57p":["ep2",7.329,5.198],"1rs09zt":["ep2",12.787,4.647],"10ntqmd":["ep2",17.694,3.718],"1ec2nej":["ep2",21.672,4.339],"1hyt12l":["ep2",26.271,4.119],"ye1oxt":["ep3",0.22,4.566],"1hi6h":["ep3",5.046,4.409],"16sokli":["ep3",9.715,2.969],"ph58c7":["ep3",12.944,5.117],"a0hkhc":["ep3",18.321,3.126],"1j27scw":["ep3",21.707,6.168],"xt407m":["ep3",28.135,2.702],"qdkpcg":["ep4",0.22,5.866],"vyg90t":["ep4",6.346,3.341],"1qauokx":["ep4",9.947,5.721],"m7ndfq":["ep4",15.928,3.886],"xi3mf7":["ep4",20.074,5.146],"kb6zib":["ep4",25.48,2.104],"51ytgs":["ep4",27.844,5.448],"5yvv3g":["ep5",0.22,2.963],"15nmsih":["ep5",3.443,5.14],"19kz7i7":["ep5",8.844,5.965],"1vuxy5c":["ep5",15.068,4.264],"1krgwk7":["ep5",19.592,5.994],"1w6m9dy":["ep5",25.846,6.127],"1786g1g":["ep5",32.233,1.785],"1rdme5r":["ep6",0.22,3.921],"yuluri":["ep6",4.401,3.712],"hj23pz":["ep6",8.374,3.498],"1d9zpx5":["ep6",12.131,4.763],"ma4fvf":["ep6",17.154,3.219],"1usxj3j":["ep6",20.633,4.322],"11br4gj":["ep6",25.215,2.348],"17p17kf":["ep7",0.22,3.915],"1sb7dwz":["ep7",4.395,4.664],"1b8122p":["ep7",9.32,3.469],"seyn3y":["ep7",13.048,1.89],"14l6jt5":["ep7",15.198,4.92],"17neiv4":["ep7",20.378,3.335],"1it3bk4":["ep7",23.972,5.396],"1nhm7x1":["ep8",0.22,4.084],"z3vm2w":["ep8",4.564,1.048],"1pb2ltv":["ep8",5.872,4.078],"1xte6te":["ep8",10.21,4.02],"iz9skh":["ep8",14.49,2.842],"nrr3f3":["ep8",17.591,3.26],"1s0s3ew":["ep8",21.111,2.557],"t2ajoy":["ep9",0.22,2.72],"wcxk0i":["ep9",3.2,2.54],"1d3g37e":["ep9",5.999,4.368],"sp9q8o":["ep9",10.628,2.609],"1fxikru":["ep9",13.497,4.003],"qj2dzr":["ep9",17.759,2.528],"rp59xs":["ep9",20.548,3.004],"ccvbjc":["ep10",0.22,5.198],"1gvrebx":["ep10",5.678,1.199],"1oe1gsq":["ep10",7.137,5.552],"kmxczm":["ep10",12.95,2.267],"1tem3x3":["ep10",15.476,3.405],"12qp16g":["ep10",19.141,3.451],"49id1r":["ep10",22.852,3.95],"1bgu94r":["ep11",0.22,5.419],"iodw7w":["ep11",5.899,5.5],"1el37tx":["ep11",11.659,1.448],"12o32or":["ep11",13.368,2.621],"5n0oza":["ep11",16.248,4.322],"11y0zg8":["ep11",20.83,4.827],"1urblru":["ep11",25.917,3.811],"13bt4v8":["ep12",0.22,4.043],"16vfqzq":["ep12",4.523,1.692],"lujxrs":["ep12",6.475,3.585],"1aqyg5q":["ep12",10.32,3.608],"d2uq9p":["ep12",14.188,3.66],"uh78vs":["ep12",18.108,2.714],"1yr06ax":["ep12",21.082,3.898],"habqqw":["ls1",0.22,1.919],"g5zp7s":["ls1",2.399,1.756],"1rzx0nf":["ls1",4.415,1.843],"1cdux0a":["ls1",6.518,2.203],"15bgsmn":["ls1",8.981,2.249],"el9y16":["ls1",11.49,2.157],"7vqo77":["ls1",13.907,1.64],"m84k5o":["ls1",15.807,1.959],"1ryyrfk":["ls1",18.026,2.348],"1qu5y1d":["ls1",20.634,2.348],"1ctlepy":["ls1",23.242,2.168],"1mphjv9":["ls1",25.67,2.377],"re5oyc":["ls1",28.307,2.07],"5ks1u2":["ls1",30.637,2.064],"1ee38jq":["ls1",32.96,1.907],"17e59e8":["ls1",35.127,1.53],"6pgfjz":["ls1",36.917,1.779],"gfyx96":["ls1",38.956,1.547],"holl0h":["ls1",40.763,1.744],"1u53o6s":["ls1",42.768,1.884],"h33psw":["ls1",44.911,1.89],"aoxcdu":["ls1",47.061,1.942],"1a35eoi":["ls1",49.263,2.139],"17jvxrz":["ls1",51.662,1.959],"ms32tl":["ls1",53.881,2.412],"n6xp5x":["ls1",56.553,2.087],"1acm0gk":["ls1",58.9,2.441],"m6emto":["ls1",61.601,1.849],"6u3b89":["ls1",63.71,2.464],"rvc2gy":["ls1",66.434,1.797],"vtq7f":["ls1",68.491,2.29],"1kzinrj":["ls1",71.041,2.215],"1vaa8ux":["ls1",73.515,2.151],"2t0p45":["ls1",75.926,2.011],"192vl05":["ls1",78.197,1.419],"189jtsn":["ls1",79.877,1.744],"142o7ji":["ls1",81.881,1.994],"1tuuel3":["ls1",84.135,2.0],"v8x8kq":["ls1",86.395,1.663],"gvjn2t":["ls1",88.318,1.332],"1ghwl0z":["ls1",89.91,1.779],"17jghg8":["ls1",91.95,1.75],"18x4xr7":["ls1",93.96,1.623],"10yc7tp":["ls1",95.842,2.284],"1eahqdp":["ls1",98.387,1.977],"kjp6re":["ls1",100.623,2.087],"6n4rri":["ls1",102.97,1.814],"17pc2sn":["ls1",105.044,1.971],"12rhxth":["ls1",107.275,2.377],"1j1n1f5":["ls1",109.912,1.924],"1ck1ycs":["ls1",112.096,2.07],"1bva3fm":["ls1",114.426,2.313],"4z41wj":["ls1",116.999,2.284],"1plrsz2":["ls1",119.543,2.116],"11lxh9m":["ls1",121.919,2.209],"9qt1vs":["ls1",124.388,2.035],"12u6qm":["ls1",126.683,1.681],"14nzymo":["ls1",128.623,2.075],"1ay3trw":["ls1",130.959,2.18],"z3tray":["ls1",133.398,1.971],"omjprt":["ls1",135.629,1.872],"jvrqb0":["ls1",137.761,2.07],"mnj77m":["ls1",140.091,1.582],"1wgds9g":["ls1",141.933,1.901],"10p34ix":["ls1",144.094,0.909],"12ypwgk":["ls2a",0.22,1.501],"cmc9mf":["ls2a",1.981,1.623],"4ldxl2":["ls2a",3.863,1.234],"8nxrfu":["ls2a",5.357,1.483],"ow4wts":["ls2a",7.1,1.309],"n5m8j":["ls2a",8.669,1.553],"cv5896":["ls2a",10.482,1.692],"jahxo1":["ls2a",12.434,1.564],"f713uz":["ls2a",14.258,1.593],"j5dhod":["ls2a",16.112,0.955],"1aaghws":["ls2a",17.327,1.477],"nekk87":["ls2a",19.064,1.17],"b4tldt":["ls2a",20.494,1.431],"fo5uxe":["ls2a",22.185,1.652],"118nnss":["ls2a",24.096,1.332],"1jrbume":["ls2a",25.688,1.355],"1dlb816":["ls2a",27.304,1.03],"1tf5k3s":["ls2a",28.594,1.402],"de6y1y":["ls2a",30.256,1.646],"1xhlh8f":["ls2a",32.162,1.065],"172amuh":["ls2a",33.487,1.176],"5xmzxi":["ls2a",34.923,1.437],"zo9383":["ls2a",36.619,1.495],"16204u1":["ls2a",38.374,1.03],"kmrz50":["ls2a",39.665,1.268],"9z4es1":["ls2a",41.193,1.657],"15efqyt":["ls2a",43.11,2.795],"1jyr8q3":["ls2a",46.165,1.553],"1lfuhea":["ls2a",47.978,1.518],"j81cwo":["ls2a",49.756,1.297],"1bufem4":["ls2a",51.314,1.582],"75eqc9":["ls2a",53.155,1.251],"5m5v96":["ls2a",54.666,1.53],"8ex80":["ls2a",56.456,1.988],"e5nro4":["ls2a",58.704,1.222],"1cs06bv":["ls2a",60.186,1.512],"1614p7j":["ls2a",61.958,1.309],"1g1a9we":["ls2a",63.527,1.669],"1a2dsfh":["ls2a",65.456,1.385],"1eiklcn":["ls2a",67.101,1.472],"1jbnbwr":["ls2a",68.832,1.942],"1bedmlw":["ls2a",71.034,1.681],"dk6h5t":["ls2a",72.975,1.286],"98hmnt":["ls2a",74.521,1.17],"2s4xlr":["ls2a",75.95,1.135],"eh0rfz":["ls2a",77.345,1.692],"sloein":["ls2a",79.297,1.054],"1d5erdg":["ls2a",80.611,0.781],"kz34ri":["ls2a",81.652,1.686],"8tqt1v":["ls2a",83.598,1.338],"1i7jllk":["ls2a",85.196,1.373],"wc9gv":["ls2a",86.829,1.506],"1tid80m":["ls2a",88.595,1.57],"cwkq8t":["ls2a",90.426,2.029],"a11une":["ls2a",92.714,1.35],"1qc755i":["ls2a",94.324,1.617],"9lofsv":["ls2a",96.201,1.379],"p46lxw":["ls2a",97.839,1.373],"1r7njj7":["ls2a",99.472,1.129],"7ai0lu":["ls2a",100.861,1.623],"kqus0x":["ls2a",102.744,1.872],"9srjeb":["ls2a",104.876,1.326],"120wubp":["ls2a",106.462,1.141],"1il5ulh":["ls2a",107.863,1.332],"1mgbvru":["ls2a",109.455,1.721],"v5as5u":["ls2a",111.437,1.425],"1eebyj1":["ls2a",113.122,1.344],"tp4kcm":["ls2a",114.726,1.216],"e0irtd":["ls2a",116.202,1.402],"10x0aip":["ls2a",117.864,1.303],"5dx69b":["ls2a",119.427,1.147],"scgyuf":["ls2a",120.833,1.292],"fg4chj":["ls2a",122.385,1.205],"eis7y7":["ls2a",123.849,0.839],"7z51o1":["ls2a",124.948,1.193],"1gz35fg":["ls2a",126.401,1.419],"1427ymo":["ls2a",128.08,1.739],"1oyt30v":["ls2a",130.079,1.744],"144ym9m":["ls2a",132.083,0.99],"kou6vt":["ls2a",133.333,1.019],"iu69i0":["ls2a",134.612,1.425],"bv488u":["ls2a",136.297,1.541],"17lne98":["ls2a",138.098,1.059],"11zd19p":["ls2a",139.418,1.419],"3019zz":["ls2a",141.097,1.524],"1npj8do":["ls2a",142.881,1.686],"711jcf":["ls2a",144.827,2.058],"1m542n2":["ls2a",147.145,1.396],"1oawmw8":["ls2b",0.22,1.495],"8laocx":["ls2b",1.975,1.524],"76rlcr":["ls2b",3.759,1.205],"iz4tfu":["ls2b",5.223,1.164],"1vvyciy":["ls2b",6.647,1.263],"18fcwbd":["ls2b",8.17,1.199],"scz12u":["ls2b",9.628,1.419],"orgbnc":["ls2b",11.308,1.321],"210ypu":["ls2b",12.888,1.872],"1jt3bda":["ls2b",15.02,1.199],"18fgkuf":["ls2b",16.479,1.472],"hnon83":["ls2b",18.211,1.564],"an3cse":["ls2b",20.035,1.611],"1p93l1r":["ls2b",21.906,1.216],"17gqq6j":["ls2b",23.382,1.245],"kizoon":["ls2b",24.887,1.117],"271etp":["ls2b",26.265,1.895],"1ddf2h4":["ls2b",28.42,1.222],"t5b58w":["ls2b",29.902,1.338],"1g5zdni":["ls2b",31.5,1.866],"1y82rql":["ls2b",33.626,1.593],"9d4me5":["ls2b",35.48,1.506],"1c1cbed":["ls2b",37.246,1.704],"1qq9jc7":["ls2b",39.21,1.373],"1bpo3el":["ls2b",40.843,1.605],"1ac5yce":["ls2b",42.708,1.489],"1cmqpw7":["ls2b",44.457,1.309],"jtcpr4":["ls2b",46.026,1.768],"1awz2tu":["ls2b",48.054,1.524],"15t7e8x":["ls2b",49.837,1.35],"1xjjxpl":["ls2b",51.447,1.205],"nq8t2t":["ls2b",52.912,1.89],"7ix3nq":["ls2b",55.061,1.199],"1byj82r":["ls2b",56.52,0.874],"sc7n24":["ls2b",57.654,1.64],"18ecf9j":["ls2b",59.553,2.0],"1gjay5x":["ls2b",61.813,1.396],"g56al9":["ls2b",63.469,1.112],"kpglpz":["ls2b",64.841,1.57],"h5yvxs":["ls2b",66.671,1.564],"vj3xsp":["ls2b",68.496,1.831],"lazze4":["ls2b",70.587,1.71],"dq0qys":["ls2b",72.557,1.17],"10oxlf7":["ls2b",73.986,2.0],"161bsq5":["ls2b",76.246,1.193],"k8wjr6":["ls2b",77.699,1.112],"1eihm0a":["ls2b",79.071,1.286],"139fuz9":["ls2b",80.617,1.71],"1fxtx48":["ls2b",82.586,1.611],"v8c33i":["ls2b",84.457,1.454],"i4i2ea":["ls2b",86.171,1.727],"whlxzs":["ls2b",88.158,1.553],"1519nt6":["ls2b",89.971,1.472],"mmo6e4":["ls2b",91.703,1.593],"ff25sc":["ls2b",93.556,1.582],"1jip6kk":["ls2b",95.398,1.617],"1vag033":["ls2b",97.275,1.564],"gbriem":["ls2b",99.099,1.147],"1k4l79w":["ls2b",100.506,1.332],"19539ze":["ls2b",102.098,1.982],"1x3j1pb":["ls2b",104.34,1.89],"1bc2yll":["ls2b",106.49,1.425],"vj03vm":["ls2b",108.175,1.059],"1n4i3qg":["ls2b",109.494,1.21],"1nlcph2":["ls2b",110.965,1.326],"b1k63f":["ls2b",112.551,1.419],"49e12q":["ls2b",114.23,1.652],"cg5zgd":["ls2b",116.142,1.768],"19r9s28":["ls2b",118.17,2.389],"uzzf72":["ls2b",120.818,1.495],"14e6k02":["ls2b",122.573,1.512],"mzpoi2":["ls2b",124.345,1.338],"osvsfq":["ls2b",125.943,1.414],"vzyfni":["ls2b",127.617,1.292],"1neecqk":["ls2b",129.168,1.385],"79bhv4":["ls2b",130.813,1.39],"1b620yk":["ls2b",132.463,1.582],"b6grew":["ls2b",134.305,1.454],"t6fpnr":["ls2b",136.019,1.234],"1bhckzc":["ls2b",137.513,1.884],"1dovnvg":["ls2b",139.657,1.408],"nyi0zv":["ls2b",141.324,2.07],"1t6hta9":["ls2b",143.654,1.245],"1tgnqbl":["ls2b",145.159,1.657],"1ig5qw4":["ls2b",147.076,1.367],"rwlnno":["ls2b",148.703,1.355],"1lxf80j":["ls2b",150.319,1.106],"i9nzaz":["ls3",0.22,3.979],"11r2n5r":["ls3",4.459,4.717],"jbkpf7":["ls3",9.436,6.04],"f8mxxo":["ls3",15.736,2.348],"1lr775f":["ls3",18.344,4.78],"1p9bqdp":["ls3",23.384,3.126],"1ehsbe6":["ls3",26.77,1.762],"1x4kv5q":["ls3",28.792,7.207],"1ivcs5v":["ls3",36.259,4.96],"6p7eso":["ls3",41.48,4.571],"zy0pob":["ls3",46.311,2.546],"poef9b":["ls3",49.116,4.113],"1a8fffq":["ls3",53.489,3.689],"kys4ms":["ls3",57.438,2.209],"13rqivw":["ls3",59.907,5.326],"2qsdyj":["ls3",65.493,5.018],"50ksy6":["ls3",70.772,5.117],"1fw78ex":["ls3",76.149,5.164],"8vhpiz":["ls3",81.572,3.788],"qucm1e":["ls3",85.62,4.711],"bqgmij":["ls3",90.591,3.306],"1ak2mp0":["ls3",94.157,4.699],"zv8vkm":["ls3",99.116,5.314],"1eo60vd":["ls3",104.69,5.239],"ocg17b":["ls3",110.189,5.732],"uacc0o":["ls3",116.182,4.734],"6dz8o9":["ls3",121.176,3.579],"11yk4xr":["ls3",125.015,4.734],"1cu3n6o":["ls3",130.008,6.354],"1ri2lwl":["ls3",136.622,5.326],"1ewl4jd":["ls3",142.208,1.802],"14m9qf8":["ls3",144.271,4.804],"1cxyd8g":["ls4",0.22,15.346],"1rle9ex":["ls4",15.825,18.103],"aob1ky":["ls4",34.188,21.696],"vs9um4":["ls4",56.144,16.007],"1oey21f":["ls4",72.412,18.44],"w9dj0o":["ls4",91.111,18.718],"1mf21ax":["ls4",110.089,19.27],"1t1fgd0":["gs21",0.22,2.249],"e9ftag":["gs21",2.729,5.698],"1fvrjkn":["gs21",8.687,1.756],"13k5fb":["gs21",10.703,4.931],"1xi871f":["gs21",15.894,5.465],"p64qoh":["gs21",21.62,1.657],"ookyk5":["gs21",23.537,1.506],"18aanj":["gs21",25.303,1.437],"eoamtv":["gs21",27.0,3.84],"1dclgcd":["gs21",31.1,1.35],"1647hmf":["gs21",32.71,5.024],"bxzuai":["gs21",37.994,2.673],"ass8r5":["gs22",0.22,2.865],"17mopvo":["gs22",3.345,3.701],"1ihdqo8":["gs22",7.305,2.006],"c12z7h":["gs22",9.571,5.158],"cfhj1q":["gs22",14.989,1.849],"mn8guv":["gs22",17.098,1.617],"ar5bar":["gs22",18.974,1.959],"16nxyav":["gs22",21.194,1.855],"hutppt":["gs22",23.308,3.486],"11i7rql":["gs22",27.054,1.483],"1573m6k":["gs22",28.797,2.667],"1fwhzvq":["gs22",31.725,2.4],"la9oo3":["gs23",0.22,4.217],"wm0ntk":["gs23",4.697,4.171],"15uwy4y":["gs23",9.128,1.559],"1r884qe":["gs23",10.947,2.406],"ioq856":["gs23",13.613,2.406],"wh97y0":["gs23",16.279,1.901],"1dipfkx":["gs23",18.44,1.547],"1xqfyyy":["gs23",20.247,1.576],"3ag2d9":["gs23",22.083,3.393],"11ae2s2":["gs23",25.736,2.511],"1iftjp9":["gs23",28.507,3.114],"zbh3jy":["gs24",0.22,3.567],"17gsj58":["gs24",4.047,4.374],"z43nz8":["gs24",8.681,2.302],"19zgn08":["gs24",11.243,3.033],"vrx4x5":["gs24",14.536,2.215],"1s6h4e":["gs24",17.011,2.505],"1fa8q78":["gs24",19.775,1.924],"1dffkmc":["gs24",21.96,2.255],"14zh99t":["gs24",24.475,4.571],"1gmxl7p":["gs24",29.306,2.017],"181diq":["gs24",31.584,3.161],"1qvn6vn":["gs24",35.005,3.399],"bwrqft":["gs25",0.22,4.328],"1bv1eb4":["gs25",4.808,2.621],"i71dfs":["gs25",7.689,1.355],"12vog8p":["gs25",9.304,2.435],"cl4d8w":["gs25",11.999,2.627],"211hjx":["gs25",14.886,1.843],"m16iax":["gs25",16.989,1.808],"s8c9xg":["gs25",19.057,1.652],"1rss9kl":["gs25",20.969,1.611],"1lozfy":["gs25",22.84,3.73],"11e5905":["gs25",26.829,2.093],"154wwey":["gs26",0.22,3.358],"10kh2vt":["gs26",3.838,3.37],"rtjvfb":["gs26",7.468,1.193],"1w6f49":["gs26",8.921,4.63],"x7vvcd":["gs26",13.81,1.443],"ytap7j":["gs26",15.513,1.576],"10q349h":["gs26",17.349,3.277],"2bna13":["gs26",20.886,1.367],"1qdiujh":["gs26",22.513,2.383],"b8nv4a":["gs26",25.156,3.898],"zdmn5u":["gs26",29.314,2.354],"1so3oao":["gs27",0.22,2.58],"9sb5ro":["gs27",3.06,3.614],"et1kxc":["gs27",6.934,1.321],"suxaa1":["gs27",8.515,2.615],"zocx9m":["gs27",11.39,1.965],"1rzc8x6":["gs27",13.615,1.39],"zxfobq":["gs27",15.265,1.367],"bujy1n":["gs27",16.892,1.419],"1te8vf2":["gs27",18.571,3.399],"13vzrpv":["gs27",22.23,1.727],"11s4wwb":["gs27",24.217,3.683],"jrvkd7":["gs27",28.16,2.621],"1doyyew":["gs28",0.22,2.255],"5oj2n1":["gs28",2.735,4.484],"3vgc6v":["gs28",7.48,1.361],"hlfgnx":["gs28",9.101,6.063],"1n7ehk6":["gs28",15.424,1.309],"za2p0b":["gs28",16.993,1.802],"1g74c8s":["gs28",19.056,1.03],"au44s1":["gs28",20.346,1.524],"1jczyll":["gs28",22.13,1.686],"g6p80j":["gs28",24.076,1.117],"15wbgb6":["gs28",25.454,3.759],"sr7joi":["gs28",29.472,2.923],"1u0mtee":["gs29",0.22,3.503],"c5plm":["gs29",3.983,6.267],"bv0afy":["gs29",10.51,1.385],"1hyxou7":["gs29",12.154,2.778],"1fhxdg9":["gs29",15.192,1.89],"1rtx5tp":["gs29",17.341,1.385],"xi12gh":["gs29",18.986,1.686],"z4gfpk":["gs29",20.932,1.599],"1b2383p":["gs29",22.792,2.633],"coxe34":["gs29",25.684,1.512],"sxf9l2":["gs29",27.456,3.474],"1im0ot9":["gs29",31.191,2.598],"1c64kyk":["gs30",0.22,2.319],"a9kgbf":["gs30",2.799,2.865],"17gx7yk":["gs30",5.924,1.059],"1k279kg":["gs30",7.243,2.737],"11j7e49":["gs30",10.24,2.04],"1lksure":["gs30",12.541,0.949],"1bixvop":["gs30",13.75,3.149],"smq83w":["gs30",17.159,1.64],"1qt68ac":["gs30",19.059,1.292],"gn3b9d":["gs30",20.611,0.949],"tzq2ab":["gs30",21.82,2.087],"thv1ap":["gs30",24.167,2.232],"104637y":["gs31",0.22,3.776],"55poug":["gs31",4.256,4.357],"1hylsph":["gs31",8.873,1.251],"17asd4o":["gs31",10.384,1.982],"1578ia5":["gs31",12.626,3.027],"m68357":["gs31",15.913,2.325],"1z0qs2x":["gs31",18.498,1.623],"i4skvw":["gs31",20.381,1.936],"f45ntx":["gs31",22.577,1.93],"1nypyv":["gs31",24.767,1.431],"3jxrtl":["gs31",26.458,4.159],"mifm1m":["gs31",30.877,2.058],"1v0n5no":["gs32",0.22,2.65],"1b7eslv":["gs32",3.13,4.183],"ewzx9q":["gs32",7.572,1.385],"dva2df":["gs32",9.217,4.113],"1mpzz54":["gs32",13.59,1.315],"lrhgjt":["gs32",15.165,1.257],"jctb3o":["gs32",16.681,0.926],"tmac7u":["gs32",17.867,1.663],"y6zo7":["gs32",19.79,2.337],"yq16s5":["gs32",22.387,1.547],"9hk9rs":["gs32",24.194,2.493],"1ijy9g9":["gs32",26.947,2.116],"ygfdoe":["gs33",0.22,3.921],"rqs50b":["gs33",4.401,3.956],"t93jo3":["gs33",8.617,1.681],"kjelvf":["gs33",10.558,2.934],"1azuzfl":["gs33",13.752,3.213],"17ykzmb":["gs33",17.225,1.762],"kwa41p":["gs33",19.247,2.209],"1ajuuiu":["gs33",21.716,1.855],"e4pr7j":["gs33",23.831,2.11],"4eyh9p":["gs33",26.201,1.077],"lmbpww":["gs33",27.538,3.172],"1oyvct1":["gs33",30.97,2.354],"m3jjhd":["gs34",0.22,5.106],"12qdc7f":["gs34",5.585,3.532],"dd2xhb":["gs34",9.378,1.355],"2bbrgu":["gs34",10.993,3.991],"1akyd1n":["gs34",15.244,3.416],"1cgq5gt":["gs34",18.92,1.158],"6u55be":["gs34",20.339,2.128],"1f9owl9":["gs34",22.726,1.977],"aq1gm":["gs34",24.963,1.773],"1m4mbsx":["gs34",26.996,1.152],"4qk0a7":["gs34",28.408,2.754],"ku6q0e":["gs34",31.423,1.593],"1f1y10q":["gs35",0.22,2.847],"9oxtg9":["gs35",3.327,3.846],"1wciviz":["gs35",7.433,1.326],"e17asv":["gs35",9.02,2.958],"3kmar2":["gs35",12.237,1.054],"1cfunw0":["gs35",13.551,1.623],"1dv2z9p":["gs35",15.433,1.739],"uqczgw":["gs35",17.432,1.268],"1xkj526":["gs35",18.96,2.203],"1u03aas":["gs35",21.423,1.094],"1tkdb9f":["gs35",22.778,4.014],"qj4gdr":["gs35",27.052,2.557],"c35l5n":["gs36",0.22,2.36],"1y1kews":["gs36",2.84,2.604],"51g1mi":["gs36",5.703,1.489],"ltquzt":["gs36",7.452,4.177],"58uhh6":["gs36",11.889,1.193],"caslse":["gs36",13.342,1.286],"1xii5c5":["gs36",14.888,1.681],"1avbkpo":["gs36",16.828,2.006],"s3pft":["gs36",19.094,2.273],"hri06z":["gs36",21.626,1.158],"cs6dlp":["gs36",23.045,4.6],"1eoz7r1":["gs36",27.905,2.673],"1ng2h95":["gs37",0.22,2.186],"zb73yn":["gs37",2.666,4.316],"xsdtxj":["gs37",7.242,1.953],"17b2hht":["gs37",9.455,3.724],"58lgfj":["gs37",13.439,1.89],"ran6o7":["gs37",15.588,1.559],"goe8tc":["gs37",17.407,1.257],"qq8x0k":["gs37",18.924,1.675],"1imdl1s":["gs37",20.859,1.21],"8giu5g":["gs37",22.329,2.789],"1j6mja2":["gs37",25.378,1.71],"t8tzkn":["gs38",0.22,2.72],"wnfd8c":["gs38",3.2,2.946],"16ey7ub":["gs38",6.406,1.338],"7riioh":["gs38",8.004,1.292],"1mvzar5":["gs38",9.555,0.996],"1idqe4r":["gs38",10.811,1.559],"chlpah":["gs38",12.63,1.094],"1o390ax":["gs38",13.984,1.414],"jwkdkd":["gs38",15.657,1.75],"1k4auh5":["gs38",17.667,3.643],"1suwsqj":["gs38",21.57,2.273],"jpdywx":["gs39",0.22,3.677],"sq0c5w":["gs39",4.157,3.225],"pk5156":["gs39",7.642,1.222],"ypf8tp":["gs39",9.124,3.201],"15xwn6w":["gs39",12.586,1.57],"18ko1xj":["gs39",14.416,1.541],"c9sg0y":["gs39",16.217,3.254],"ypdv3o":["gs39",19.731,1.21],"x9bqve":["gs39",21.201,1.564],"p9j8zu":["gs39",23.025,1.396],"139homu":["gs39",24.682,1.831],"1enonoo":["gs39",26.773,2.679],"1j19wf0":["gs40",0.22,2.534],"1s3hqzy":["gs40",3.014,2.905],"8oto0":["gs40",6.179,0.996],"1qofzl5":["gs40",7.435,3.828],"1qpubv1":["gs40",11.523,1.35],"1ui6t32":["gs40",13.133,1.547],"19rigqo":["gs40",14.94,1.332],"1v05f5b":["gs40",16.532,1.35],"1eeopax":["gs40",18.142,1.57],"1khwxt1":["gs40",19.972,1.199],"1039tgg":["gs40",21.431,2.215],"1f8gjrl":["gs40",23.905,1.506],"1luqk13":["gs41",0.22,3.422],"1jb67l6":["gs41",3.902,3.062],"qkyvyd":["gs41",7.224,1.495],"ha6o9f":["gs41",8.979,1.878],"tnbug5":["gs41",11.117,0.914],"1gpmlqf":["gs41",12.291,1.907],"evcaiu":["gs41",14.458,1.437],"1g72o7":["gs41",16.155,2.197],"18owkuc":["gs41",18.612,1.64],"1w7lz8m":["gs41",20.512,2.981],"xfeuon":["gs41",23.753,1.965],"a9rppq":["gs42",0.22,3.283],"1gld3n3":["gs42",3.763,2.429],"1g61o6a":["gs42",6.452,1.355],"h0j0gz":["gs42",8.068,2.064],"1a161hm":["gs42",10.391,1.524],"id46z4":["gs42",12.175,1.454],"1ht1nf9":["gs42",13.889,1.959],"1f1h2uf":["gs42",16.108,1.03],"11gfx9f":["gs42",17.399,1.617],"1rz2cpl":["gs42",19.275,1.112],"1qwr7j8":["gs42",20.647,1.936],"m3rplj":["gs42",22.843,2.569],"1kiwfgy":["gs43",0.22,2.975],"1fpg2ez":["gs43",3.455,4.554],"1wslz56":["gs43",8.269,0.897],"fpw9rn":["gs43",9.426,2.853],"1303vg8":["gs43",12.539,1.274],"1igpovq":["gs43",14.073,1.245],"9niezi":["gs43",15.578,1.257],"1xhlvmb":["gs43",17.095,1.518],"15e71a6":["gs43",18.873,3.527],"1fmrvjc":["gs43",22.66,1.321],"1gz8xk9":["gs43",24.24,2.47],"157iuqw":["gs43",26.97,1.843],"1m4ri6t":["gs44",0.22,1.623],"1vmx28m":["gs44",2.102,2.435],"xqu8k9":["gs44",4.798,1.402],"3vmgih":["gs44",6.46,2.696],"dr250v":["gs44",9.416,1.599],"1arcfjt":["gs44",11.275,1.216],"1iipow2":["gs44",12.751,1.808],"dp9tup":["gs44",14.82,1.582],"1y3afw5":["gs44",16.662,2.186],"5jre7c":["gs44",19.107,1.234],"17cgs0x":["gs44",20.601,1.762],"pbqhz2":["gs44",22.622,3.561],"l1zi9h":["gs45",0.22,3.155],"7dqbfe":["gs45",3.635,2.551],"1tolmkx":["gs45",6.446,1.489],"i2gb16":["gs45",8.195,2.946],"bq3ol6":["gs45",11.401,1.512],"ex5yvc":["gs45",13.174,1.512],"q087l0":["gs45",14.946,1.71],"ob01u5":["gs45",16.915,1.739],"1y03sc2":["gs45",18.914,1.443],"ckdulg":["gs45",20.616,1.135],"1d1r4w3":["gs45",22.011,2.482],"df17l6":["gs45",24.753,2.226],"9a07bz":["gs46",0.22,2.83],"1nvexeg":["gs46",3.31,2.47],"9ul8kq":["gs46",6.04,1.292],"x0cev4":["gs46",7.592,1.773],"bou1bi":["gs46",9.625,1.53],"s31un6":["gs46",11.415,2.197],"12se1gw":["gs46",13.872,2.017],"1iuamsh":["gs46",16.149,2.191],"1e7zyrc":["gs46",18.6,1.611],"181hdq7":["gs46",20.471,1.698],"kyhugp":["gs46",22.429,2.441],"4iaj6s":["gs46",25.13,2.006],"10pjzz4":["gs47",0.22,1.837],"1vwp197":["gs47",2.317,3.863],"3gvmck":["gs47",6.44,2.157],"1w0n5gp":["gs47",8.857,3.544],"shbzq3":["gs47",12.661,0.967],"12ygm5d":["gs47",13.888,1.373],"66lvi1":["gs47",15.52,1.506],"1ei7fxh":["gs47",17.287,1.744],"yvy66x":["gs47",19.291,2.516],"cw32y":["gs47",22.068,1.588],"bazif9":["gs47",23.915,2.505],"ixz4sr":["gs47",26.68,2.575],"5iy2uy":["gs48",0.22,3.062],"okh7yv":["gs48",3.542,3.654],"ts6t0p":["gs48",7.456,1.39],"1mluv2l":["gs48",9.107,3.184],"1lnbjyz":["gs48",12.551,1.071],"1634xgw":["gs48",13.882,1.239],"1m267ia":["gs48",15.381,1.425],"xku6ve":["gs48",17.066,1.617],"gezfi8":["gs48",18.943,1.953],"6lihhg":["gs48",21.156,1.652],"1xomjnh":["gs48",23.068,3.573],"n674df":["gs48",26.901,2.29],"um2cc1":["gs49",0.22,3.59],"tamupk":["gs49",4.07,3.167],"v9njx":["gs49",7.497,1.768],"h8tjz7":["gs49",9.525,1.866],"9ui1cy":["gs49",11.651,1.535],"1y72hdf":["gs49",13.446,1.768],"hpgwx0":["gs49",15.474,1.187],"61vrwz":["gs49",16.921,1.483],"1gk49zp":["gs49",18.664,1.681],"1pb8vn1":["gs49",20.605,2.011],"18uy6b2":["gs49",22.876,2.4],"1mk0btt":["gs49",25.537,2.255],"n9mycj":["gs50",0.22,3.207],"1bcf6tj":["gs50",3.687,3.132],"xhx3zn":["gs50",7.079,1.303],"hivbfb":["gs50",8.642,1.623],"1nomw50":["gs50",10.525,1.518],"oemg63":["gs50",12.303,1.46],"12l954y":["gs50",14.023,1.332],"1yh5yli":["gs50",15.615,2.331],"10835fd":["gs50",18.206,2.586],"1qfuexx":["gs50",21.052,1.367],"xh0k4p":["gs50",22.679,1.367],"12nth98":["gs50",24.306,2.099],"19sra02":["gs51",0.22,2.36],"pjmfue":["gs51",2.84,2.598],"1fszm8g":["gs51",5.697,1.373],"1ndy0n3":["gs51",7.33,3.521],"1r6bmte":["gs51",11.111,1.001],"1alnxu":["gs51",12.372,1.965],"16gevdg":["gs51",14.597,1.675],"1qei26a":["gs51",16.532,1.826],"tq5osn":["gs51",18.618,3.776],"jdnnkw":["gs51",22.654,1.071],"1eusm38":["gs51",23.985,3.492],"18ckvbl":["gs51",27.737,2.725],"ar0irg":["gs52",0.22,3.515],"19uyk90":["gs52",3.995,4.09],"12g7z8h":["gs52",8.345,1.315],"1ij1y5k":["gs52",9.919,4.902],"1qpzctb":["gs52",15.082,1.28],"1p50azd":["gs52",16.622,2.499],"wznltw":["gs52",19.381,1.396],"14q4f94":["gs52",21.037,2.47],"j04zih":["gs52",23.767,2.592],"pnjtz7":["gs52",26.619,1.483],"1tvbqwt":["gs52",28.362,3.405],"lj54ln":["gs52",32.027,3.329],"v7mfvs":["gs53",0.22,3.567],"x5q5ak":["gs53",4.047,2.424],"10ph1yf":["gs53",6.731,1.205],"18e7lrd":["gs53",8.195,2.296],"188y0k3":["gs53",10.751,1.112],"wd0tyc":["gs53",12.123,2.296],"aw3hna":["gs53",14.679,0.972],"1b9b7nh":["gs53",15.911,2.342],"dvlsx":["gs53",18.513,1.843],"zy5jc6":["gs53",20.616,2.029],"q8kiup":["gs53",22.905,2.255],"1vmwkq5":["gs53",25.42,2.604],"1iayb4u":["gs54",0.22,3.213],"11zo4ez":["gs54",3.693,2.575],"49f5z":["gs54",6.528,1.326],"64mfln":["gs54",8.114,1.698],"1lbmpjy":["gs54",10.072,1.205],"hz56pi":["gs54",11.537,1.541],"hflp99":["gs54",13.338,1.89],"fst8mw":["gs54",15.487,2.667],"1ll4icq":["gs54",18.415,2.691],"1cxbtoo":["gs54",21.365,1.39],"1i8q1d7":["gs54",23.016,2.847],"r8xf0j":["gs54",26.123,2.638],"97fqj4":["gs55",0.22,3.08],"1rvi3u6":["gs55",3.56,4.688],"16dgnkr":["gs55",8.507,3.358],"9fkefj":["gs55",12.125,1.652],"xbrfhn":["gs55",14.037,2.011],"1lozlah":["gs55",16.308,2.458],"1j2wv8b":["gs55",19.027,2.209],"1zwag9":["gs55",21.495,3.19],"1bzigqw":["gs55",24.945,4.659],"yuzva4":["gs55",29.864,1.495],"9gj38t":["gs55",31.619,2.627],"ajx143":["gs55",34.505,3.579],"1m91u5g":["gs56",0.22,2.929],"vvvfmt":["gs56",3.409,3.19],"1198a0a":["gs56",6.858,1.077],"l91suy":["gs56",8.195,3.068],"2fq19j":["gs56",11.523,1.756],"1w8mmtk":["gs56",13.539,1.431],"n3982c":["gs56",15.23,2.273],"a3q0qi":["gs56",17.763,2.244],"1nwyrvm":["gs56",20.266,2.534],"1a632up":["gs56",23.06,1.321],"f45iib":["gs56",24.641,1.466],"1nwi8z4":["gs56",26.367,2.249],"3mc1bb":["gs57",0.22,2.104],"14tztsd":["gs57",2.584,4.403],"1ucqx2j":["gs57",7.247,1.326],"cxqsec":["gs57",8.834,3.399],"1cr9gyx":["gs57",12.493,1.982],"1490eg1":["gs57",14.735,1.385],"1yw6wep":["gs57",16.38,1.483],"r89i1i":["gs57",18.123,1.123],"c82vyh":["gs57",19.506,3.498],"1gui0w6":["gs57",23.263,2.499],"1l9nlx5":["gs57",26.023,1.727],"117tec2":["gs58",0.22,2.76],"3ab777":["gs58",3.24,3.422],"rclm3e":["gs58",6.922,1.1],"1gavcyp":["gs58",8.282,2.151],"1v4dh8q":["gs58",10.693,1.187],"1oupph2":["gs58",12.14,1.53],"a0c20l":["gs58",13.93,1.75],"1wjq7el":["gs58",15.94,1.617],"rth82x":["gs58",17.817,1.733],"1ymfssv":["gs58",19.81,1.878],"t7bi2t":["gs58",21.947,1.895],"s8rjmq":["gs58",24.103,2.087],"4juj3z":["gs59",0.22,3.12],"1rgypud":["gs59",3.6,2.958],"106lbo2":["gs59",6.818,1.263],"12r48af":["gs59",8.34,3.637],"1ytdkbr":["gs59",12.237,1.292],"1hjyaev":["gs59",13.789,1.355],"1wna64s":["gs59",15.404,1.46],"1xmitiv":["gs59",17.124,1.646],"f2f5jc":["gs59",19.03,1.739],"1n9778v":["gs59",21.029,1.106],"b0audt":["gs59",22.394,1.199],"8e29wr":["gs59",23.853,1.762],"1004zfl":["gs60",0.22,3.051],"cyjeau":["gs60",3.531,3.945],"mwkx06":["gs60",7.735,1.425],"1osov7l":["gs60",9.42,2.784],"yt378h":["gs60",12.464,1.721],"6lm162":["gs60",14.445,1.239],"152a7qv":["gs60",15.944,1.46],"1r9rmhm":["gs60",17.664,1.71],"n7dqg3":["gs60",19.634,1.93],"173c14b":["gs60",21.824,4.815],"1s3zgv":["gs60",26.899,2.412],"117rxsu":["gs61",0.22,2.441],"1ea3gbm":["gs61",2.921,3.509],"cqt19r":["gs61",6.69,1.355],"189phfm":["gs61",8.306,1.652],"1wq1u05":["gs61",10.217,1.03],"wpcai6":["gs61",11.507,1.878],"uch0si":["gs61",13.645,1.704],"8z7rh9":["gs61",15.609,2.023],"cdedyt":["gs61",17.892,1.506],"1av95kp":["gs61",19.659,1.425],"1vxo5cg":["gs61",21.344,2.633],"1x5wrht":["gs61",24.236,2.04],"vqvcrj":["gs62",0.22,1.924],"koudi8":["gs62",2.404,3.416],"1imlrsj":["gs62",6.081,2.035],"32tff2":["gs62",8.375,2.023],"kra8ck":["gs62",10.658,1.048],"3g87k4":["gs62",11.966,1.518],"qxu2ui":["gs62",13.744,1.332],"1gu1o6q":["gs62",15.336,1.617],"reucds":["gs62",17.213,1.611],"1g8zuwg":["gs62",19.084,1.826],"1njgc7w":["gs62",21.17,2.679],"142m390":["gs62",24.109,2.215],"1dozuic":["gs63",0.22,5.152],"yy9mhj":["gs63",5.632,1.094],"uj5osp":["gs63",6.986,1.187],"1uznqwe":["gs63",8.433,2.934],"dayn95":["gs63",11.628,0.932],"eo9ac3":["gs63",12.819,1.559],"z6h8e":["gs63",14.638,1.141],"1x8eoef":["gs63",16.039,1.454],"10r1amc":["gs63",17.753,2.157],"1af2e3v":["gs63",20.169,1.141],"14m8ool":["gs63",21.57,2.557],"awwquy":["gs63",24.387,1.849],"1fxwph5":["gs64",0.22,2.859],"6v3shr":["gs64",3.339,2.865],"ccl9xh":["gs64",6.464,2.099],"1jilqqq":["gs64",8.822,1.715],"12zj3bi":["gs64",10.798,0.943],"2aovqk":["gs64",12.001,2.133],"pnwhqn":["gs64",14.394,1.274],"12xn1dt":["gs64",15.928,1.895],"ew3f5z":["gs64",18.084,2.087],"1xaanxb":["gs64",20.431,1.669],"dn7cpf":["gs64",22.36,2.691],"vxvmb4":["gs64",25.31,2.47],"brpi6f":["gs65",0.22,1.797],"omfs0p":["gs65",2.277,3.341],"490zz2":["gs65",5.877,1.326],"jxzq35":["gs65",7.464,3.625],"1dyzy8q":["gs65",11.349,1.483],"d8ogmv":["gs65",13.092,1.321],"1fl54er":["gs65",14.673,1.176],"1ohrkce":["gs65",16.108,1.512],"fu3ek1":["gs65",17.881,1.187],"136kihj":["gs65",19.328,1.199],"f1kcyh":["gs65",20.786,2.348],"1bf5hgn":["gs65",23.395,1.797],"116u1s6":["gs66",0.22,3.109],"ts190u":["gs66",3.589,3.474],"c9vody":["gs66",7.323,1.646],"yqutux":["gs66",9.229,1.82],"mzuih":["gs66",11.308,2.209],"14i97q8":["gs66",13.777,1.228],"s5hmxw":["gs66",15.265,1.913],"1ku8v0r":["gs66",17.438,1.373],"1m3tsy":["gs66",19.071,3.143],"hvgace":["gs66",22.474,2.017],"14xnzr7":["gs66",24.751,3.132],"1dj474o":["gs66",28.143,2.505]};/*/VOD*/
+
+/* ===== VO: rekaman suara. VOD[kunci]=[berkas,mulai,durasi]; kalimat tanpa rekaman tetap memakai suara browser ===== */
+const VO=(()=>{
+ const A={};let run=0,cur=null,raf=0;
+ const key=(s,t)=>{let h=2166136261;const x=s+'|'+t;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
+ const get=(s,t)=>VOD[key(s,t)];
+ const file=f=>{if(!A[f]){const a=A[f]=new Audio('audio/'+f+'.mp3');a.preload='auto'}return A[f]};
+ const has=ps=>ps.length>0&&ps.every(p=>get(p.s||'w',p.t)&&!A['x'+get(p.s||'w',p.t)[0]]);
+ const warm=ps=>{const p=ps.find(p=>get(p.s||'w',p.t));if(p)file(get(p.s||'w',p.t)[0])};
+ const dur=ps=>ps.reduce((a,p)=>a+(get(p.s||'w',p.t)||[0,0,0])[2]+(p.gap||.28),0);
+ function stop(){run++;clearTimeout(raf);if(cur){cur.pause();cur=null}}
+ const wait=(ms,id)=>new Promise(r=>{raf=setTimeout(r,ms)}).then(()=>id===run);
+ function clip(c,rate,id){return new Promise((ok,no)=>{
+  const a=file(c[0]);cur=a;a.playbackRate=rate;a.preservesPitch=true;
+  const end=c[1]+c[2];let begun=false;
+  const tick=()=>{if(id!==run)return ok(false);if(a.error)return no(a.error);if(a.ended||(begun&&a.currentTime>=end)){a.pause();return ok(true)}raf=setTimeout(tick,20)};
+  const go=()=>{if(id!==run)return ok(false);a.currentTime=c[1];const p=a.play();begun=true;if(p)p.catch(e=>{if(id===run)no(e)});tick()};
+  if(a.error)return no(a.error);
+  if(a.readyState>=1)go();else{a.addEventListener('loadedmetadata',go,{once:true});a.addEventListener('error',()=>no(a.error),{once:true});a.load()}
+ })}
+ /* mengembalikan true bila selesai, false bila dihentikan; melempar galat bila berkas gagal dimuat */
+ async function play(ps,rate,on){stop();const id=run;
+  for(const p of ps){const c=get(p.s||'w',p.t);on(p);
+   try{if(!await clip(c,rate,id))return false}catch(e){if(id!==run)return false;if(e&&e.name==='NotAllowedError')throw e;A['x'+c[0]]=1;throw e}
+   if(!await wait((p.gap||.28)*1000/rate,id))return false}
+  return true}
+ return {has,play,stop,dur,warm}})();
+function stopSpeak(){VO.stop();try{speechSynthesis.cancel()}catch(e){}if(window.AU)AU.off()}
+function say(parts,rate=1){stopSpeak();const ps=typeof parts==='string'?[{s:'w',t:parts}]:parts;if(VO.has(ps))return VO.play(ps,rate,p=>{if(window.AU)AU.on(p.s);if(p.on)p.on()}).then(d=>{if(d&&window.AU)AU.off();return d}).catch(e=>e&&e.name==='NotAllowedError'?0:sayTTS(parts,rate));return sayTTS(parts,rate)}
+function sayTTS(parts,rate=1){if(!('speechSynthesis' in window)){toast('Browser ini belum mendukung suara');return Promise.resolve()}const arr=typeof parts==='string'?[{s:'w',t:parts}]:parts;return new Promise(res=>{arr.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.t),v=vfor(p.s);if(v)u.voice=v;u.lang=(v&&v.lang)||'en-US';u.rate=rate*.95;u.pitch=p.s==='m'?.85:1.05;u.onstart=()=>{if(window.AU)AU.on(p.s);if(p.on)p.on()};if(i===arr.length-1){u.onend=()=>{if(window.AU)AU.off();res()};u.onerror=()=>{if(window.AU)AU.off();res()}}speechSynthesis.speak(u)})})}
 
 // ---------- kemampuan halaman (mic, AI, cloud) ----------
 let DIC=null,AI=null,dH={},micOn=false;
@@ -3556,19 +3638,440 @@ const mast=()=>Object.values(S.srs).filter(s=>s.b>=3).length;
 const pctStars=ids=>ids.reduce((a,i)=>a+(S.done[i]||0),0)/(ids.length*3);
 function attrs(){const V=Object.keys(VG),G=GRAM.map(g=>g.id),LS=Object.keys(L).filter(i=>i.startsWith('ls-')),RD=Object.keys(L).filter(i=>i.startsWith('rd-')),SP=['sp-lab1','sp-lab2','sp-lab3','sp-lab4','sp-read'],WR=['wr-order1','wr-order2','wr-order3','wr-order4'];
  return [['Vocab',mast()/VW.length],['V1·V2·V3',pctStars(V)],['Grammar',pctStars(G)],['Listening',pctStars(LS)],['Reading',pctStars(RD)],['Speaking',(pctStars(SP)*4+(S.done['task-respond']?1:0)+(S.done['task-opinion']?1:0))/6],['Writing',(pctStars(WR)*4+['task-pic','task-email','task-essay'].filter(i=>S.done[i]).length)/7]]}
+/* data Grammar Shorts. narasi: "teks Indonesia | @English yang diucapkan karakter | ..." */
+const GSD=(()=>{
+ const C=(a1,a2,b1,b2,n)=>({k:'c',h:'Beda bahasa',a:[a1,a2],b:[b1,b2],n});
+ const R=(f,n)=>({k:'r',h:'Rumus',f,n});
+ const X=(en,id,n)=>({k:'x',h:'Contoh',en,id,n});
+ const W=(bad,good,n)=>({k:'w',h:'Jebakan',bad,good,n});
+ const Q=(q,o,a,ex)=>({k:'q',h:'Coba jawab',q,o,a,ex});
+ return [
+ ['gr-1','To Be & Simple Present',[
+  C('Bahasa Indonesia','Lagi hujan.','English','<b>It</b> is raining.','Dalam bahasa Indonesia, kita biasa bilang "lagi hujan". Ada yang hilang: subjeknya. | Tapi di bahasa Inggris, kalimat wajib punya subjek. | @It is raining.'),
+  R('<b>He / She / It</b> + V<b>-s</b>','Di simple present, kalau subjeknya he, she, atau it, kata kerjanya ditambah s atau es.'),
+  X('She <b>works</b> in Bandung.','Dia bekerja di Bandung.','Perhatikan kata kerjanya. | @She works in Bandung. | Works, pakai s.'),
+  X('They <b>are</b> engineers.','Mereka insinyur.','Kalau subjeknya jamak, to be-nya are. | @They are engineers.'),
+  W('She <b>work</b> here.','She <b>works</b> here.','Ini jebakan klasik: lupa s setelah she. | @She works here.'),
+  Q('The office ___ at 8 a.m.',['open','opens','opening'],1,'Office sama dengan it, jadi kata kerjanya pakai s: opens.')]],
+ ['gr-2','Simple Past & -ed',[
+  C('Bahasa Indonesia','Kemarin saya makan.','English','Yesterday I <b>ate</b>.','Dalam bahasa Indonesia, kata "makan" tidak berubah walau kejadiannya kemarin. | Di bahasa Inggris, kata kerjanya berubah bentuk. | @Yesterday I ate.'),
+  R('Subject + <b>V2</b>','Kejadian yang sudah selesai pakai kata kerja bentuk kedua. Yang beraturan cukup tambah ed.'),
+  X('We <b>finished</b> the report.','Kami menyelesaikan laporan.','Contoh yang beraturan. | @We finished the report.'),
+  X('He <b>went</b> to Jakarta.','Dia pergi ke Jakarta.','Kalau tidak beraturan, bentuknya harus dihafal. Go menjadi went. | @He went to Jakarta.'),
+  W('Did she <b>went</b>?','Did she <b>go</b>?','Setelah did, kata kerja kembali ke bentuk pertama. | @Did she go?'),
+  Q('She ___ the email yesterday.',['send','sent','sends'],1,'Ada kata yesterday, jadi pakai V2: sent.')]],
+ ['gr-3','Present Perfect',[
+  C('Bahasa Indonesia','Saya sudah tinggal di sini lima tahun.','English','I <b>have lived</b> here for five years.','Bahasa Indonesia cukup bilang "sudah tinggal". | Bahasa Inggris pakai have plus kata kerja bentuk ketiga. | @I have lived here for five years.'),
+  R('<b>have / has</b> + V3','Pakai have untuk I, you, we, they. Pakai has untuk he, she, it.'),
+  X('She <b>has worked</b> here since 2020.','Dia bekerja di sini sejak 2020.','Since untuk titik waktu awal. | @She has worked here since 2020.'),
+  X('We <b>have just finished</b>.','Kami baru saja selesai.','Just artinya baru saja. | @We have just finished.'),
+  W('I <b>have seen</b> him yesterday.','I <b>saw</b> him yesterday.','Kalau ada waktu pasti seperti yesterday, pakai past biasa. | @I saw him yesterday.'),
+  Q('He has lived here ___ 2019.',['for','since','during'],1,'2019 adalah titik waktu, jadi since.')]],
+ ['gr-4','Future: will & going to',[
+  C('Bahasa Indonesia','Besok saya akan menelepon.','English','I <b>will call</b> you tomorrow.','Kata "akan" di bahasa Indonesia diwakili will di bahasa Inggris. | @I will call you tomorrow.'),
+  R('<b>will</b> + V1 · <b>be going to</b> + V1','Will untuk janji atau keputusan mendadak. Going to untuk rencana atau tanda yang terlihat sekarang.'),
+  X('I <b>will</b> help you.','Saya akan membantumu.','Ini janji. | @I will help you.'),
+  X('We <b>are going to</b> launch it next month.','Kami berencana meluncurkannya bulan depan.','Ini rencana yang sudah diputuskan. | @We are going to launch it next month.'),
+  W('I will <b>to call</b> you.','I will <b>call</b> you.','Setelah will tidak pakai to. | @I will call you.'),
+  Q('Look at the clouds! It ___ rain.',['will','is going to','is'],1,'Ada bukti sekarang, awan gelap, jadi going to.')]],
+ ['gr-5','Continuous (-ing)',[
+  C('Bahasa Indonesia','Dia lagi makan.','English','He <b>is eating</b>.','Kata "lagi" di bahasa Indonesia menunjukkan sedang berlangsung. | Di bahasa Inggris, pakai to be plus kata kerja ing. | @He is eating.'),
+  R('<b>am / is / are</b> + V<b>-ing</b>','Kejadian yang sedang berlangsung sekarang.'),
+  X('They <b>are waiting</b> outside.','Mereka sedang menunggu di luar.','@They are waiting outside.'),
+  X('I <b>was reading</b> when you called.','Saya sedang membaca waktu kamu menelepon.','Untuk masa lalu, ganti are menjadi was atau were. | @I was reading when you called.'),
+  W('I am <b>knowing</b> the answer.','I <b>know</b> the answer.','Kata kerja keadaan seperti know, like, want tidak dipakai dengan ing. | @I know the answer.'),
+  Q('Please be quiet. The manager ___ on the phone.',['talks','is talking','talk'],1,'Sedang berlangsung sekarang, jadi is talking.')]],
+ ['gr-6','Passive Voice',[
+  C('Bahasa Indonesia','Laporannya sudah dikirim.','English','The report <b>was sent</b>.','Di bahasa Indonesia, pasif pakai awalan di. | Di bahasa Inggris, pasif pakai to be plus kata kerja bentuk ketiga. | @The report was sent.'),
+  R('<b>be</b> + V3','Pakai pasif kalau yang penting adalah kejadiannya, bukan siapa pelakunya.'),
+  X('The meeting <b>was cancelled</b>.','Rapatnya dibatalkan.','@The meeting was cancelled.'),
+  X('All invoices <b>must be submitted</b> by Friday.','Semua faktur harus dikirim paling lambat Jumat.','Dengan modal, bentuknya must be plus V3. | @All invoices must be submitted by Friday.'),
+  W('The room <b>cleaned</b> every day.','The room <b>is cleaned</b> every day.','Jangan lupa to be-nya. | @The room is cleaned every day.'),
+  Q('The new policy ___ yesterday.',['announced','was announced','announces'],1,'Kebijakan diumumkan, bukan mengumumkan, jadi pasif: was announced.')]],
+ ['gr-7','Bentuk Kata (Word Form)',[
+  C('Bahasa Indonesia','Dia bekerja dengan cepat.','English','He works <b>quickly</b>.','Di bahasa Indonesia, cepat tetap cepat. | Di bahasa Inggris, bentuknya berubah: quick menjadi quickly untuk menerangkan kata kerja. | @He works quickly.'),
+  R('benda → <b>noun</b> · sifat → <b>adj</b> · cara → <b>adv</b>','Setelah the, a, atau your, biasanya noun. Sebelum noun, adjective. Menerangkan kata kerja, adverb.'),
+  X('a <b>successful</b> manager','manajer yang sukses','Sebelum noun, pakai adjective. | @a successful manager'),
+  X('She spoke <b>confidently</b>.','Dia berbicara dengan percaya diri.','Menerangkan kata kerja spoke, jadi adverb. | @She spoke confidently.'),
+  W('an <b>efficiently</b> system','an <b>efficient</b> system','Sebelum noun system, pakai adjective, bukan adverb. | @an efficient system'),
+  Q('We need your ___ by Monday.',['confirm','confirmation','confirmed'],1,'Setelah your butuh noun: confirmation.')]],
+ ['gr-8','Preposisi',[
+  C('Bahasa Indonesia','Rapat di jam 9, di hari Senin, di kantor.','English','<b>at</b> 9, <b>on</b> Monday, <b>in</b> the office','Satu kata "di" dalam bahasa Indonesia, tapi di bahasa Inggris ada tiga pilihan. | @The meeting is at nine, on Monday, in the office.'),
+  R('<b>AT</b> jam · <b>ON</b> hari · <b>IN</b> bulan, tahun','At untuk titik, on untuk hari dan tanggal, in untuk periode yang lebih panjang.'),
+  X('The meeting is <b>at</b> 9 a.m. <b>on</b> Monday.','Rapat jam 9 pagi hari Senin.','@The meeting is at nine a.m. on Monday.'),
+  X('Submit it <b>by</b> Friday.','Kirim paling lambat Jumat.','By artinya batas waktu. | @Submit it by Friday.'),
+  W('I waited <b>during</b> three hours.','I waited <b>for</b> three hours.','Lama waktu pakai for. During untuk peristiwa, seperti during the meeting. | @I waited for three hours.'),
+  Q('The store is closed ___ Sundays.',['in','on','at'],1,'Hari pakai on.')]],
+ ['gr-9','Kata Sambung',[
+  C('Bahasa Indonesia','Karena hujan, kami pulang.','English','<b>Because of</b> the rain, we left.','Dalam bahasa Indonesia cukup satu kata, karena. | Di bahasa Inggris ada dua, tergantung yang mengikutinya. | @Because of the rain, we left.'),
+  R('because + <b>S V</b> · because of + <b>noun</b>','Hal yang sama untuk although dan despite. Although diikuti kalimat, despite diikuti kata benda.'),
+  X('<b>Although</b> it was late, we finished.','Meskipun sudah larut, kami selesai.','@Although it was late, we finished.'),
+  X('<b>Despite</b> the delay, we arrived on time.','Meski ada keterlambatan, kami tiba tepat waktu.','@Despite the delay, we arrived on time.'),
+  W('<b>Despite</b> it was late','<b>Although</b> it was late','Despite tidak boleh diikuti kalimat lengkap. | @Although it was late'),
+  Q('___ the heavy rain, the event continued.',['Although','Despite','Because'],1,'The heavy rain adalah frasa benda, jadi despite.')]],
+ ['gr-10','Who, Which, That, Whose',[
+  C('Bahasa Indonesia','Orang yang menelepon.','English','The man <b>who</b> called','Bahasa Indonesia cukup satu kata, yang, untuk semuanya. | Bahasa Inggris memilih berdasarkan yang diterangkan. | @The man who called'),
+  R('<b>who</b> orang · <b>which</b> benda · <b>whose</b> milik','That bisa untuk orang maupun benda.'),
+  X('The woman <b>who</b> called is my manager.','Wanita yang menelepon adalah manajerku.','@The woman who called is my manager.'),
+  X('The report <b>that</b> you sent was clear.','Laporan yang kamu kirim jelas.','@The report that you sent was clear.'),
+  W('The man <b>which</b> called','The man <b>who</b> called','Untuk orang, jangan pakai which. | @The man who called'),
+  Q('The client ___ order was delayed called us.',['who','whose','which'],1,'Pesanan miliknya, jadi whose.')]],
+ ['gr-11','Gerund vs To-Infinitive',[
+  C('Bahasa Indonesia','Saya suka membaca. Saya ingin membaca.','English','I enjoy <b>reading</b>. I want <b>to read</b>.','Di bahasa Indonesia, membaca tetap membaca. | Di bahasa Inggris, kata kerja pertama menentukan bentuk setelahnya. | @I enjoy reading. I want to read.'),
+  R('enjoy, avoid, finish + <b>V-ing</b>','Want, plan, decide diikuti to plus V1.'),
+  X('She avoided <b>answering</b>.','Dia menghindari menjawab.','@She avoided answering.'),
+  X('We decided <b>to postpone</b>.','Kami memutuskan menunda.','@We decided to postpone.'),
+  W('I enjoy <b>to read</b>.','I enjoy <b>reading</b>.','Enjoy harus diikuti bentuk ing. | @I enjoy reading.'),
+  Q('He decided ___ the offer.',['accept','to accept','accepting'],1,'Decide diikuti to plus V1.')]],
+ ['gr-12','Perbandingan & Pengandaian',[
+  C('Bahasa Indonesia','Lebih cepat dari itu.','English','faster <b>than</b> that','Di bahasa Indonesia, kata "dari". Di bahasa Inggris, than. | @faster than that'),
+  R('<b>-er</b> + than · the <b>-est</b>','Kata sifat panjang pakai more atau most.'),
+  X('This laptop is <b>faster than</b> that one.','Laptop ini lebih cepat dari yang itu.','@This laptop is faster than that one.'),
+  X('She is <b>the most experienced</b> engineer.','Dia insinyur paling berpengalaman.','@She is the most experienced engineer.'),
+  W('<b>more faster</b>','<b>faster</b>','Jangan dobel. Faster sudah berarti lebih cepat. | @faster'),
+  Q('This route is ___ than the old one.',['short','shorter','shortest'],1,'Ada than, jadi bentuk comparative: shorter.')]],
+ ['gr-13','Modal Verbs',[
+  C('Bahasa Indonesia','Dia bisa menyetir.','English','He <b>can drive</b>.','Di bahasa Indonesia, bisa lalu kata kerja. | Di bahasa Inggris, can lalu kata kerja polos, tanpa s dan tanpa to. | @He can drive.'),
+  R('modal + <b>V1</b>','Can, should, must, may semuanya diikuti kata kerja bentuk pertama.'),
+  X('You <b>should</b> check the data.','Sebaiknya kamu memeriksa datanya.','@You should check the data.'),
+  X('Employees <b>must</b> wear helmets.','Karyawan wajib memakai helm.','@Employees must wear helmets.'),
+  W('She can <b>speaks</b>.','She can <b>speak</b>.','Setelah modal, tidak ada s. | @She can speak.'),
+  Q('Visitors ___ sign in at the desk.',['must','musts','must to'],0,'Modal tidak berubah bentuk dan tidak pakai to.')]],
+ ['gr-14','Subject–Verb Agreement',[
+  C('Bahasa Indonesia','Daftar itu panjang.','English','The <b>list</b> of items <b>is</b> long.','Subjeknya list, bukan items. | Jadi kata kerjanya singular. | @The list of items is long.'),
+  R('tunggal → <b>is / V-s</b> · jamak → <b>are / V1</b>','Abaikan frasa of atau in di tengah kalimat.'),
+  X('The manager of the teams <b>is</b> here.','Manajer tim-tim itu ada di sini.','@The manager of the teams is here.'),
+  X('Neither of them <b>is</b> ready.','Tak satu pun dari mereka siap.','@Neither of them is ready.'),
+  W('The price of the tickets <b>are</b> high.','The price of the tickets <b>is</b> high.','Subjeknya price, bukan tickets. | @The price of the tickets is high.'),
+  Q('The results of the survey ___ clear.',['is','are','be'],1,'Subjeknya results, jamak, jadi are.')]],
+ ['gr-15','Artikel & Quantifier',[
+  C('Bahasa Indonesia','Saya punya mobil.','English','I have <b>a</b> car.','Bahasa Indonesia tidak punya a atau the. | Di bahasa Inggris, benda yang bisa dihitung butuh artikel. | @I have a car.'),
+  R('<b>a/an</b> baru disebut · <b>the</b> sudah jelas','Much untuk yang tak terhitung, many untuk yang terhitung.'),
+  X('I need <b>an</b> umbrella.','Saya butuh payung.','An dipakai sebelum bunyi vokal. | @I need an umbrella.'),
+  X('There are <b>many</b> tickets but <b>little</b> time.','Banyak tiket tapi sedikit waktu.','@There are many tickets but little time.'),
+  W('<b>much</b> people','<b>many</b> people','People terhitung, jadi many. | @many people'),
+  Q('How ___ information do you need?',['many','much','few'],1,'Information tidak terhitung, jadi much.')]],
+ ['gr-16','Conditional (If)',[
+  C('Bahasa Indonesia','Kalau besok hujan, saya di rumah.','English','If it <b>rains</b> tomorrow, I <b>will stay</b> home.','Bahasa Indonesia tidak mengubah kata kerja. | Bahasa Inggris pakai present setelah if, dan will di akibatnya. | @If it rains tomorrow, I will stay home.'),
+  R('If + <b>V1</b>, will + V1 · If + <b>V2</b>, would + V1','Tipe satu untuk kemungkinan nyata, tipe dua untuk pengandaian.'),
+  X('If I <b>were</b> you, I <b>would call</b> him.','Kalau aku jadi kamu, aku akan meneleponnya.','@If I were you, I would call him.'),
+  X('<b>Unless</b> you hurry, you will miss it.','Kecuali kamu bergegas, kamu akan ketinggalan.','@Unless you hurry, you will miss it.'),
+  W('If it <b>will rain</b>','If it <b>rains</b>','Setelah if, jangan pakai will. | @If it rains'),
+  Q('If we ___ earlier, we would have caught the train.',['left','had left','leave'],1,'Pengandaian masa lalu: had plus V3.')]],
+ ['gr-17','Adjektiva -ing / -ed',[
+  C('Bahasa Indonesia','Saya bosan. Filmnya membosankan.','English','I am <b>bored</b>. The movie is <b>boring</b>.','Bahasa Indonesia membedakan dengan awalan. | Bahasa Inggris membedakan dengan akhiran. | @I am bored. The movie is boring.'),
+  R('<b>-ed</b> = perasaan orang · <b>-ing</b> = penyebab','Orang yang merasa pakai ed. Hal yang menyebabkan pakai ing.'),
+  X('The presentation was <b>interesting</b>.','Presentasinya menarik.','@The presentation was interesting.'),
+  X('The audience was <b>impressed</b>.','Penontonnya terkesan.','@The audience was impressed.'),
+  W('I am <b>boring</b>.','I am <b>bored</b>.','Kalau kamu bilang I am boring, artinya kamu yang membosankan. | @I am bored.'),
+  Q('The news was ___.',['surprised','surprising','surprise'],1,'Beritanya yang menyebabkan kaget, jadi surprising.')]],
+ ['gr-18','Kata Ganti',[
+  C('Bahasa Indonesia','Buku itu milik saya.','English','The book is <b>mine</b>.','Bahasa Indonesia cukup bilang milik saya. | Bahasa Inggris punya my dan mine. | @The book is mine.'),
+  R('<b>my</b> + noun · <b>mine</b> berdiri sendiri','Myself dipakai kalau pelaku dan sasaran sama. Each other untuk saling.'),
+  X('She introduced <b>herself</b>.','Dia memperkenalkan dirinya.','@She introduced herself.'),
+  X('They respect <b>each other</b>.','Mereka saling menghormati.','@They respect each other.'),
+  W('He cut <b>him</b>.','He cut <b>himself</b>.','Pelaku dan sasarannya orang yang sama, pakai himself. | @He cut himself.'),
+  Q('This laptop is not mine. Is it ___?',['your','yours','you'],1,'Berdiri sendiri tanpa noun, jadi yours.')]],
+ ['gr-19','Kalimat Tidak Langsung',[
+  C('Bahasa Indonesia','Dia bilang dia sibuk.','English','He said he <b>was</b> busy.','Bahasa Indonesia tidak mengubah waktu kata kerja. | Bahasa Inggris mundur satu tense. | @He said he was busy.'),
+  R('present → <b>past</b> · will → <b>would</b> · can → <b>could</b>','Waktunya mundur satu langkah.'),
+  X('She said she <b>was leaving</b>.','Dia bilang dia akan pergi.','@She said she was leaving.'),
+  X('He asked <b>if I could</b> help.','Dia bertanya apakah aku bisa membantu.','@He asked if I could help.'),
+  W('He <b>said</b> me.','He <b>told</b> me.','Said tidak langsung diikuti orang. Pakai told. | @He told me.'),
+  Q('"I will call you." She said she ___ call me.',['will','would','can'],1,'Will mundur menjadi would.')]],
+ ['gr-20','Phrasal Verb Kantor',[
+  C('Bahasa Indonesia','Menyiapkan rapat.','English','<b>set up</b> a meeting','Di bahasa Inggris, kata kerja plus partikel punya arti baru. | @set up a meeting'),
+  R('V + <b>partikel</b> = arti baru','Beberapa bisa dipisah, misalnya set it up.'),
+  X('We need to <b>follow up</b> with the client.','Kita perlu menindaklanjuti klien.','@We need to follow up with the client.'),
+  X('Please <b>carry out</b> the test.','Tolong lakukan tesnya.','@Please carry out the test.'),
+  W('<b>set up it</b>','<b>set it up</b>','Kalau objeknya kata ganti, letakkan di tengah. | @set it up'),
+  Q('Please ___ the equipment before the demo.',['set up','set in','set on'],0,'Set up artinya menyiapkan.')]]
+ ];
+})();
+/* naskah lisan: 5 adegan + penjelasan kuis. "@" = Maya (Inggris), lainnya narator */
+const GSN=[
+['Kita kalau ngomong santai, cukup bilang: lagi hujan. | Tapi coba perhatiin, siapa yang hujan? Subjeknya nggak ada, kan? | Nah, bahasa Inggris nggak bisa begitu. Subjeknya wajib ada, walaupun cuma kata "it". | @It is raining.',
+ 'Rumusnya gampang. Kalau pelakunya he, she, atau it, kata kerjanya dikasih buntut huruf S.',
+ 'Contohnya gini. | @She works in Bandung. | Kedengeran kan, S di ujungnya?',
+ 'Kalau pelakunya banyak, pakainya "are". | @They are engineers.',
+ 'Ini nih yang paling sering kepeleset. Pelakunya she, tapi huruf S-nya ketinggalan. | Yang bener: | @She works here.',
+ 'Kantor itu satu benda, sama kayak it. Jadi kata kerjanya dikasih S.'],
+['Mau kemarin, sekarang, atau besok, kita tetap bilang: makan. | Bahasa Inggris beda. Kejadiannya udah lewat? Kata kerjanya ikut berubah. | @Yesterday I ate.',
+ 'Kalau kejadiannya udah selesai, pakai bentuk kedua. Yang beraturan tinggal ditambah E D.',
+ 'Yang beraturan, bunyinya begini. | @We finished the report.',
+ 'Yang nggak beraturan, ya mau nggak mau dihafal. Dengerin deh. | @He went to Jakarta.',
+ 'Hati-hati di kalimat tanya. Kalau udah ada "did", kata kerjanya balik ke bentuk asal. | @Did she go?',
+ 'Ada kata yesterday, berarti udah lewat. Pakai bentuk kedua.'],
+['Kamu tinggal di sini udah lima tahun, dan sampai sekarang masih di sini. | Nah, buat yang mulainya dulu tapi masih nyambung ke sekarang, bahasa Inggris punya bentuk khusus. | @I have lived here for five years.',
+ 'Polanya: have atau has, terus kata kerja bentuk ketiga. Has khusus buat he, she, dan it.',
+ 'Pakai since kalau kamu nyebut kapan mulainya. | @She has worked here since 2020.',
+ 'Baru aja kelar? Selipin kata "just". | @We have just finished.',
+ 'Kalau waktunya udah jelas, misalnya kemarin, jangan pakai have. Cukup bentuk lampau biasa. | @I saw him yesterday.',
+ 'Dua ribu sembilan belas itu titik mulainya. Jadi pakai since.'],
+['Besok saya akan menelepon. Kata "akan" itu, di bahasa Inggris jadi will. | @I will call you tomorrow.',
+ 'Ada dua cara. Will buat janji atau keputusan dadakan. Going to buat rencana yang emang udah disiapin.',
+ 'Temanmu kerepotan, terus kamu langsung nawarin. Itu dadakan, jadi pakai will. | @I will help you.',
+ 'Kalau ini udah direncanain dari jauh hari. | @We are going to launch it next month.',
+ 'Habis will, langsung kata kerjanya. Nggak usah diselipin "to". | @I will call you.',
+ 'Awannya udah gelap, buktinya kelihatan. Jadi pakai going to.'],
+['Dia lagi makan. Kata "lagi" itu tandanya masih berlangsung, kan? | Di bahasa Inggris, tandanya ada dua, dan dua-duanya wajib: to be, plus akhiran I N G. | @He is eating.',
+ 'Jadi inget pasangannya: am, is, atau are, ditambah kata kerja berakhiran I N G.',
+ 'Coba bayangin ada orang nunggu di depan pintu. | @They are waiting outside.',
+ 'Kejadiannya udah lewat tapi waktu itu lagi berlangsung? Tinggal ganti to be-nya. | @I was reading when you called.',
+ 'Nggak semua kata kerja bisa dibikin begini. Tahu, suka, mau, itu keadaan, bukan gerakan. | @I know the answer.',
+ 'Manajernya lagi nelepon sekarang, makanya disuruh diem.'],
+['Laporannya sudah dikirim. Siapa yang ngirim? Nggak penting. | Di kita, tandanya awalan "di". Di bahasa Inggris, tandanya to be plus bentuk ketiga. | @The report was sent.',
+ 'Pakai pola ini kalau yang penting kejadiannya, bukan siapa pelakunya.',
+ 'Contoh yang sering banget muncul di kantor. | @The meeting was cancelled.',
+ 'Kalau ada kata "must", tinggal sisipin "be" di tengah. | @All invoices must be submitted by Friday.',
+ 'Ruangan nggak bisa bersih-bersih sendiri. Jadi to be-nya jangan sampai hilang. | @The room is cleaned every day.',
+ 'Kebijakan itu diumumkan, bukan mengumumkan. Jadi bentuknya pasif.'],
+['Cepat ya cepat. Di bahasa kita, katanya nggak berubah. | Di bahasa Inggris, bentuknya tergantung tugasnya. Kalau nerangin cara orang bekerja, dia pakai akhiran L Y. | @He works quickly.',
+ 'Ini rajanya soal Part lima. Lihat posisinya: nerangin benda pakai adjective, nerangin kerja pakai adverb.',
+ 'Kata ini nempel di depan benda. | @A successful manager.',
+ 'Kalau yang ini nerangin cara dia bicara. | @She spoke confidently.',
+ 'Habisnya kata "system", itu benda. Jadi nggak pakai L Y. | @An efficient system.',
+ 'Setelah kata your, pasti butuh kata benda.'],
+['Kita punya satu kata sakti: di. Di jam sembilan, di hari Senin, di kantor. | Bahasa Inggris pilih-pilih. Ada tiga, dan nggak boleh ketuker. | @The meeting is at nine, on Monday, in the office.',
+ 'Bayangin corong. Paling sempit, at, buat jam. Tengah, on, buat hari. Paling lebar, in, buat bulan dan tahun.',
+ 'Jam dulu, baru hari. | @The meeting is at nine a.m. on Monday.',
+ 'Kalau ini soal tenggat. Artinya paling lambat. | @Submit it by Friday.',
+ 'Mau bilang selama tiga jam? Kalau diikuti angka, pakainya for. | @I waited for three hours.',
+ 'Hari Minggu itu nama hari. Berarti pakai on.'],
+['Karena hujan, kami pulang. Karena kami capek, kami pulang. Sama-sama "karena". | Di bahasa Inggris, lihat dulu yang nempel di belakangnya. Cuma benda? Pakai because of. | @Because of the rain, we left.',
+ 'Kuncinya di belakang. Kalau kalimat lengkap, pakai because. Kalau cuma benda, pakai because of.',
+ 'Hal yang sama berlaku buat "meskipun". Ini diikuti kalimat lengkap. | @Although it was late, we finished.',
+ 'Yang ini cuma diikuti benda. | @Despite the delay, we arrived on time.',
+ 'Di belakangnya kalimat lengkap, ada subjek, ada kata kerja. Berarti pakai although. | @Although it was late.',
+ 'Hujan deras itu cuma benda, nggak ada kata kerjanya. Jadi pakai despite.'],
+['Orang yang menelepon, buku yang tebal, semuanya pakai "yang". Enak banget, ya. | Bahasa Inggris nanya dulu: yang kamu omongin itu orang, atau barang? | @The man who called.',
+ 'Who buat orang. Which buat barang. Whose buat kepunyaan.',
+ 'Yang nelepon itu orang. | @The woman who called is my manager.',
+ 'Bingung milih? "That" bisa dipakai buat dua-duanya. | @The report that you sent was clear.',
+ 'Orang jangan dianggap barang, ya. | @The man who called.',
+ 'Pesanan itu punya si klien. Kalau soal kepunyaan, pakai whose.'],
+['Suka membaca, ingin membaca. Kata "membaca"-nya sama aja. | Di bahasa Inggris, bentuknya ditentukan sama kata di depannya. | @I enjoy reading. | @I want to read.',
+ 'Ada dua geng. Geng enjoy, avoid, finish maunya I N G. Geng want, plan, decide maunya "to".',
+ 'Ini anggota geng pertama. | @She avoided answering.',
+ 'Yang ini geng kedua. | @We decided to postpone.',
+ 'Enjoy itu geng I N G. Jangan dikasih "to". | @I enjoy reading.',
+ 'Decide masuk geng kedua, jadi pasangannya to.'],
+['Lebih cepat dari itu. Buat bandingin, kita pakai kata "dari". | Bahasa Inggris pakai than, bukan from, ya. | @Faster than that.',
+ 'Kata yang pendek tinggal ditambah E R. Kalau katanya panjang, pakai more atau most.',
+ 'Dua laptop, dibandingin. | @This laptop is faster than that one.',
+ 'Kalau dia juaranya, nggak ada yang ngalahin, pakai "the most". | @She is the most experienced engineer.',
+ 'Ini kayak bilang lebih lebih cepat. Dobel! Cukup satu aja. | @Faster.',
+ 'Ada kata than di belakangnya. Berarti lagi dibandingin.'],
+['Dia bisa menyetir. Bisa, terus kata kerja. Bahasa Inggris juga sama persis. | Malah lebih gampang: kata kerjanya polos, nggak ditambahin apa-apa. | @He can drive.',
+ 'Can, should, must, may. Apa pun modalnya, habis itu kata kerjanya selalu polos.',
+ 'Ini buat ngasih saran. | @You should check the data.',
+ 'Kalau ini wajib, nggak bisa ditawar. | @Employees must wear helmets.',
+ 'Pelakunya memang she, tapi udah ada "can". Jadi S-nya dibuang. | @She can speak.',
+ 'Must nggak pernah berubah bentuk, dan nggak butuh to.'],
+['Daftar barangnya panjang. Yang panjang apanya? Daftarnya, kan, bukan barangnya. | Nah, itu yang nentuin kata kerjanya. Daftarnya cuma satu. | @The list of items is long.',
+ 'Cari dulu subjek aslinya. Kata-kata di tengah, anggap aja nggak ada.',
+ 'Timnya banyak, tapi manajernya satu. | @The manager of the teams is here.',
+ 'Artinya nggak ada satu pun. Dihitungnya satu. | @Neither of them is ready.',
+ 'Yang tinggi itu harganya, bukan tiketnya. | @The price of the tickets is high.',
+ 'Subjek aslinya results, ada S-nya, berarti jamak.'],
+['Saya punya mobil. Selesai. Kita nggak perlu kata tambahan. | Di bahasa Inggris, benda yang bisa dihitung nggak boleh telanjang begitu. | @I have a car.',
+ 'Baru pertama kali disebut, pakai A atau AN. Kalau dua-duanya udah tahu yang mana, pakai the.',
+ 'Depannya bunyi vokal, jadi pakai AN. | @I need an umbrella.',
+ 'Tiket bisa dihitung, waktu nggak. Makanya pasangannya beda. | @There are many tickets but little time.',
+ 'Orang bisa dihitung satu-satu. Jadi pakainya many. | @Many people.',
+ 'Information nggak bisa dihitung, jadi pakai much.'],
+['Kalau besok hujan, saya di rumah. | Uniknya, setelah "if", bahasa Inggris malah pakai bentuk sekarang, padahal ngomongin besok. | @If it rains tomorrow, I will stay home.',
+ 'Yang mungkin kejadian, pakai if ditambah bentuk sekarang. Yang cuma ngayal, mundurin ke bentuk kedua.',
+ 'Ini ngayal. Aku kan bukan kamu. | @If I were you, I would call him.',
+ 'Unless itu artinya "kecuali kalau". | @Unless you hurry, you will miss it.',
+ 'Will-nya jangan ditaruh setelah if. Taruh di akibatnya. | @If it rains.',
+ 'Keretanya udah lewat, tinggal nyesel. Buat penyesalan, pakai had plus bentuk ketiga.'],
+['Saya bosan, filmnya membosankan. Beda tipis, tapi artinya jauh. | Bahasa Inggris bedainnya di ujung kata. | @I am bored. | @The movie is boring.',
+ 'Akhiran E D buat yang ngerasain. Akhiran I N G buat yang jadi penyebab.',
+ 'Presentasinya yang bikin tertarik. | @The presentation was interesting.',
+ 'Penontonnya yang ngerasa kagum. | @The audience was impressed.',
+ 'Awas! Kalau kamu ngomong begini, artinya kamu orangnya ngebosenin. | @I am bored.',
+ 'Beritanya yang bikin kaget, jadi pakai I N G.'],
+['Buku saya, dan buku itu milik saya. Kata "saya"-nya nggak berubah. | Bahasa Inggris punya dua versi. Kalau berdiri sendiri, pakainya mine. | @The book is mine.',
+ 'My butuh teman, harus ada benda di belakangnya. Mine udah mandiri.',
+ 'Yang ngenalin dia, yang dikenalin juga dia. | @She introduced herself.',
+ 'Kalau dua-duanya saling, pakai ini. | @They respect each other.',
+ 'Kalau pakai "him", artinya dia ngelukain orang lain. Serem, kan. | @He cut himself.',
+ 'Nggak ada benda di belakangnya, jadi pilih yang mandiri.'],
+['Dia bilang, dia sibuk. Kita tinggal ngulang omongannya. | Bahasa Inggris geser waktunya satu langkah ke belakang. | @He said he was busy.',
+ 'Semuanya mundur satu langkah. Will jadi would, can jadi could.',
+ 'Aslinya dia bilang, I am leaving. Pas diceritain ulang, jadi begini. | @She said she was leaving.',
+ 'Kalau aslinya pertanyaan, sambungin pakai if. | @He asked if I could help.',
+ 'Said nggak bisa langsung ketemu orangnya. Kalau mau nyebut orangnya, pakai told. | @He told me.',
+ 'Omongannya udah lewat, jadi will mundur jadi would.'],
+['Menyiapkan rapat. Satu kata aja, kan? | Orang kantoran di luar sana sukanya pakai dua kata pendek yang digabung. | @Set up a meeting.',
+ 'Kata kerja ditambah satu kata kecil, artinya bisa berubah total. Jadi hafalin sepaket.',
+ 'Ini artinya menindaklanjuti. | @We need to follow up with the client.',
+ 'Kalau ini, melaksanakan. | @Please carry out the test.',
+ 'Kalau objeknya cuma "it", dia nyempil di tengah. | @Set it up.',
+ 'Yang artinya menyiapkan cuma satu, set up.']];
+
+/* Short 21+: [kategori,judul, [indo,inggris,narasi], [rumus,narasi], [en,id,narasi], [en,id,narasi], [salah,benar,narasi], [soal,opsi,jawaban,penjelasan]]
+   Kalimat Inggris di tiap adegan otomatis diucapkan Maya setelah narasi. */
+const GSM=[
+['t','Past Continuous',['Tadi malam jam delapan saya lagi kerja.','I <b>was working</b> at eight last night.','Tadi malam jam delapan, kamu lagi ngapain? | Kalau yang ditanya kegiatan yang lagi jalan di masa lalu, pakai was atau were, plus I N G.'],['<b>was / were</b> + V<b>-ing</b>','Was buat satu orang, were buat banyak. Sisanya sama kayak bentuk sedang biasa.'],['The phone rang while I <b>was driving</b>.','Telepon berdering waktu saya sedang menyetir.','Ini pola favorit TOEIC. Ada kegiatan panjang, terus kepotong kejadian pendek.'],['They <b>were discussing</b> the budget.','Mereka sedang membahas anggaran.','Orangnya banyak, jadi were.'],['I <b>was sleep</b> when you called.','I <b>was sleeping</b> when you called.','Was-nya udah ada, tapi I N G-nya lupa. Harus sepasang, ya.'],['She ___ a report when the power went out.',['writes','was writing','has written'],1,'Nulisnya lagi jalan, terus listriknya mati. Berarti pakai was plus I N G.']],
+['t','Past Perfect',['Waktu saya sampai, rapatnya sudah mulai.','The meeting <b>had started</b> when I arrived.','Ada dua kejadian di masa lalu. Mana yang duluan? | Rapatnya, kan? Nah, yang paling duluan itu dikasih had.'],['<b>had</b> + V3','Had dipakai buat semua orang, nggak ada bedanya. Habis itu langsung bentuk ketiga.'],['She <b>had left</b> before we came.','Dia sudah pergi sebelum kami datang.','Perginya duluan, datangnya belakangan.'],['By noon, they <b>had finished</b> the test.','Menjelang siang, mereka sudah menyelesaikan tes.','Kata "by" sering jadi petunjuknya.'],['When I arrived, he <b>has gone</b>.','When I arrived, he <b>had gone</b>.','Ceritanya udah lampau semua, jadi jangan campur sama has.'],['The client ___ before the manager returned.',['had left','has left','leaves'],0,'Kliennya pergi duluan, jadi dia yang dapat had.']],
+['t','Present Perfect Continuous',['Saya sudah menunggu dua jam.','I <b>have been waiting</b> for two hours.','Udah dua jam nunggu, dan sampai sekarang masih nunggu juga. Kesel, kan? | Bahasa Inggris punya bentuk khusus buat yang belum kelar-kelar begini.'],['<b>have / has been</b> + V<b>-ing</b>','Bagian "been" di tengah itu nggak boleh hilang.'],['She <b>has been working</b> here since May.','Dia bekerja di sini sejak Mei.','Mulainya bulan Mei, dan sekarang masih kerja.'],['It <b>has been raining</b> all day.','Hujan turun seharian.','Dari pagi belum berhenti juga.'],['I <b>am waiting</b> for two hours.','I <b>have been waiting</b> for two hours.','Kalau ada lamanya, jangan pakai am. Pakai have been.'],['They ___ on this project for six months.',['are working','have been working','work'],1,'Ada lamanya, enam bulan, dan masih jalan.']],
+['t','Future Perfect',['Jumat nanti laporannya sudah selesai.','I <b>will have finished</b> the report by Friday.','Bayangin kamu lompat ke hari Jumat, terus nengok ke belakang. | Pas dilihat dari sana, laporannya udah kelar. Itulah gunanya bentuk ini.'],['<b>will have</b> + V3','Biasanya ditemani kata by, yang artinya menjelang.'],['By June, we <b>will have moved</b> to a new office.','Menjelang Juni, kami sudah pindah ke kantor baru.','Lihat pasangannya: by, lalu will have.'],['She <b>will have worked</b> here for ten years.','Dia genap sepuluh tahun bekerja di sini.','Cocok juga buat ngitung masa kerja.'],['By Monday, I <b>will finish</b> it already.','By Monday, I <b>will have finished</b> it.','Mau bilang "sudah selesai" di masa depan? Have-nya jangan ketinggalan.'],['By next year, the company ___ ten new stores.',['opens','will have opened','has opened'],1,'By next year itu batas di masa depan. Jadi will have.']],
+['t','When, Before, After + Present',['Kalau nanti kamu datang, telepon saya.','Call me when you <b>arrive</b>.','Datangnya nanti, tapi kata kerjanya malah bentuk sekarang. Aneh, ya? | Ini aturan khusus setelah kata penunjuk waktu.'],['when, before, after, until + <b>present</b>','Setelah kata-kata ini, will-nya dibuang.'],['I will reply after I <b>read</b> the email.','Saya akan balas setelah membaca emailnya.','Will cukup sekali aja, di kalimat utamanya.'],['Wait here until the manager <b>comes</b>.','Tunggu di sini sampai manajer datang.','Until juga ikut aturan yang sama.'],['Call me when you <b>will arrive</b>.','Call me when you <b>arrive</b>.','Setelah when, will-nya hilang.'],['We will start as soon as she ___.',['arrives','will arrive','arrived'],0,'As soon as termasuk kata waktu. Jadi pakai bentuk sekarang.']],
+['t','Used to vs Be Used to',['Dulu saya naik bus.','I <b>used to take</b> the bus.','Dulu iya, sekarang udah nggak. Itu artinya used to. | Tapi hati-hati, dia punya kembaran yang artinya jauh beda.'],['<b>used to</b> + V1 · <b>be used to</b> + V-ing','Yang polos artinya dulu biasa. Yang ada to be-nya artinya sudah terbiasa.'],['He <b>used to live</b> in Bandung.','Dulu dia tinggal di Bandung.','Sekarang udah pindah.'],['She <b>is used to working</b> late.','Dia sudah terbiasa kerja sampai malam.','Lihat, ada is. Jadi setelahnya pakai I N G.'],['I <b>am used to take</b> the bus.','I <b>used to take</b> the bus.','Kalau maksudnya "dulu", am-nya dibuang.'],['New employees are not used to ___ so early.',['wake','waking','woke'],1,'Ada are di depannya, artinya terbiasa. Pasangannya I N G.']],
+['v','Pasif Lanjutan: has been, being',['Pesanannya sudah dikirim.','Your order <b>has been shipped</b>.','Pasif itu bisa digabung sama waktu apa aja. | Tinggal cari bentuk to be yang cocok, lalu tempel bentuk ketiga.'],['has <b>been</b> + V3 · is <b>being</b> + V3','Been buat yang sudah. Being buat yang sedang.'],['The road <b>is being repaired</b>.','Jalannya sedang diperbaiki.','Lagi dikerjain sekarang, jadi being.'],['The files <b>have been deleted</b>.','Berkas-berkasnya sudah dihapus.','Udah kejadian, jadi been.'],['The room <b>is cleaning</b> now.','The room <b>is being cleaned</b> now.','Ruangan nggak bisa bersihin apa-apa. Dia yang dibersihkan.'],['The new system ___ installed at the moment.',['is being','has','is been'],0,'At the moment artinya sekarang lagi berlangsung. Jadi is being.']],
+['v','Should Have + V3',['Harusnya kamu bilang dari tadi.','You <b>should have told</b> me earlier.','Pernah nyesel karena nggak ngelakuin sesuatu? | Nah, ini rumus penyesalan. Kejadiannya udah lewat, nggak bisa diulang.'],['should / could / might + <b>have</b> + V3','Should have artinya harusnya. Could have artinya sebenarnya bisa. Might have artinya mungkin tadi.'],['We <b>should have checked</b> the address.','Harusnya kami mengecek alamatnya.','Ternyata salah kirim.'],['She <b>might have missed</b> the train.','Mungkin dia ketinggalan kereta.','Ini cuma nebak.'],['You <b>should told</b> me.','You <b>should have told</b> me.','Have-nya jangan sampai lompat.'],['He should ___ the contract before signing it.',['read','have read','reading'],1,'Udah terlanjur ditandatangani. Berarti penyesalan, pakai have.']],
+['v','Have Something Done',['Saya servis mobil di bengkel.','I <b>had</b> my car <b>repaired</b>.','Kamu yang benerin mobilnya? Bukan, kan? Montirnya. | Kita suka bilang "saya servis mobil", padahal orang lain yang ngerjain. Bahasa Inggris lebih jujur.'],['<b>have / get</b> + benda + V3','Bendanya di tengah, bentuk ketiganya di belakang.'],['We <b>had</b> the office <b>painted</b>.','Kami menyuruh orang mengecat kantor.','Yang ngecat tukangnya, bukan kami.'],['I need to <b>get</b> this form <b>signed</b>.','Saya perlu minta formulir ini ditandatangani.','Get juga bisa, lebih santai.'],['I had my laptop <b>repair</b>.','I had my laptop <b>repaired</b>.','Laptopnya diperbaiki, jadi bentuk ketiga.'],['The manager had the documents ___ to the client.',['send','sent','sending'],1,'Dokumennya dikirimkan orang lain. Bentuk ketiga: sent.']],
+['v','Make, Let, Help + V1',['Bos menyuruh kami menunggu.','The boss made us <b>wait</b>.','Biasanya antara dua kata kerja ada to, kan? | Tapi ada geng kecil yang nggak suka to sama sekali.'],['make, let, have + orang + <b>V1</b>','Setelah orangnya, langsung kata kerja polos.'],['Please <b>let</b> me <b>know</b>.','Tolong kabari saya.','Kalimat email paling laku sedunia.'],['She <b>helped</b> me <b>finish</b> the report.','Dia membantu saya menyelesaikan laporan.','Help agak bebas. Pakai to boleh, nggak juga boleh.'],['He made me <b>to wait</b>.','He made me <b>wait</b>.','Make alergi sama to.'],['The company lets employees ___ from home.',['work','to work','working'],0,'Let langsung diikuti kata kerja polos.']],
+['v','Recommend That + V1',['Saya menyarankan dia datang.','I recommend that he <b>come</b>.','Coba lihat, he-nya ada, tapi S-nya nggak ada. Salah ketik? | Bukan. Setelah kata saran dan permintaan, kata kerjanya memang polos.'],['suggest, recommend, require + that + S + <b>V1</b>','Mau he, she, atau it, tetap polos.'],['The rules require that every visitor <b>sign</b> in.','Aturan mewajibkan setiap tamu mendaftar.','Visitor cuma satu, tapi tetap nggak pakai S.'],['We suggest that the meeting <b>be</b> postponed.','Kami menyarankan rapatnya ditunda.','To be-nya juga polos: be.'],['I suggest that she <b>goes</b> home.','I suggest that she <b>go</b> home.','Setelah suggest that, buang akhirannya.'],['It is important that he ___ on time.',['arrives','arrive','arriving'],1,'It is important that juga masuk geng ini. Kata kerjanya polos.']],
+['v','Look Forward to + V-ing',['Saya menantikan pertemuan kita.','I look forward to <b>meeting</b> you.','Ada to, berarti habis itu kata kerja polos, dong? | Nah, itu jebakannya. To yang ini preposisi, temannya at sama for.'],['preposisi + <b>V-ing</b>','Setelah at, for, without, dan to yang jenis ini, pakai I N G.'],['Thank you for <b>helping</b> us.','Terima kasih sudah membantu kami.','For itu preposisi.'],['He left without <b>saying</b> goodbye.','Dia pergi tanpa pamit.','Without juga.'],['I look forward to <b>hear</b> from you.','I look forward to <b>hearing</b> from you.','Ini penutup email yang paling sering salah.'],['She is interested in ___ our team.',['join','joining','to join'],1,'In itu preposisi. Jadi pakai I N G.']],
+['v','Make vs Do',['Membuat keputusan, melakukan riset.','<b>make</b> a decision, <b>do</b> research','Dua-duanya bisa diartikan "melakukan". Makanya sering ketuker. | Bedanya: make itu menghasilkan sesuatu, do itu mengerjakan tugas.'],['<b>make</b> = ada hasilnya · <b>do</b> = kegiatannya','Tapi jujur aja, pasangannya paling aman dihafal.'],['We need to <b>make</b> a decision today.','Kita perlu membuat keputusan hari ini.','Decision, mistake, progress, semuanya pakai make.'],['They <b>do</b> business with many countries.','Mereka berbisnis dengan banyak negara.','Business, homework, research, pakai do.'],['I <b>did</b> a mistake.','I <b>made</b> a mistake.','Kesalahan itu dibuat. Jadi made.'],['The team has ___ great progress this month.',['done','made','taken'],1,'Progress pasangannya make. Bentuk ketiganya made.']],
+['n','Benda Tak Terhitung',['Saya butuh beberapa informasi.','I need some <b>information</b>.','Informasi bisa dihitung nggak? Satu informasi, dua informasi. Di kita sih bisa. | Di bahasa Inggris nggak bisa. Jadi nggak pernah dapat S.'],['information, equipment, furniture, advice','Hafalin geng ini. Nggak ada A di depan, nggak ada S di belakang.'],['The <b>equipment</b> is new.','Peralatannya baru.','Alatnya banyak, tapi tetap dianggap satu. Jadi is.'],['She gave me two <b>pieces of advice</b>.','Dia memberi saya dua nasihat.','Mau dihitung? Pinjam kata pieces.'],['We bought new <b>furnitures</b>.','We bought new <b>furniture</b>.','Furniture nggak pernah pakai S.'],['The office needs new ___.',['equipments','equipment','an equipment'],1,'Equipment nggak bisa dihitung. Polos aja.']],
+['n','Few, A Few, Little, A Little',['Ada beberapa kursi. / Hampir nggak ada kursi.','<b>a few</b> seats / <b>few</b> seats','Beda satu huruf doang, tapi suasananya kebalik. | Pakai A artinya masih ada. Tanpa A, artinya hampir habis.'],['<b>few</b> = terhitung · <b>little</b> = tak terhitung','Ada A-nya, kabar baik. Nggak ada, kabar buruk.'],['We still have <b>a few</b> tickets.','Kami masih punya beberapa tiket.','Tenang, masih ada.'],['There is <b>little</b> time left.','Waktunya tinggal sedikit sekali.','Ini tandanya harus buru-buru.'],['I have <b>a few</b> money.','I have <b>a little</b> money.','Money nggak bisa dihitung, jadi little.'],['Only ___ people came, so we canceled the event.',['a little','few','little'],1,'Orang bisa dihitung, dan yang datang hampir nggak ada. Jadi few.']],
+['n','Another, Other, The Other',['Yang lain.','<b>another</b> / <b>other</b> / <b>the other</b>','Kita cuma punya "yang lain". Gampang. | Mereka punya tiga, tergantung sisanya berapa.'],['<b>another</b> + satu · <b>other</b> + banyak','Another itu gabungan an sama other. Makanya cuma buat satu benda.'],['Could I have <b>another</b> cup?','Boleh minta satu cangkir lagi?','Tambah satu lagi.'],['<b>Other</b> companies offer lower prices.','Perusahaan lain menawarkan harga lebih murah.','Perusahaannya banyak, jadi other.'],['I need <b>another</b> documents.','I need <b>other</b> documents.','Documents jamak, nggak cocok sama another.'],['One printer is broken, but ___ one works.',['other','the other','others'],1,'Printernya cuma dua, dan sisanya udah pasti yang itu. Jadi the other.']],
+['n','Each, Every, All',['Setiap karyawan, semua karyawan.','<b>every</b> employee, <b>all</b> employees','Setiap karyawan itu orangnya banyak, kan? | Tapi bahasa Inggris ngelihatnya satu per satu. Jadi bendanya tunggal.'],['each / every + <b>tunggal</b> · all + <b>jamak</b>','Kata kerjanya juga ikut. Every pakai is, all pakai are.'],['<b>Every</b> employee <b>has</b> a badge.','Setiap karyawan punya tanda pengenal.','Employee tanpa S, dan pakai has.'],['<b>All</b> employees <b>have</b> badges.','Semua karyawan punya tanda pengenal.','Bandingin sama yang ini.'],['Every <b>employees have</b> a badge.','Every <b>employee has</b> a badge.','Every selalu tunggal.'],['Each of the rooms ___ a projector.',['have','has','having'],1,'Yang dihitung each, satu per satu. Jadi has.']],
+['n','Both, Either, Neither',['Dua-duanya, salah satu, nggak dua-duanya.','<b>both</b>, <b>either</b>, <b>neither</b>','Tiga kata ini cuma main kalau pilihannya dua. | Dua-duanya, salah satu, atau nggak ada sama sekali.'],['both + <b>jamak</b> · either / neither + <b>tunggal</b>','Cuma both yang jamak.'],['<b>Both</b> offers <b>are</b> attractive.','Kedua tawaran itu menarik.','Dua-duanya oke.'],['<b>Neither</b> answer <b>is</b> correct.','Tidak satu pun dari kedua jawaban itu benar.','Dua-duanya salah.'],['<b>Neither</b> answers are correct.','<b>Neither</b> answer is correct.','Neither diikuti benda tunggal.'],['You can park on ___ side of the street.',['both','either','all'],1,'Side-nya tunggal, dan boleh pilih salah satu. Jadi either.']],
+['n','Some vs Any',['Ada beberapa pertanyaan? Nggak ada.','Do you have <b>any</b> questions?','Dua-duanya artinya beberapa. Yang beda jenis kalimatnya. | Some buat kalimat biasa, any buat tanya dan negatif.'],['<b>some</b> (+) · <b>any</b> (?) dan (−)','Kecuali kalau kamu nawarin sesuatu, pakainya some.'],['We don\'t have <b>any</b> meetings today.','Kami tidak ada rapat hari ini.','Kalimat negatif, jadi any.'],['Would you like <b>some</b> coffee?','Mau kopi?','Ini nawarin. Jadi some, walaupun kalimat tanya.'],['There aren\'t <b>some</b> seats left.','There aren\'t <b>any</b> seats left.','Udah ada not, jadi pakai any.'],['The store does not have ___ umbrellas in stock.',['some','any','no'],1,'Kalimatnya negatif. Pakai any.']],
+['n','Everyone, Someone, No One',['Semua orang sudah siap.','Everyone <b>is</b> ready.','Semua orang, berarti banyak, dong? Pakai are? | Ternyata nggak. Everyone dianggap satu kesatuan.'],['every- / some- / any- / no- = <b>tunggal</b>','Everyone, someone, nobody, everything. Semuanya pakai is.'],['Someone <b>has</b> left a bag here.','Ada yang meninggalkan tas di sini.','Satu orang, entah siapa.'],['Nobody <b>knows</b> the password.','Tidak ada yang tahu kata sandinya.','Kata kerjanya pakai S.'],['Everyone <b>are</b> here.','Everyone <b>is</b> here.','Ingat, satu kesatuan.'],['Nothing ___ been decided yet.',['have','has','are'],1,'Nothing termasuk tunggal. Jadi has.']],
+['a','As ... As',['Sama murahnya dengan yang itu.','It is <b>as cheap as</b> that one.','Dua barang, sama persis levelnya. Nggak ada yang menang. | Kata sifatnya dijepit dua as, kayak roti lapis.'],['as + <b>adj polos</b> + as','Di tengahnya jangan ditambah E R.'],['The new office is <b>as big as</b> the old one.','Kantor baru sama besarnya dengan yang lama.','Ukurannya sama.'],['This model is <b>not as fast as</b> that one.','Model ini tidak secepat yang itu.','Tambah not, artinya kalah.'],['It is as <b>cheaper</b> as that one.','It is as <b>cheap</b> as that one.','Kalau sama, ngapain pakai lebih?'],['Please reply as ___ as possible.',['quick','quickly','quicker'],1,'Yang diterangin kata kerja reply. Jadi pakai L Y.']],
+['a','Always, Usually, Never: Taruh di Mana?',['Saya selalu cek email.','I <b>always</b> check my email.','Saya selalu cek. Posisinya sama kayak bahasa kita, kan? | Tapi begitu ketemu to be, dia pindah tempat.'],['<b>sebelum</b> kata kerja · <b>setelah</b> to be','Dua posisi itu aja yang perlu diingat.'],['She <b>usually</b> arrives early.','Dia biasanya datang lebih awal.','Sebelum kata kerja arrives.'],['He is <b>never</b> late.','Dia tidak pernah terlambat.','Ada is, jadi never di belakangnya.'],['He <b>always is</b> busy.','He <b>is always</b> busy.','To be duluan, baru always.'],['Our staff ___ available on weekends.',['are usually','usually are','usually'],0,'To be-nya duluan, usually nyusul.']],
+['a','Hard vs Hardly, Late vs Lately',['Dia bekerja keras.','He works <b>hard</b>.','Biasanya, kata sifat ditambah L Y jadi keterangan. | Tapi hard udah jadi keterangan. Kalau ditambah L Y, artinya malah kebalik.'],['<b>hardly</b> = hampir tidak · <b>lately</b> = akhir-akhir ini','Ini bukan versi L Y-nya. Ini kata yang beda.'],['I could <b>hardly</b> hear him.','Saya hampir tidak bisa mendengarnya.','Suaranya pelan banget.'],['Sales have increased <b>lately</b>.','Penjualan meningkat akhir-akhir ini.','Bukan terlambat, ya.'],['She works <b>hardly</b> every day.','She works <b>hard</b> every day.','Kasihan, udah kerja keras malah dibilang hampir nggak kerja.'],['The train arrived twenty minutes ___.',['lately','late','later'],1,'Datangnya terlambat. Jadi late, tanpa L Y.']],
+['a','So vs Such',['Rapatnya lama banget.','It was <b>such</b> a long meeting.','Dua-duanya artinya "banget". | Lihat belakangnya. Ada bendanya atau nggak?'],['<b>so</b> + adj · <b>such</b> + (a) adj + <b>noun</b>','Ada benda, pakai such. Cuma sifat, pakai so.'],['The meeting was <b>so</b> long.','Rapatnya lama sekali.','Cuma long, nggak ada bendanya.'],['It was <b>so</b> noisy <b>that</b> I left.','Saking berisiknya, saya pergi.','So ketemu that, artinya saking.'],['It was <b>so</b> a good idea.','It was <b>such</b> a good idea.','Ada benda, yaitu idea. Jadi such.'],['The hotel offers ___ excellent service that guests return.',['so','such','very'],1,'Ada benda, service. Jadi such.']],
+['a','Too vs Enough',['Terlalu kecil. Cukup besar.','<b>too</b> small, big <b>enough</b>','Terlalu dan cukup. Di kita, dua-duanya di depan. | Di bahasa Inggris, enough minta di belakang.'],['<b>too</b> + adj · adj + <b>enough</b>','Tapi kalau ketemu benda, enough balik lagi ke depan.'],['The room is <b>too</b> small for us.','Ruangannya terlalu kecil untuk kami.','Kelewatan, jadi nggak muat.'],['She is experienced <b>enough</b> to lead.','Dia cukup berpengalaman untuk memimpin.','Sifatnya dulu, baru enough.'],['The box is <b>enough big</b>.','The box is <b>big enough</b>.','Enough di belakang sifat.'],['We do not have ___ to finish today.',['time enough','enough time','too time'],1,'Time itu benda. Jadi enough di depannya.']],
+['a','The More, The Better',['Makin cepat, makin baik.','<b>The sooner</b>, <b>the better</b>.','Makin ini, makin itu. Kita sering banget pakai. | Di bahasa Inggris, dua-duanya dikasih the.'],['<b>the</b> + comparative, <b>the</b> + comparative','The-nya dua, lebihnya juga dua.'],['<b>The more</b> you practice, <b>the easier</b> it gets.','Makin sering latihan, makin gampang.','Ini nasihat buat kamu juga.'],['<b>The larger</b> the order, <b>the lower</b> the price.','Makin besar pesanan, makin murah harganya.','Sering muncul di soal tentang diskon.'],['<b>More</b> you wait, the worse it gets.','<b>The more</b> you wait, the worse it gets.','The yang pertama jangan lupa.'],['The earlier you book, ___ you pay.',['less','the less','the least'],1,'Pasangannya the earlier. Jadi the less.']],
+['p','In, On, At untuk Tempat',['Di Jakarta, di meja, di pintu.','<b>in</b> Jakarta, <b>on</b> the desk, <b>at</b> the door','Lagi-lagi "di" yang serba bisa. | Buat tempat, bayangin bentuknya: ruang, permukaan, atau titik.'],['<b>in</b> ruang · <b>on</b> permukaan · <b>at</b> titik','Di dalam sesuatu, di atas sesuatu, atau di satu titik.'],['The files are <b>in</b> the drawer.','Berkasnya ada di laci.','Laci itu ruang.'],['Our office is <b>on</b> the third floor.','Kantor kami di lantai tiga.','Lantai dianggap permukaan.'],['She is <b>in</b> the reception desk.','She is <b>at</b> the reception desk.','Kalau in, artinya dia ada di dalam mejanya.'],['Please sign your name ___ the bottom of the page.',['in','at','on'],1,'Bagian bawah halaman itu satu titik. Jadi at.']],
+['p','By vs Until',['Sampai Jumat.','<b>by</b> Friday / <b>until</b> Friday','Kirim paling lambat Jumat. Tunggu sampai Jumat. | Satu sekali beres, satu lagi berlangsung terus. Itu bedanya.'],['<b>by</b> = tenggat · <b>until</b> = berlangsung terus','Coba tanya: kegiatannya sekali jadi, atau jalan terus?'],['Please pay <b>by</b> Friday.','Mohon bayar paling lambat Jumat.','Bayar cuma sekali.'],['The store is open <b>until</b> nine.','Tokonya buka sampai jam sembilan.','Bukanya terus-terusan.'],['Submit the form <b>until</b> Monday.','Submit the form <b>by</b> Monday.','Ngumpulin formulir kan sekali doang.'],['The offer is valid ___ the end of the month.',['by','until','in'],1,'Berlakunya terus-terusan sampai akhir bulan. Jadi until.']],
+['p','Adjective + Preposisi',['Bertanggung jawab atas, tertarik pada.','responsible <b>for</b>, interested <b>in</b>','Kenapa for? Kenapa in? Jujur, nggak ada alasannya. | Mereka memang jodohnya. Tinggal dihafal berpasangan.'],['responsible <b>for</b> · interested <b>in</b> · aware <b>of</b>','Tambah satu lagi: familiar with.'],['She is <b>responsible for</b> training.','Dia bertanggung jawab atas pelatihan.','Responsible, jodohnya for.'],['We are <b>aware of</b> the problem.','Kami menyadari masalahnya.','Aware, jodohnya of.'],['I am familiar <b>to</b> this software.','I am familiar <b>with</b> this software.','Kalau kamu yang kenal, pakai with.'],['All staff are eligible ___ the bonus.',['to','for','of'],1,'Eligible, jodohnya for kalau ketemu benda.']],
+['p','Verb + Preposisi',['Tergantung pada harga.','It <b>depends on</b> the price.','Tergantung dari apa? Kita pakai "dari" atau "pada". | Mereka pakai on. Nggak nyambung, tapi begitulah.'],['depend <b>on</b> · comply <b>with</b> · apply <b>for</b>','Sekalian hafal: consist of.'],['He <b>applied for</b> the position.','Dia melamar posisi itu.','Melamar kerja itu apply for.'],['All products must <b>comply with</b> the rules.','Semua produk harus mematuhi aturan.','Ini langganan Part lima.'],['We <b>discussed about</b> the plan.','We <b>discussed</b> the plan.','Discuss itu jomblo. Nggak butuh about.'],['The committee consists ___ six members.',['from','of','with'],1,'Consist, jodohnya of.']],
+['k','Where, When, Why sebagai Penghubung',['Kota tempat saya lahir.','the city <b>where</b> I was born','Tempat saya lahir. Hari kita ketemu. | Buat nyambung tempat dan waktu, pakai where dan when.'],['tempat + <b>where</b> · waktu + <b>when</b>','Setelahnya kalimat lengkap, ada subjek dan kata kerjanya.'],['This is the room <b>where</b> we hold meetings.','Ini ruangan tempat kami rapat.','Ruangan, jadi where.'],['Friday is the day <b>when</b> we get paid.','Jumat adalah hari kami gajian.','Hari favorit semua orang.'],['the office <b>which</b> I work','the office <b>where</b> I work','Kalau pakai which, harus ada in-nya. Lebih gampang pakai where.'],['The hotel ___ the conference took place was full.',['which','where','when'],1,'Belakangnya kalimat lengkap, dan ini tempat. Jadi where.']],
+['k','Klausa yang Dipendekkan',['Orang yang berdiri di sana.','the man <b>standing</b> there','Orang yang berdiri di sana. Yang-nya bisa dibuang, lho. | Hasilnya lebih pendek, dan TOEIC suka banget sama yang begini.'],['aktif → <b>V-ing</b> · pasif → <b>V3</b>','Dia ngelakuin sendiri, pakai I N G. Dia dikenai, pakai bentuk ketiga.'],['Employees <b>working</b> overtime will get a bonus.','Karyawan yang lembur akan dapat bonus.','Karyawannya yang kerja.'],['The report <b>written</b> by Maria was excellent.','Laporan yang ditulis Maria bagus sekali.','Laporannya ditulis.'],['the documents <b>sending</b> yesterday','the documents <b>sent</b> yesterday','Dokumen nggak bisa ngirim dirinya sendiri.'],['Passengers ___ to Surabaya should go to gate five.',['travel','traveling','traveled'],1,'Penumpangnya yang bepergian. Aktif, jadi I N G.']],
+['k','Both...And, Either...Or, Not Only...But Also',['Baik murah maupun cepat.','<b>both</b> cheap <b>and</b> fast','Kata-kata ini nggak pernah jalan sendirian. Selalu berdua. | Lihat yang satu, langsung cari pasangannya.'],['both–<b>and</b> · either–<b>or</b> · neither–<b>nor</b>','Satu lagi: not only, pasangannya but also.'],['You can pay <b>either</b> by card <b>or</b> in cash.','Kamu bisa bayar pakai kartu atau tunai.','Pilih salah satu.'],['She is <b>not only</b> smart <b>but also</b> friendly.','Dia bukan cuma pintar, tapi juga ramah.','Paket lengkap.'],['<b>Neither</b> the phone <b>or</b> the laptop works.','<b>Neither</b> the phone <b>nor</b> the laptop works.','Neither itu setianya sama nor.'],['The hotel is ___ comfortable and affordable.',['either','both','neither'],1,'Belakangnya ada and. Pasangannya both.']],
+['k','To, In Order To, So That',['Supaya tidak terlambat.','<b>so that</b> we won\'t be late','Buat ngomongin tujuan, kita pakai supaya atau untuk. | Di bahasa Inggris, lagi-lagi lihat belakangnya.'],['to / in order to + <b>V1</b> · so that + <b>kalimat</b>','Ada subjeknya? Pakai so that.'],['He called <b>to confirm</b> the order.','Dia menelepon untuk mengonfirmasi pesanan.','Langsung kata kerja.'],['Speak slowly <b>so that</b> everyone can understand.','Bicara pelan supaya semua orang paham.','Ada subjek everyone, jadi so that.'],['I came here <b>for meet</b> you.','I came here <b>to meet</b> you.','For nggak bisa langsung ketemu kata kerja polos.'],['We left early ___ avoid the traffic.',['so that','in order to','because of'],1,'Belakangnya langsung kata kerja. Jadi in order to.']],
+['k','However, Therefore, Moreover',['Mahal. Namun, kualitasnya bagus.','It is expensive. <b>However</b>, the quality is good.','Ini kata penyambung antar kalimat. Langganan Part enam. | Baca dulu kalimat sebelum dan sesudahnya. Berlawanan, akibat, atau nambah?'],['<b>However</b> lawan · <b>Therefore</b> akibat · <b>Moreover</b> tambah','Tiga ini paling sering keluar.'],['Sales fell. <b>Therefore</b>, we cut costs.','Penjualan turun. Karena itu, kami memangkas biaya.','Yang kedua akibat dari yang pertama.'],['The job is interesting. <b>Moreover</b>, it pays well.','Pekerjaannya menarik. Selain itu, gajinya bagus.','Dua-duanya kabar baik, jadi nambah.'],['<b>However</b> it rained, we went out.','<b>Although</b> it rained, we went out.','However nggak bisa nyambungin dua kalimat jadi satu. Itu tugasnya although.'],['The flight was delayed. ___, we missed the meeting.',['However','Therefore','Moreover'],1,'Telat rapat itu akibatnya. Jadi therefore.']],
+['k','That, What, Whether',['Apa yang dia bilang itu benar.','<b>What</b> he said is true.','Satu kalimat utuh bisa jadi subjek. Keren, kan? | Tinggal pilih pembukanya: that, what, atau whether.'],['<b>what</b> = hal yang · <b>whether</b> = apakah · <b>that</b> = bahwa','What dipakai kalau kalimat di belakangnya masih bolong.'],['I don\'t know <b>whether</b> he will come.','Saya tidak tahu apakah dia akan datang.','Iya atau nggak? Pakai whether.'],['The report shows <b>that</b> sales are rising.','Laporan menunjukkan bahwa penjualan naik.','Kalimat belakangnya udah lengkap, jadi that.'],['I agree with <b>that</b> you said.','I agree with <b>what</b> you said.','Bilang apa? Masih bolong. Jadi what.'],['Please let us know ___ you can attend.',['what','whether','that'],1,'Bisa atau nggak? Whether.']],
+['k','Pertanyaan di Dalam Kalimat',['Boleh tahu tokonya di mana?','Do you know where the store <b>is</b>?','Tokonya di mana? Itu nanya langsung. | Tapi kalau diawali "boleh tahu", urutannya balik jadi kalimat biasa.'],['kata tanya + <b>S + V</b>','Subjek dulu, baru kata kerja. Do, does, did-nya hilang.'],['Can you tell me what time it <b>is</b>?','Boleh tahu jam berapa sekarang?','Lihat, is-nya pindah ke ujung.'],['I wonder where he <b>went</b>.','Saya penasaran dia pergi ke mana.','Did-nya udah nggak kepakai.'],['Do you know where <b>is the store</b>?','Do you know where <b>the store is</b>?','Do you know-nya udah jadi pertanyaan. Sisanya normal aja.'],['Could you tell me when the train ___?',['does leave','leaves','leave'],1,'Urutannya kalimat biasa. The train leaves.']],
+['k','There Is / There Are',['Ada masalah.','<b>There is</b> a problem.','Ada masalah. Kita mulai langsung dari "ada". | Mereka mulai dari there. Jangan diterjemahin jadi have, ya.'],['there <b>is</b> + satu · there <b>are</b> + banyak','Lihat benda setelahnya, bukan there-nya.'],['<b>There are</b> two messages for you.','Ada dua pesan untukmu.','Pesannya dua, jadi are.'],['<b>There was</b> an error in the invoice.','Ada kesalahan di faktur.','Masa lalu, tinggal ganti was.'],['In this office <b>have</b> ten people.','<b>There are</b> ten people in this office.','Have artinya punya, bukan ada.'],['There ___ several reasons for the delay.',['is','are','has'],1,'Alasannya beberapa. Jadi are.']],
+['k','Wish: Andai Saja',['Andai saya punya waktu.','I wish I <b>had</b> more time.','Andai aja punya waktu. Kenyataannya? Nggak punya. | Karena cuma angan-angan, kata kerjanya dimundurin.'],['wish + <b>V2</b> · wish + <b>had V3</b>','Yang pertama buat sekarang, yang kedua buat penyesalan masa lalu.'],['I wish I <b>knew</b> the answer.','Andai saya tahu jawabannya.','Sekarang nggak tahu.'],['She wishes she <b>had taken</b> the job.','Dia menyesal tidak mengambil pekerjaan itu.','Udah lewat, tinggal nyesel.'],['I wish I <b>have</b> a car.','I wish I <b>had</b> a car.','Setelah wish, mundur satu langkah.'],['I wish I ___ speak Japanese.',['can','could','will'],1,'Can mundur jadi could.']],
+['k','Kalimat Terbalik (Inversion)',['Belum pernah saya lihat ini.','Never <b>have I seen</b> this.','Biasanya, I have never seen this. Biasa aja. | Kalau never dilempar ke depan biar dramatis, sisanya ikut kebalik.'],['Never, Rarely, Only then + <b>aux + S</b>','Bentuknya jadi kayak kalimat tanya, padahal bukan.'],['Rarely <b>does he complain</b>.','Jarang sekali dia mengeluh.','Muncul does, kayak lagi nanya.'],['<b>Had I known</b>, I would have called.','Andai saya tahu, saya pasti menelepon.','Ini if yang disembunyiin.'],['Never <b>I have seen</b> this.','Never <b>have I seen</b> this.','Have-nya harus loncat ke depan I.'],['___ you need any help, please contact us.',['Should','Would','If had'],0,'Ini versi sopan dari if you should need. If-nya hilang, should maju ke depan.']],
+['j','Affect vs Effect',['Cuaca memengaruhi penjualan.','The weather <b>affects</b> sales.','Bunyinya mirip, tulisannya beda satu huruf. | Kuncinya: affect itu kata kerja, effect itu kata benda.'],['<b>affect</b> = memengaruhi · <b>effect</b> = pengaruh','A buat aksi. E buat efek.'],['The delay <b>affected</b> many customers.','Keterlambatan itu berdampak ke banyak pelanggan.','Ini kata kerja.'],['The new policy had a positive <b>effect</b>.','Kebijakan baru itu berdampak positif.','Depannya sifat, jadi ini benda.'],['Smoking <b>effects</b> your health.','Smoking <b>affects</b> your health.','Butuh kata kerja di sini.'],['The change had no ___ on the schedule.',['affect','effect','effective'],1,'Setelah had no, butuh benda. Jadi effect.']],
+['j','Rise vs Raise',['Harga naik. Kami menaikkan harga.','Prices <b>rise</b>. We <b>raise</b> prices.','Naik sendiri, atau dinaikkan orang? | Rise naik sendiri. Raise butuh korban, eh, butuh objek.'],['<b>rise</b> tanpa objek · <b>raise</b> + objek','Bentuk lampaunya: rose, dan raised.'],['Costs <b>rose</b> last year.','Biaya naik tahun lalu.','Naik sendiri.'],['The company <b>raised</b> salaries.','Perusahaan menaikkan gaji.','Yang dinaikin gajinya.'],['The company <b>rose</b> its prices.','The company <b>raised</b> its prices.','Ada objeknya, jadi raised.'],['Sales have ___ sharply this quarter.',['raised','risen','rose'],1,'Nggak ada objek, dan ada have. Jadi risen.']],
+['j','Borrow vs Lend',['Boleh pinjam pulpen?','Can I <b>borrow</b> your pen?','Kita cuma punya satu kata: pinjam. Mau ngasih atau nerima, sama aja. | Mereka bedain arahnya.'],['<b>borrow</b> = pinjam dari · <b>lend</b> = meminjamkan','Borrow masuk ke kamu. Lend keluar dari kamu.'],['She <b>borrowed</b> money from the bank.','Dia meminjam uang dari bank.','Uangnya masuk.'],['Could you <b>lend</b> me your charger?','Bisa pinjami saya charger-mu?','Kamu yang ngasih.'],['Can you <b>borrow</b> me a pen?','Can you <b>lend</b> me a pen?','Pulpennya keluar dari dia. Jadi lend.'],['The bank agreed to ___ us the money.',['borrow','lend','rent'],1,'Banknya yang ngasih pinjaman. Jadi lend.']],
+['j','Economic vs Economical',['Pertumbuhan ekonomi. Mobil irit.','<b>economic</b> growth, an <b>economical</b> car','Beda di ujungnya doang, artinya udah ke mana-mana. | Yang satu soal ekonomi negara, yang satu soal irit.'],['<b>economic</b> = ekonomi · <b>economical</b> = hemat','Yang lebih panjang malah yang hemat.'],['The country faces <b>economic</b> problems.','Negara itu menghadapi masalah ekonomi.','Soal ekonomi.'],['Small cars are more <b>economical</b>.','Mobil kecil lebih irit.','Soal irit bensin.'],['an <b>economic</b> way to travel','an <b>economical</b> way to travel','Maksudnya cara jalan-jalan yang hemat, kan?'],['Printing on both sides is more ___.',['economic','economical','economy'],1,'Cetak bolak-balik itu hemat. Jadi economical.']],
+['j','Advice vs Advise',['Dia memberi saya nasihat.','He gave me some <b>advice</b>.','Satu pakai C, satu pakai S. | Yang pakai C itu bendanya. Yang pakai S itu kata kerjanya.'],['advi<b>c</b>e = nasihat · advi<b>s</b>e = menasihati','Bunyinya juga beda. Yang kata kerja, ujungnya mendengung.'],['Thank you for your <b>advice</b>.','Terima kasih atas nasihatnya.','Setelah your, butuh benda.'],['We <b>advise</b> you to book early.','Kami menyarankan kamu memesan lebih awal.','Ini kata kerjanya.'],['He gave me good <b>advise</b>.','He gave me good <b>advice</b>.','Yang dikasih itu benda.'],['Our lawyer ___ us not to sign.',['advice','advised','advices'],1,'Butuh kata kerja di sini. Advised.']],
+['j','Tebak Jenis Kata dari Akhiran',['decide → decision → decisive','decide → <b>decision</b> → <b>decisive</b>','Nggak tahu artinya? Tenang. Lihat ekornya aja. | Di Part lima, ekor kata udah cukup buat jawab banyak soal.'],['-tion, -ment, -ness = <b>noun</b> · -ive, -ful, -ous = <b>adj</b> · -ly = <b>adv</b>','Tiga geng ekor ini wajib hafal.'],['We made a <b>decision</b>.','Kami membuat keputusan.','Ekornya T I O N, berarti benda.'],['She is very <b>productive</b>.','Dia sangat produktif.','Ekornya I V E, berarti sifat.'],['The <b>develop</b> of the app took a year.','The <b>development</b> of the app took a year.','Setelah the, butuh benda. Tambah ekor M E N T.'],['The marketing campaign was very ___.',['success','successful','successfully'],1,'Setelah was very, butuh sifat. Ekornya F U L.']]
+];
+const GSC=[['t','Tenses',[0,1,2,3,4]],['v','Kata kerja',[12,13,5,10,19]],['n','Kata benda',[14,17]],['a','Sifat & keterangan',[6,11,16]],['p','Preposisi',[7]],['k','Kalimat',[8,9,15,18]],['j','Kata yang ketuker',[]]];
+GSM.forEach(m=>{const pl=h=>h.replace(/<[^>]+>/g,''),[c,t,A,R,X,Y,W,Q]=m,i=GSD.length,at=(n,e)=>n+' | @'+pl(e);
+ GSD.push(['gs-'+(i+1),t,[{k:'c',h:'Beda bahasa',a:['Bahasa Indonesia',A[0]],b:['English',A[1]]},{k:'r',h:'Rumus',f:R[0]},{k:'x',h:'Contoh',en:X[0],id:X[1]},{k:'x',h:'Contoh',en:Y[0],id:Y[1]},{k:'w',h:'Jebakan',bad:W[0],good:W[1]},{k:'q',h:'Coba jawab',q:Q[0],o:Q[1],a:Q[2]}]]);
+ GSN.push([at(A[2],m[8]||A[1].replace(/ → /g,', ').replace(/ \/ /g,', ')),R[1],at(X[2],X[0]),at(Y[2],Y[0]),at(W[2],W[1]),Q[3]]);
+ GSC.find(x=>x[0]===c)[2].push(i)});
+const GSO=GSC.flatMap(x=>x[2]);
+
+/* ===== WD: sidebar ikon piksel + Beranda dunia blok (semua gambar digambar kode, orisinal) ===== */
+const IC={
+beranda:['.....##.....','....####....','...##oo##...','..##oooo##..','.##oooooo##.','##oooooooo##','.#oooooooo#.','.#ooo##ooo#.','.#ooo##ooo#.','.#ooo##ooo#.','.##########.','............'],
+peta:['............','##...###...#','#o###ooo###o','#ooo#ooo#oo#','#ooo#ooo#oo#','#o#o#ooo#oo#','#oo##o#o#oo#','#ooo##oo#oo#','#ooo#ooo#oo#','#o###ooo###o','##...###...#','............'],
+grammar:['.........##.','........#oo#','.......#ooo#','......#ooo#.','.....#ooo#..','....#ooo#...','...#ooo#....','..#ooo#.....','..##o#......','..###.......','............','.##########.'],
+vocab:['............','.####..####.','#oooo##oooo#','#o##o##o##o#','#oooo##oooo#','#o##o##o##o#','#oooo##oooo#','#o##o##o##o#','#oooo##oooo#','#####oo#####','.....##.....','............'],
+verb:['......###...','.....#oo#...','....#oo#....','...#oo#.....','..#ooo####..','..####ooo#..','.....#oo#...','....#oo#....','....#o#.....','...#o#......','...##.......','...#........'],
+listening:['...######...','..#......#..','.#........#.','.#........#.','###......###','#o#......#o#','#oo#....#oo#','#oo#....#oo#','#oo#....#oo#','.##......##.','............','............'],
+reading:['..########..','.#oooooooo#.','.#o######o#.','.#oooooooo#.','.#o####ooo#.','.#oooooooo#.','.#o######o#.','.#oooooooo#.','.#o###oooo#.','.#oooooooo#.','..########..','............'],
+speaking:['....####....','...#oooo#...','...#oooo#...','...#oooo#...','...#oooo#...','.#.#oooo#.#.','.#..####..#.','..#......#..','...######...','.....##.....','.....##.....','...######...'],
+writing:['............','##########..','#oooooooo#..','#o####ooo#..','#oooooooo#..','#o###oo##...','#ooooo#oo#..','#o##o#oo#...','#oo#oo##....','#oo###oo#...','#########...','............'],
+conversation:['.########...','#oooooooo#..','#o#o##o#o#..','#oooooooo#..','#oooooooo###','.##o####oooo','..#o#..#oo#o','..##...#oooo','.......####o','..........##','............','............'],
+cinema:['##.##.##.###','#.##.##.##.#','############','#oooooooooo#','#ooo##ooooo#','#ooo####ooo#','#ooo#####oo#','#ooo####ooo#','#ooo##ooooo#','#oooooooooo#','############','............'],
+tryout:['....####....','.....##.....','...######...','..#oooooo#..','.#ooo##ooo#.','.#ooo##ooo#.','.#ooo####o#.','.#oooooooo#.','.#oooooooo#.','..#oooooo#..','...######...','............'],
+boss:['#..........#','##...##...##','.##########.','.#oooooooo#.','.#o##oo##o#.','.#o##oo##o#.','.#oooooooo#.','.#oo####oo#.','..#o#oo#o#..','..#oooooo#..','...######...','............'],
+menu:['............','############','############','............','............','############','############','............','............','############','############','............'],
+logo:['............','.oooooooooo.','.oooooooooo.','.##########.','.####oo####.','.##oooooo##.','.####oo####.','.####oo####.','.####oo####.','.####oo####.','.##########.','............']};
+const pxi=n=>{let a='',b='';IC[n].forEach((r,y)=>{for(let x=0;x<12;x++){const c=r[x];if(c==='#')a+=`M${x} ${y}h1v1h-1z`;else if(c==='o')b+=`M${x} ${y}h1v1h-1z`}});return `<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path class="o" d="${b}" fill="currentColor"/><path d="${a}" fill="currentColor"/></svg>`};
+(()=>{
+ const G=[['',[['beranda','Beranda'],['peta','Peta perjalanan']]],['Belajar',[['grammar','Grammar'],['vocab','Vocab'],['verb','V1 V2 V3']]],['Latihan',[['listening','Listening'],['reading','Reading'],['speaking','Speaking'],['writing','Writing']]],['Main',[['conversation','Conversation'],['cinema','Cinema']]],['Uji diri',[['tryout','Tryout'],['boss','Boss']]]];
+ const logo=pxi('logo').replace('class="o" ','style="color:#6cbb47" ').replace(/<path d/,'<path style="color:#8b5e3c" d');
+ $('#nav').innerHTML=`<div class="nbr">${logo}TOEIC Hunter</div>`+G.map(([h,l])=>(h?`<div class="ngr">${h}</div>`:'')+l.map(([k,t])=>`<a href="#${k}">${pxi(k)}${t}</a>`).join('')).join('')+`<a href="#profil" class="nme" id="nme"></a>`;
+ const m=$('#wd-menu');m.innerHTML=pxi('menu');
+ const mo=o=>{document.body.classList.toggle('mo',o);m.setAttribute('aria-expanded',o)};
+ m.onclick=e=>{e.stopPropagation();mo(!document.body.classList.contains('mo'))};
+ document.addEventListener('click',e=>{if(document.body.classList.contains('mo')&&(!e.target.closest('#nav')||e.target.closest('#nav a')))mo(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape')mo(false)});
+})();
+function navMe(){const r=rankOf(S.xp),l=lvlOf(S.xp),a=lvlXp(l),b=lvlXp(l+1);$('#nme').innerHTML=`<span class="av">${r[0]}</span><b>${esc(S.name||'Profil')}</b><small>Rank ${r[0]}, level ${l}</small><span class="xb"><i style="width:${(S.xp-a)/(b-a)*100}%"></i></span>`}
+const _tb=topBar;topBar=function(){_tb();navMe()};
+const WD=(()=>{
+ const hs=(a,b)=>{const v=Math.sin(a*12.9898+(b||0)*78.233)*43758.5453;return v-Math.floor(v)};
+ const PAL={
+  pagi:{n:'pagi',sky:['#8fcbe8','#a9d9ec','#c6e6ec','#e3efdf','#fbe9c0'],sun:['#fff3c4',.80,.22],far:'#a5cbd0',mid:'#86b89a',g:['#7ccb4f','#5fae3c','#478a30'],lit:0},
+  siang:{n:'siang',sky:['#6fbde6','#86caec','#a2d7ef','#bfe4f2','#dcf0f0'],sun:['#fff6cf',.72,.13],far:'#9ac6d6',mid:'#7db893',g:['#7ccb4f','#5fae3c','#478a30'],lit:0},
+  sore:{n:'sore',sky:['#f6b06a','#f8bd76','#fbcb85','#fdd998','#fee6b0'],sun:['#fff0b8',.76,.34],far:'#d99a76',mid:'#a88a5c',g:['#a3bb48','#7f9c37','#5f7a2c'],lit:1},
+  malam:{n:'malam',sky:['#14233f','#1a2d4d','#22395c','#2b476b','#37567a'],sun:['#f3f0d8',.80,.15],far:'#2c4a66',mid:'#274a4b',g:['#3f7d49','#30653b','#244e2e'],lit:1}};
+ const tod=()=>{const h=new Date().getHours();return h>=5&&h<10?'pagi':h>=10&&h<15?'siang':h>=15&&h<19?'sore':'malam'};
+ let C,c,B,F,W,H,P,T,X=[],pal,fr=0,tm=0;
+ const R=(k,x,y,w,h,f)=>{k.fillStyle=f;k.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+ function tree(k,x,y,s,g){R(k,x-1,y-7*s,3,7*s,'#6a4628');[[9,5,-6],[11,5,-11],[7,4,-15]].forEach(([w,h,o],i)=>{w=Math.round(w*s);R(k,x-w/2,y+o*s-h*s,w,h*s+1,g[i>1?0:1]);R(k,x-w/2,y+o*s-h*s,w*.45,h*s*.4,g[0]);R(k,x-w/2,y+o*s-1,w,1,g[2])})}
+ function flag(k,x,y,f,w){R(k,x,y-15,1,15,'#4b3524');R(k,x+1,y-15,7,2,f);R(k,x+1,y-13+w,7,2,f);R(k,x+1,y-11,4,1,f)}
+ function cabin(k,x,y){R(k,x,y-11,20,11,'#a9713f');for(let i=2;i<11;i+=3)R(k,x,y-i,20,1,'#875730');R(k,x-3,y-14,26,3,'#8f3f30');R(k,x-1,y-17,22,3,'#a34d3a');R(k,x+3,y-20,14,3,'#8f3f30');R(k,x+15,y-23,3,5,'#8b8d8b');R(k,x+8,y-7,4,7,'#5b3a20');[2,14].forEach(o=>{R(k,x+o,y-8,4,4,pal.lit?'#ffd76a':'#d8edf2');R(k,x+o+2,y-8,1,4,'#6b4423')})}
+ function castle(k,x,y){const a='#b9bdb4',b='#8f958c';R(k,x,y-20,30,20,a);for(let i=0;i<30;i+=6)R(k,x+i,y-23,3,3,a);R(k,x-5,y-28,9,28,a);R(k,x+26,y-28,9,28,a);[-5,-1,3,26,30,34].forEach(i=>R(k,x+i,y-31,2,3,a));for(let i=0;i<34;i++){const u=x-4+hs(i,1)*36,v=y-2-hs(i,2)*22;R(k,u,v,3,1,b)}R(k,x+11,y-11,8,11,'#4a3322');R(k,x+12,y-12,6,1,'#4a3322');[-2,29].forEach(o=>R(k,x+o,y-22,2,4,pal.lit?'#ffd76a':'#3d4743'))}
+ function hero(k,x,y){R(k,x,y-10,6,5,'#e6b083');R(k,x-1,y-12,8,3,'#2c1f19');R(k,x-1,y-10,2,2,'#2c1f19');R(k,x+3,y-8,1,1,'#1b1512');R(k,x+5,y-8,1,1,'#1b1512');R(k,x,y-5,6,3,'#d2473a');R(k,x-2,y-5,2,4,'#e0a52e');R(k,x,y-2,2,2,'#2c3e60');R(k,x+4,y-2,2,2,'#2c3e60')}
+ const topY=x=>{const t=x/W,f=[.0,.13,.30,.46,.60,.76,.87],v=[0,3,7,11,15,19,34];let i=0;while(i<6&&t>=f[i+1])i++;return H-Math.round(H*.30)-v[i]};
+ function build(){
+  const r=C.getBoundingClientRect();if(!r.width)return false;P=r.width<700?3:4;W=Math.ceil(r.width/P);H=Math.ceil(r.height/P);C.width=W;C.height=H;c=C.getContext('2d');B=document.createElement('canvas');B.width=W;B.height=H;const k0=B.getContext('2d');let k=k0;
+  pal=PAL[tod()];$('#wh').classList.toggle('dk',pal.n==='malam');
+  const bh=Math.ceil(H*.78/5);pal.sky.forEach((f,i)=>{R(k,0,i*bh,W,H,f);if(i)for(let x=0;x<W;x+=2)R(k,x+(i%2),i*bh-1,1,1,f)});
+  if(pal.n==='malam')for(let i=0;i<90;i++){const x=hs(i,3)*W,y=hs(i,4)*H*.5;if(x<W*.62&&y>12)continue;R(k,x,y,1,1,i%5?'#8ea6c4':'#fff')};
+  const sx=pal.sun[1]*W*(W<200?.95:.86),sy=pal.sun[2]*H,s=8;R(k,sx-s,sy-s+3,s*2,s*2-6,pal.sun[0]);R(k,sx-s+3,sy-s,s*2-6,s*2,pal.sun[0]);
+  for(let x=0;x<W;x+=4){const h=20+Math.sin(x*.035)*10+Math.sin(x*.09+2)*6;R(k,x,H*.66-h,4,H,pal.far)}
+  for(let x=0;x<W;x+=3){const h=10+Math.sin(x*.05+1)*6+Math.sin(x*.021)*8;R(k,x,H*.70-h,3,H,pal.mid)}
+  F=document.createElement('canvas');F.width=W;F.height=H;k=F.getContext('2d');
+  for(let x=0;x<W;x++){const y=topY(x);R(k,x,y,1,H,'#7d5233');R(k,x,y,1,5,pal.g[1]);R(k,x,y,1,2,pal.g[0]);R(k,x,y+5,1,hs(x>>1,5)*3,pal.g[2])}
+  for(let y=0;y<H;y+=4)for(let x=0;x<W;x+=5){if(y<topY(x)+10)continue;const q=hs(x,y),d=y-topY(x);if(q>.86)R(k,x,y,5,4,d>26?'#6d6a66':'#8f6240');else if(q<.16)R(k,x,y,5,4,'#6b4429')}
+  R(k,0,H-15,W,15,'#4a2f1e');for(let x=0;x<W;x+=5)if(hs(x,9)>.5)R(k,x,H-17,5,2,'#4a2f1e');
+  const nar=W<200;X=GATES.map((_,i)=>W*(nar?.10+.70*i/6:.135+.75*i/6));
+  const y=x=>topY(Math.round(x));
+  if(!nar)cabin(k,W*.0+8,y(12));castle(k,W-40,y(W-30));
+  (nar?[.2,.34,.66]:[.175,.265,.325,.39,.55,.585,.685,.715,.83]).forEach((t,i)=>tree(k,W*t,y(W*t),.8+hs(i,7)*.6,pal.g));
+  for(let i=0;i<W/7;i++){const u=Math.round(hs(i,11)*W),v=y(u);R(k,u,v-2,1,2,pal.g[2]);if(hs(i,12)>.6)R(k,u,v-3,1,1,['#fff','#f4c33f','#e2574c'][i%3])}
+  gates();return true}
+ function gates(){const n=Math.max(0,gateNow()),d=x=>pd(x).toLocaleDateString('id-ID',{day:'numeric',month:'short'}),dl=Math.max(0,dBetween(today(),S.examDate));
+  $('#w-gates').innerHTML=GATES.map((g,i)=>`<a href="#peta" class="wg ${i<n?'past':i===n?'now':''} ${i===6?'end':''}" style="left:${(i===6?W-(W<200?24:23):X[i])*P}px"><b>${i===6?'Hari tes':g.n}</b>${i===6?dl+' hari lagi':i===n?'kamu di sini':'mulai '+d(g.f)}</a>`).join('')}
+ function frame(){
+  c.drawImage(B,0,0);const n=Math.max(0,gateNow()),w=fr>>2&1;
+  const cl=pal.n==='malam'?'#3a5677':pal.n==='sore'?'#ffeccb':'#fff';
+  [[.10,.10,20],[.52,.07,26],[.93,.27,16]].forEach(([a,b,l],i)=>{const x=((a*W+fr*(.05+i*.02))%(W+40))-20,y=b*H;R(c,x,y,l,4,cl);R(c,x+4,y-3,l*.45,3,cl)});
+  c.drawImage(F,0,0);
+  if(W>=200){const fx=Math.round(W*.87),y0=topY(fx+1),y1=topY(fx-2);R(c,fx-6,y1-1,7,3,'#8fd3f2');R(c,fx-1,y0,3,y1-y0,'#6fc0e8');for(let q=0;q<y1-y0;q++)if((q+99-(fr%6))%6<2)R(c,fx-1+(q%3),y0+q,1,1,'#e8f8ff')}
+  X.forEach((x,i)=>{if(i<6)flag(c,x,topY(Math.round(x)),i<n?'#8a8f86':i===n?'#f4c33f':'#e9f1e4',w)});
+  if(W>=200)[0,1,2].forEach(i=>{const q=(fr*.12+i*4)%12;R(c,8+15+Math.sin(q)*1.5,topY(12)-25-q,2+(q>6),2,pal.n==='malam'?'#50698a':'#f2f5f0')});
+  if(n<6)hero(c,X[n]-10,topY(Math.round(X[n]-7))-(fr>>3&1));else hero(c,W-52,topY(W-50));
+ }
+ const rm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function run(){C=$('#wh-c');if(!C)return;if(!build())return;frame();clearInterval(tm);if(!rm())tm=setInterval(()=>{if(document.hidden||!$('#v-beranda').classList.contains('on')||scrollY>560||document.body.classList.contains('lock'))return;fr++;frame()},110)}
+ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('#v-beranda').classList.contains('on'))run()},150)});
+ function farm(cv,lv){const k=cv.getContext('2d');k.clearRect(0,0,140,80);lv.forEach((v,i)=>{const x=i%7*20,y=(i/7|0)*20;R(k,x,y,19,19,v<0?'#e0e8da':'#8b5e3c');if(v<0)return;[4,9,14].forEach(o=>R(k,x+1,y+o,17,1,'#704a2e'));const g='#4f9e3c';if(v===0)return;[4,9,14].forEach((o,j)=>{if(v===1){R(k,x+o,y+12,1,3,g);R(k,x+o-1,y+11,1,1,g);R(k,x+o+1,y+11,1,1,g)}else{const h=v===2?7:10;R(k,x+o,y+16-h,1,h,g);R(k,x+o-2,y+18-h,5,2,g);R(k,x+o-1,y+13,3,1,'#3a7d2d');if(v===3)R(k,x+o-1,y+3+(j%2),3,3,['#f4c33f','#e2574c','#f4c33f'][j])}})})}
+ function thumb(cv,t){cv.width=t==='gs'?110:80;cv.height=t==='gs'?44:44;const k=cv.getContext('2d'),w=cv.width;
+  if(t==='gs'){R(k,0,0,w,44,'#24507c');for(let i=0;i<22;i++)R(k,hs(i,1)*w,hs(i,2)*30,1,1,'#4f7ba6');R(k,0,36,w,8,'#173a5e');[[20,'#2f7dd1','#2a1d17','#d79c6f'],[82,'#c9473b','#6e3b22','#f0c7a4']].forEach(([x,s,h,f])=>{R(k,x,26,12,11,s);R(k,x+1,15,10,11,f);R(k,x,12,12,5,h);R(k,x+3,20,1,2,'#1b1512');R(k,x+8,20,1,2,'#1b1512');R(k,x+4,23,4,1,'#8a4a3a')});R(k,36,8,22,10,'#fff');R(k,34,18,4,3,'#fff');[40,45,50].forEach(x=>R(k,x,12,3,2,'#24507c'));R(k,52,22,24,9,'#f4c33f');R(k,75,25,5,3,'#f4c33f');R(k,56,26,16,1,'#7a5a10')}
+  else if(t==='cn'){R(k,0,0,w,44,'#3a2030');R(k,14,4,52,26,'#f3e3c2');R(k,14,20,52,10,'#8fb7c4');R(k,20,14,8,16,'#53707c');R(k,31,10,10,20,'#3f5a66');R(k,46,16,12,14,'#6a8893');for(let x=4;x<w;x+=13){R(k,x,35,9,9,'#8c2f39');R(k,x+2,32,5,4,'#241018')}R(k,0,0,8,32,'#a43b45');R(k,72,0,8,32,'#a43b45')}
+  else{R(k,0,0,w,44,'#dfe8d2');R(k,22,5,36,39,'#fff');[10,16,22,28,34].forEach((y,i)=>{R(k,26,y,4,4,i<3?'#3f8f3a':'#c4d1bd');R(k,34,y+1,18-(i%2)*5,2,'#93a596')});R(k,62,6,4,24,'#f4c33f');R(k,62,30,4,3,'#e8c9a0');R(k,63,33,2,2,'#333');R(k,6,28,12,12,'#d4483b');R(k,8,30,8,8,'#fff');R(k,11,31,2,4,'#333')}}
+ return {run,farm,thumb,tod,PAL}})();
 function rHome(){
- const r=rankOf(S.xp),l=lvlOf(S.xp),a=lvlXp(l),b=lvlXp(l+1);
- $('#h-rank').textContent=r[0];$('#h-rankname').textContent='RANK '+r[0]+' · '+r[2].toUpperCase();$('#h-lvl').textContent='LEVEL '+l+' · '+S.xp+' XP total';
- $('#h-xpbar').style.width=((S.xp-a)/(b-a)*100)+'%';$('#h-xp').textContent=(S.xp-a)+' / '+(b-a)+' XP';$('#h-next').textContent='menuju level '+(l+1);
- $('#h-ala').textContent='ala '+(S.name||'Vierr');
- const nx=nextUp();$('#h-gonote').textContent='Berikutnya: '+L[nx].t;
- const tx=S.dayXp[today()]||0,g=+S.goal;$('#orb-n').textContent=tx;$('#orb-g').textContent='/ '+g+' XP';$('#orb-val').style.strokeDashoffset=527.8*(1-Math.min(1,tx/g));$('#orb-cap').textContent=tx>=g?'TARGET HARI INI TERCAPAI':'SISA '+(g-tx)+' XP HARI INI';
+ const nx=nextUp(),h=WD.PAL[WD.tod()].n,g=+S.goal||100,tx=S.dayXp[today()]||0;
+ $('#w-hi').textContent='Selamat '+h+(S.name?', '+S.name:'');
+ $('#w-next').innerHTML='Berikutnya <b>'+esc(L[nx].t)+'</b>. '+(tx>=g?'Target hari ini sudah tercapai, sisanya bonus.':'Kurang '+(g-tx)+' XP lagi untuk target hari ini.');
+ $('#w-xp').textContent=tx+' dari '+g+' XP';$('#w-bar').innerHTML=Array.from({length:20},(_,i)=>`<i class="${tx/g*20>i?'on':''}"></i>`).join('');
  $('#q-list').innerHTML=qToday().map(q=>`<div class="quest ${q.dn?'dn':''}"><span class="ck">${q.dn?'✓':''}</span><p>${esc(q.t)}</p><small>${q.c}/${q.n}</small></div>`).join('');
- const mid=new Date();mid.setHours(24,0,0,0);const hr=Math.ceil((mid-Date.now())/36e5);$('#q-reset').textContent='reset ±'+hr+' jam';
- $('#h-attr').innerHTML=attrs().map(([k,v])=>`<div class="attr"><span class="k">${k}</span><div class="bar"><i style="width:${Math.round(v*100)}%"></i></div><span class="v">${Math.round(v*100)}%</span></div>`).join('');
- const dl=dBetween(today(),S.examDate);$('#h-days').textContent=Math.max(0,dl);$('#h-exam').textContent='Tes: '+pd(S.examDate).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+' · ubah di Profil';
- let hh='';for(let i=27;i>=0;i--){const k=addD(today(),-i),x=S.dayXp[k]||0;hh+=`<i class="${x>=g?'l3':x>=g/2?'l2':x>0?'l1':''}" title="${k}: ${x} XP"></i>`}$('#h-heat').innerHTML=hh;
+ const mid=new Date();mid.setHours(24,0,0,0);$('#q-reset').textContent='Quest baru '+Math.ceil((mid-Date.now())/36e5)+' jam lagi.';
+ const lv=[];let ac=0;for(let i=27;i>=0;i--){const x=S.dayXp[addD(today(),-i)]||0;if(x)ac++;lv.push(x>=g?3:x>=g/2?2:x>0?1:0)}
+ WD.farm($('#w-farm'),lv);$('#w-farm').setAttribute('aria-label',ac+' dari 28 hari ada latihan');$('#w-days').textContent=ac+' hari aktif';
+ const gi=GSO.find(i=>!S.done['gs-'+(i+1)])??GSO[0],gd=GSO.filter(i=>S.done['gs-'+(i+1)]).length,ci=Math.max(0,EPS.findIndex((_,i)=>!S.done['cn-'+(i+1)])),lt=(S.ty||[]).find(t=>t.m!=='place');
+ $('#w-cards').innerHTML=`<button type="button" class="wc" data-w="gs" data-i="${gi}"><canvas></canvas><span><b>${esc(GSD[gi][1])}</b><small>Video grammar, ${gd} dari ${GSD.length} selesai</small></span></button><button type="button" class="wc" data-w="cn" data-i="${ci}"><canvas></canvas><span><b>${esc(EPS[ci].t)}</b><small>Cinema episode ${ci+1}</small></span></button><button type="button" class="wc" data-w="ty"><canvas></canvas><span><b>Mini Tryout</b><small>${lt?'Terakhir '+lt.p+'% benar':'50 soal, 30 menit'}</small></span></button>`;
+ $$('#w-cards .wc').forEach(b=>{WD.thumb(b.querySelector('canvas'),b.dataset.w);b.onclick=()=>b.dataset.w==='gs'?GS.open(+b.dataset.i):b.dataset.w==='cn'?start('cn-'+(+b.dataset.i+1)):TY.start('mini')});
+ const at=attrs(),go={Vocab:'vocab','V1·V2·V3':'verb',Grammar:'grammar',Listening:'listening',Reading:'reading',Speaking:'speaking',Writing:'writing'};
+ const mx=Math.max(...at.map(a=>a[1])),lo=mx>0?at.reduce((a,b)=>b[1]<a[1]?b:a):null;
+ $('#w-weak').textContent=lo?'Paling perlu dilatih: '+lo[0]:'Terisi setelah latihan pertamamu';
+ $('#w-skill').innerHTML=at.map(a=>{const p=Math.round(a[1]*100);return `<a href="#${go[a[0]]||a[0].toLowerCase()}" class="${a===lo?'low':''}"><span class="cl" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${a[1]*10>i?'on':''}"></i>`).join('')}</span><span>${esc(a[0])}</span><small>${p}%</small></a>`}).join('');
+ WD.run();
 }
+
 function rMap(){const gi=gateNow();let all=0,dn=0;
  $('#m-gates').innerHTML=GATES.map((g,i)=>{g.k.forEach(k=>{all++;if(isDone(k))dn++});const f=pd(g.f).toLocaleDateString('id-ID',{day:'numeric',month:'short'}),t=pd(g.to).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});return `<div class="gt ${i===gi?'now':i<gi?'past':''}"><div class="gn"><b>${g.n}</b><span>${f} – ${t}</span></div><div><h3>${esc(g.nm)}${i===gi?' <span class="chip" style="color:var(--gold);border-color:var(--gold)">SEKARANG</span>':''}</h3><p class="note">${esc(g.g)}</p><div class="tk">${g.k.map(k=>`<button data-go="${k}" class="${isDone(k)?'ok':''}">${isDone(k)?'✓ ':''}${esc(L[k].t)}</button>`).join('')}</div></div></div>`}).join('');
  const p=Math.round(dn/all*100);$('#m-pct').textContent=p+'% · '+dn+'/'+all+' tugas';$('#m-bar').style.width=p+'%'}
@@ -3648,7 +4151,7 @@ function openEp(i){const e=EPS[i];EPI={i,sub:'en',k:-1};const box=$('#cn-player'
  $('#cn-sm').addEventListener('change',e2=>{EPI.sub=e2.target.value;subShow(EPI.k)});
  box.scrollIntoView({behavior:'smooth',block:'start'})}
 function subShow(k){const e=EPS[EPI.i],s=$('#cn-sub');$$('.ln').forEach(x=>x.classList.toggle('on',+x.dataset.l===k));if(k<0)return;const l=e.ln[k];s.classList.toggle('hide',EPI.sub==='off');s.innerHTML=`<small>${esc(l[1])}</small>${esc(l[2])}${EPI.sub==='both'?`<em>${esc(l[3])}</em>`:''}`}
-function epPlay(r){const e=EPS[EPI.i];say(e.ln.map((l,k)=>({s:l[0],t:l[2],on:()=>{EPI.k=k;subShow(k);AU.talk(l[1]);const sc=document.getElementById('cn-scr');if(sc)sc.classList.toggle('alarm',EPI.i===7&&k>=2&&k<=4)}})),r).then(()=>{if(!S.done['cn-'+(EPI.i+1)])toast('Selesai menonton. Coba kuis episodenya!')})}
+function epPlay(r){const e=EPS[EPI.i];say(e.ln.map((l,k)=>({s:l[0],t:l[2],on:()=>{EPI.k=k;subShow(k);AU.talk(l[1]);const sc=document.getElementById('cn-scr');if(sc)sc.classList.toggle('alarm',EPI.i===7&&k>=2&&k<=4)}})),r).then(d=>{if(d!==false&&!S.done['cn-'+(EPI.i+1)])toast('Selesai menonton. Coba kuis episodenya!')})}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){if(c.dataset.c==='play')epPlay(1);if(c.dataset.c==='slow')epPlay(.75);if(c.dataset.c==='stop')stopSpeak();return}const l=e.target.closest('.ln');if(l&&EPI){const k=+l.dataset.l,x=EPS[EPI.i].ln[k];EPI.k=k;subShow(k);say([{s:x[0],t:x[2],on:()=>AU.talk(x[1])}])}});
 
 // ---------- blitz ----------
@@ -4931,6 +5434,7 @@ const TYP5=[
  const MODES={
   mini:{n:'Mini Tryout',d:'Listening + Reading, 50 soal',m:30,sub:'±30 menit · 50 soal',build:()=>[...p1Qs(shuf(P1).slice(0,2)).map(q=>tg(q,'P1')),...p2Qs(shuf(P2).slice(0,6)).map(q=>tg(q,'P2')),...convQs(shuf(P3).slice(0,3)).map(q=>tg(q,'P3')),...convQs(shuf(P4).slice(0,3)).map(q=>tg(q,'P4')),...p5(11),...passQs(shuf(P6).slice(0,1)).map(q=>tg(q,'P6')),...passQs(shuf(P7).slice(0,3)).map(q=>tg(q,'P7'))]},
   lis:{n:'Listening Mini',d:'Part 1–4, ±26 soal',m:14,sub:'±14 menit · Part 1–4',build:()=>[...p1Qs(shuf(P1).slice(0,3)).map(q=>tg(q,'P1')),...p2Qs(shuf(P2).slice(0,8)).map(q=>tg(q,'P2')),...convQs(shuf(P3).slice(0,3)).map(q=>tg(q,'P3')),...convQs(shuf(P4).slice(0,3)).map(q=>tg(q,'P4'))]},
+  place:{n:'Tes Level',d:'Penempatan, 17 soal',m:9,sub:'±8 menit · 17 soal',hide:1,build:()=>[...p2Qs(shuf(P2).slice(0,3)).map(q=>tg(q,'P2')),...convQs(shuf(P3).slice(0,1)).map(q=>tg(q,'P3')),...p5(8),...passQs(shuf(P7).slice(0,1)).map(q=>tg(q,'P7'))]},
   rea:{n:'Reading Sprint',d:'Part 5–7, ±31 soal',m:18,sub:'±18 menit · Part 5–7',build:()=>[...p5(14),...passQs(shuf(P6).slice(0,2)).map(q=>tg(q,'P6')),...passQs(shuf(P7).slice(0,3)).map(q=>tg(q,'P7'))]}
  };
  function tg(q,p){q.part=p;return q}
@@ -4942,6 +5446,7 @@ const TYP5=[
   d.innerHTML=`<div class="gmh"><button class="x" id="ty-x" aria-label="Keluar"><svg class="i" style="width:26px;height:26px"><use href="#i-x"/></svg></button><div class="gmbar"><i id="ty-bar"></i></div></div><div class="gmt"><span id="ty-title">TRYOUT</span><span class="tmr" id="ty-tm">0:00</span></div><div class="gmb"><div id="ty-st"></div></div><div class="gmf" id="ty-ft"></div>`;
   document.body.appendChild(d);
   d.addEventListener('click',e=>{
+   if(e.target.closest('#ty-rec,#ty-map')){setTimeout(close,50);return}
    const b=e.target.closest('button');if(!b)return;
    if(b.id==='ty-x')return quit();
    if(!T)return;
@@ -4988,87 +5493,204 @@ const TYP5=[
   const L=grp(['P1','P2','P3','P4']),R=grp(['P5','P6','P7']),sc=a=>Math.round((5+490*a)/5)*5;
   let est='';if(L!=null&&R!=null)est=`${sc(L)+sc(R)}`;else if(L!=null)est=`${sc(L)} (Listening saja, skala 5–495)`;else est=`${sc(R)} (Reading saja, skala 5–495)`;
   const xp=Math.round(cor*4+(pct>=80?30:pct>=60?15:0));addXp(xp);quest('lessons');
-  S.ty=S.ty||[];S.ty.unshift({d:today(),m:T.mode,p:pct,c:cor,n:tot,s:est,sec:Math.round((Date.now()-T.t0)/1000)});S.ty=S.ty.slice(0,10);save();
+  S.ty=S.ty||[];const perS={};Object.keys(per).forEach(k=>perS[k]=[per[k].c,per[k].n]);S.ty.unshift({d:today(),m:T.mode,p:pct,c:cor,n:tot,s:est,per:perS,sec:Math.round((Date.now()-T.t0)/1000)});S.ty=S.ty.slice(0,10);save();
+  let pl='';
+  if(T.mode==='place'){
+   const lv=pct<35?['E','Pemula']:pct<55?['D','Dasar']:pct<70?['C','Menengah']:pct<85?['B','Lanjut']:['A','Mahir'];
+   const ks=Object.keys(per).sort((a,b)=>per[a].c/per[a].n-per[b].c/per[b].n),wk=ks[0];
+   const rec={P1:['#listening','Listening'],P2:['#listening','Listening'],P3:['#listening','Listening'],P4:['#listening','Listening'],P5:['#grammar','Grammar'],P6:['#grammar','Grammar'],P7:['#reading','Reading']}[wk];
+   S.place={d:today(),p:pct,lvl:lv[0],weak:wk};save();
+   pl=`<div class="panel"><p class="qk">Hasil tes level</p><p style="font-size:20px">Levelmu sekarang: <b>${lv[0]} · ${lv[1]}</b></p><p>Bagian paling lemah: <b>${PN[wk]}</b>. Mulai dari menu <b>${rec[1]}</b>, lalu ikuti Peta untuk rencana bertahap.</p><div class="cta"><a class="btn" href="${rec[0]}" id="ty-rec">Buka ${rec[1]}</a><a class="btn ghost" href="#peta" id="ty-map">Lihat Peta</a></div></div>`;
+  }
   const wrong=T.qs.map((q,i)=>[q,i]).filter(([q,i])=>T.ans[i]!==q.a);
   $q('#ty-bar').style.width='100%';$q('#ty-tm').textContent='SELESAI';$q('#ty-tm').classList.remove('lo');
   $q('#ty-st').innerHTML=`<div class="tyres"><div class="panel"><p class="qk">${esc(T.M.n)} · hasil</p><div class="big">${pct}%</div><p>${cor} dari ${tot} benar · +${xp} XP</p><p class="note">Perkiraan kasar skor skala TOEIC: <b>${est}</b>. Ini bukan skor resmi — soal di sini orisinal dan lebih singkat dari tes asli.</p></div>
-  <div class="panel"><table><tr><th>PART</th><th>BENAR</th><th>AKURASI</th></tr>${Object.keys(PN).filter(k=>per[k]).map(k=>`<tr><td>${PN[k]}</td><td>${per[k].c} / ${per[k].n}</td><td>${Math.round(per[k].c/per[k].n*100)}%</td></tr>`).join('')}</table></div>
+  ${pl}<div class="panel"><table><tr><th>PART</th><th>BENAR</th><th>AKURASI</th></tr>${Object.keys(PN).filter(k=>per[k]).map(k=>`<tr><td>${PN[k]}</td><td>${per[k].c} / ${per[k].n}</td><td>${Math.round(per[k].c/per[k].n*100)}%</td></tr>`).join('')}</table></div>
   <p class="qk">Pembahasan soal yang salah / kosong (${wrong.length})</p>${wrong.length?wrong.map(([q,i])=>`<div class="rv"><span><span class="ptag">${q.part}</span>Soal ${i+1}${q.scene?' '+q.scene:''}</span><span>${q.q||''}</span><span>Jawabanmu: <b class="r">${T.ans[i]==null?'(kosong)':esc(q.opts[T.ans[i]])}</b></span><span>Benar: <b class="g">${esc(q.opts[q.a])}</b></span>${q.ex?`<span class="note">${q.ex}</span>`:''}</div>`).join(''):'<div class="panel">Semua benar. Mantap!</div>'}</div>`;
   $q('#ty-ft').innerHTML=`<div class="tf"><button class="btn ghost" data-a="menu">Tutup</button><button class="btn" data-a="again">Ulangi (soal baru)</button></div>`;
  }
  function quit(){if(T&&!T.done&&!confirm('Keluar dari tryout? Progres tryout ini tidak disimpan.'))return;close()}
  function close(){if(T){clearInterval(T.tm);T=null}try{stopSpeak()}catch(e){}const o=$q('#ty');if(o)o.hidden=true;document.body.classList.remove('lock');try{render()}catch(e){}}
- const MN={mini:'Mini Tryout',lis:'Listening Mini',rea:'Reading Sprint'};
+ const MN={mini:'Mini Tryout',lis:'Listening Mini',rea:'Reading Sprint',place:'Tes Level'};
  window.rTry=function(){
   const g=$q('#ty-grid');if(!g)return;
-  g.innerHTML=Object.keys(MODES).map(k=>`<button class="dun" data-ty="${k}"><span class="tag">TRYOUT</span><b>${MODES[k].n}</b><span>${MODES[k].sub}</span><span class="note">${MODES[k].d}</span></button>`).join('');
+  g.innerHTML=Object.keys(MODES).filter(k=>!MODES[k].hide).map(k=>`<button class="dun" data-ty="${k}"><span class="tag">TRYOUT</span><b>${MODES[k].n}</b><span>${MODES[k].sub}</span><span class="note">${MODES[k].d}</span></button>`).join('');
   g.onclick=e=>{const b=e.target.closest('[data-ty]');if(b)start(b.dataset.ty)};
   const h=(S.ty||[]);$q('#ty-hist').innerHTML=h.length?h.map(x=>`<tr><td>${x.d}</td><td>${MN[x.m]||x.m}</td><td>${x.c}/${x.n}</td><td>${x.p}%</td><td>${esc(String(x.s))}</td></tr>`).join(''):'<tr><td colspan="5" class="note">Belum ada tryout. Coba satu dulu!</td></tr>';
  };
  window.TY={start,close};
 })();
 
+/* ===== GS: Grammar Shorts — video vertikal animasi, narator Indonesia + contoh Inggris ===== */
+GSX();
+function GSX(){
+ const D=GSD;let G=null,tab='';const $g=s=>document.querySelector(s);
+ const plain=h=>String(h).replace(/<[^>]+>/g,'');
+ const idv=()=>{try{return voices.find(v=>/^id/i.test(v.lang))||null}catch(e){return null}};
+ function parts(n){return n.split(' | ').map(t=>t.trim()).filter(Boolean).map(t=>t[0]==='@'?{l:'en',s:'w',t:t.slice(1)}:{l:'id',s:'n',t})}
+ function ensure(){
+  if($g('#gs'))return;
+  const d=document.createElement('div');d.id='gs';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML=`<div class="gsp"><div class="seg" id="gs-seg"></div><div class="gtop"><span id="gs-t">GRAMMAR SHORT</span><button id="gs-x" aria-label="Tutup">✕</button></div><div class="scn2" id="gs-sc"></div><div class="cast"><div id="gs-c1"></div><div id="gs-c2"></div></div><div class="cap" id="gs-cap" aria-live="off"></div><div class="ctl"><button id="gs-pv" aria-label="Sebelumnya">⏮</button><button id="gs-pp" class="pr" aria-label="Putar atau jeda">⏸</button><button id="gs-nx" aria-label="Berikutnya">⏭</button><button id="gs-sp" aria-label="Kecepatan">1×</button></div></div>`;
+  document.body.appendChild(d);
+  $g('#gs-x').onclick=close;$g('#gs-pv').onclick=()=>go(G.i-1);$g('#gs-nx').onclick=()=>go(G.i+1);
+  $g('#gs-pp').onclick=()=>{G.paused?resume():pause()};
+  $g('#gs-sp').onclick=()=>{G.rate=G.rate===1?.8:1;$g('#gs-sp').textContent=G.rate===1?'1×':'0.8×';go(G.i)};
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-qo]');if(b&&G&&!G.ans)answer(+b.dataset.qo,b)});
+ }
+ function open(n){
+  ensure();const sh=D[n];if(!sh)return;
+  G={n,sh,sc:sh[2],i:0,tok:0,rate:1,paused:false,ans:false};
+  $g('#gs').hidden=false;$g('#gs').classList.remove('pz');document.body.classList.add('lock');
+  $g('#gs-t').textContent=sh[1];
+  $g('#gs-c1').innerHTML=AU.who('Raka','n')+'<span style="display:none"></span>';$g('#gs-c2').innerHTML=AU.who('w','w');
+  $g('#gs-c1').querySelector('.who').insertAdjacentHTML('beforeend','<span class="nmt">RAKA</span>');$g('#gs-c2').querySelector('.who').insertAdjacentHTML('beforeend','<span class="nmt">MAYA</span>');
+  $g('#gs-sp').textContent='1×';show();
+ }
+ function seg(){const s=G.sc.length;$g('#gs-seg').innerHTML=G.sc.map((_,k)=>`<i class="${k<G.i?'dn':k===G.i?'on':''}"></i>`).join('')}
+ function view(s){
+  const hd=`<div class="hd">${s.h}</div>`;
+  if(s.k==='c')return `${hd}<div class="lb2">${s.a[0]}</div><div class="bx">${s.a[1]}</div><div class="arrow">▼</div><div class="lb2" style="animation-delay:.7s">${s.b[0]}</div><div class="bx b2">${s.b[1]}</div>`;
+  if(s.k==='r')return `${hd}<div class="bx b2" style="animation-delay:.3s">${s.f}</div>`;
+  if(s.k==='x')return `${hd}<div class="bx good" style="animation-delay:.3s">${s.en}</div><div class="id">${s.id}</div>`;
+  if(s.k==='w')return `${hd}<div class="lb2">SALAH</div><div class="bx bad">${s.bad}</div><div class="arrow">▼</div><div class="lb2" style="animation-delay:.7s">BENAR</div><div class="bx good">${s.good}</div>`;
+  if(s.k==='q')return `${hd}<div class="bx">${s.q.replace('___','<b>____</b>')}</div><div class="qo">${s.o.map((o,i)=>`<button data-qo="${i}">${'ABC'[i]}. ${o}</button>`).join('')}</div>`;
+  return `<div class="hd">SELESAI</div>`;
+ }
+ function caption(p){const c=$g('#gs-cap');c.className='cap '+(p.l==='en'?'en':'');c.textContent=p.t;if(p.l==='en')$g('#gs-sc').classList.remove('hold')}
+ function show(){
+  const s=G.sc[G.i];G.tok++;const tok=G.tok;G.ans=false;G.paused=false;$g('#gs').classList.remove('pz');$g('#gs-pp').textContent='⏸';
+  $g('#gs-sc').innerHTML=view(s);$g('#gs-sc').classList.toggle('hold','cxw'.includes(s.k));seg();
+  const ps=s.k==='q'?[{l:'id',s:'n',t:['Giliran kamu. Mana yang pas?','Coba tebak, yang bener yang mana?','Sekarang kamu yang jawab, ya.'][G.n%3]}]:parts(GSN[G.n][G.i]);
+  const vo=VO.has(ps),est=vo?VO.dur(ps)*1000/G.rate+450:ps.reduce((a,p)=>a+Math.max(1200,p.t.length*75),0)/G.rate+900;
+  const on=$g('#gs-seg i.on');if(on)on.style.setProperty('--d',est+'ms');
+  $g('#gs').classList.toggle('ask',s.k==='q');$g('#gs-pp').disabled=$g('#gs-nx').disabled=s.k==='q';
+  caption(ps[0]);
+  speak(ps,tok,()=>{if(s.k==='q'){caption({l:'id',t:'Videonya berhenti dulu. Pilih A, B, atau C.'});return}setTimeout(()=>{if(G&&G.tok===tok)go(G.i+1)},vo?350:650)},est);
+ }
+ function speak(ps,tok,done,est){
+  try{speechSynthesis.cancel()}catch(e){}VO.stop();
+  if(VO.has(ps)){VO.play(ps,G.rate,p=>{AU.on(p.s);caption(p)}).then(d=>{if(d&&G&&G.tok===tok){AU.off();done()}}).catch(e=>{if(!G||G.tok!==tok)return;if(e&&e.name==='NotAllowedError')pause();else speak(ps,tok,done,est)});return}
+  let fired=false,wd;const fin=()=>{if(fired||!G||G.tok!==tok)return;fired=true;clearTimeout(wd);AU.off();done()};
+  wd=setTimeout(fin,est*1.7+1500);
+  if(!('speechSynthesis' in window)){clearTimeout(wd);wd=setTimeout(fin,est);return}
+  ps.forEach((p,i)=>{
+   const u=new SpeechSynthesisUtterance(p.t);
+   if(p.l==='id'){const v=idv();if(v)u.voice=v;u.lang='id-ID';u.pitch=.9;u.rate=G.rate}
+   else{const v=vfor(p.s);if(v)u.voice=v;u.lang=(v&&v.lang)||'en-US';u.pitch=1.05;u.rate=G.rate*.92}
+   u.onstart=()=>{if(!G||G.tok!==tok)return;AU.on(p.s);caption(p)};
+   if(i===ps.length-1){u.onend=fin;u.onerror=fin}
+   speechSynthesis.speak(u);
+  });
+ }
+ function answer(i,btn){
+  const s=G.sc[G.i];G.ans=true;G.paused=false;$g('#gs').classList.remove('pz','ask');$g('#gs-pp').textContent='⏸';const ok=i===s.a;
+  document.querySelectorAll('#gs [data-qo]').forEach((b,k)=>{if(k===s.a)b.classList.add('good');else if(b===btn)b.classList.add('bad')});
+  sfx&&sfx(ok?'ok':'no');
+  const msg=(ok?['Yes, bener!','Nah, itu dia!','Mantap, tepat!']:['Hampir! Nggak apa-apa, lihat dulu.','Belum pas. Begini alasannya.'])[G.n%(ok?3:2)];G.tok++;const tok=G.tok;
+  const ps=[{l:'id',s:'n',t:msg},{l:'id',s:'n',t:GSN[G.n][5]},{l:'en',s:'w',t:s.q.replace('___',s.o[s.a])}];
+  caption(ps[0]);
+  speak(ps,tok,()=>{setTimeout(()=>{if(G&&G.tok===tok)finish()},1500)},ps.reduce((a,p)=>a+Math.max(1200,p.t.length*75),0));
+ }
+ function finish(){
+  const id='gs-'+(G.n+1),first=!S.done[id];S.done[id]=1;addXp(first?15:4);quest('lessons');save();
+  G.tok++;$g('#gs').classList.remove('ask');$g('#gs-pp').disabled=$g('#gs-nx').disabled=true;$g('#gs-seg').innerHTML=G.sc.map(()=>'<i class="dn"></i>').join('');
+  const nn=GSO[GSO.indexOf(G.n)+1],nx=nn!=null;
+  $g('#gs-sc').innerHTML=`<div class="hd">SELESAI!</div><div class="bx good" style="animation-delay:.2s">+${first?15:4} XP</div><div class="id">${plain(G.sh[1])}</div>`+(nx?`<div class="qo" style="margin-top:8px"><button data-nx>▶ Short berikutnya: ${D[nn][1]}</button></div>`:'');
+  const b=$g('#gs-sc [data-nx]');if(b)b.onclick=()=>open(nn);
+  {const e=[{l:'id',s:'n',t:'Oke, sampai sini dulu. Besok ulangi lagi, biar makin nempel.'}];speak(e,G.tok,()=>{},3000);caption(e[0])}
+  try{paint()}catch(e){}
+ }
+ function go(k){if(!G)return;if(k<0)k=0;if(k>=G.sc.length){finish();return}G.i=k;show()}
+ function pause(){G.paused=true;G.tok++;VO.stop();try{speechSynthesis.cancel()}catch(e){}AU.off();$g('#gs').classList.add('pz');$g('#gs-pp').textContent='▶'}
+ function resume(){show()}
+ function close(){VO.stop();if(G){G.tok++;G=null}try{speechSynthesis.cancel()}catch(e){}AU.off();const o=$g('#gs');if(o)o.hidden=true;document.body.classList.remove('lock');try{render()}catch(e){}}
+ function paint(){
+  const g=$g('#gs-grid');if(!g)return;
+  const dn=n=>!!S.done['gs-'+(n+1)];
+  if(!tab)tab=(GSC.find(c=>c[2].some(n=>!dn(n)))||GSC[0])[0];
+  const c=GSC.find(c=>c[0]===tab);
+  $g('#gs-tabs').innerHTML=GSC.map(c=>`<button type="button" role="tab" aria-selected="${c[0]===tab}" data-gt="${c[0]}">${c[1]}<small>${c[2].filter(dn).length}/${c[2].length}</small></button>`).join('');
+  g.innerHTML=c[2].map(n=>`<button type="button" class="gsc ${dn(n)?'dn':''}" data-gs="${n}"><span class="ga">${D[n][2][0].a[1]}</span><span class="ge">${D[n][2][0].b[1]}</span><b>${D[n][1]}</b></button>`).join('');
+  g.onclick=e=>{const b=e.target.closest('[data-gs]');if(b)open(+b.dataset.gs)};
+  $g('#gs-tabs').onclick=e=>{const b=e.target.closest('[data-gt]');if(b){tab=b.dataset.gt;paint();const q=$g(`[data-gt="${tab}"]`);q.focus();q.scrollIntoView({block:'nearest',inline:'center'})}};
+ }
+ window.GS={open,paint,close};
+ const og=RV.grammar;RV.grammar=()=>{og();paint()};
 }
 
 
-/* ===== BH: ilustrasi Beranda (pulau blok melayang, kartu fitur, bukit) — semua gambar orisinal ===== */
-(function(){
- const R=(x,y,w,h,f,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${o?` opacity="${o}"`:''}/>`;
- const hs=(a,b)=>{const v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v)};
- function tree(x,y,k){const s=k||1;return R(x-6*s,y-40*s,12*s,40*s,'#6b4a2b')+R(x-32*s,y-72*s,64*s,36*s,'#3f8f3a')+R(x-24*s,y-96*s,48*s,26*s,'#4ea845')+R(x-13*s,y-112*s,26*s,18*s,'#62bf55')+R(x-32*s,y-44*s,64*s,8*s,'#2f7a30',.6)}
- function cube(x,y,s){return R(x,y,s,s,'#fff')+R(x,y+s*.72,s,s*.28,'#e3ebf0')+R(x+s*.62,y,s*.38,s,'#f1f5f8',.8)}
- function island(){
-  let o=`<svg viewBox="0 0 520 450" aria-hidden="true"><circle cx="130" cy="125" r="88" fill="#ffe6bf" opacity=".85"/>`;
-  o+=`<g class="cld">${cube(396,64,54)}${cube(436,92,40)}${cube(360,98,34)}</g><g class="cld b">${cube(8,176,44)}${cube(40,196,30)}</g>`;
-  o+=`<path class="bird" d="M168 46q8-9 16 0q8-9 16 0" fill="none" stroke="#5a6b63" stroke-width="2.5" stroke-linecap="round"/>`;
-  o+=`<g class="isl">`;
-  const L=[[200,36,62,458],[236,34,82,438],[270,34,106,414],[304,32,132,388],[336,30,160,360],[366,26,190,330],[392,22,220,300]];
-  L.forEach(([y,h,x0,x1],li)=>{o+=R(x0,y,x1-x0,h,'#8b5e3c');for(let x=x0;x<x1;x+=18)for(let yy=y;yy<y+h;yy+=17){const r=hs(x+li,yy);if(r>.72)o+=R(x,yy,18,17,r>.9?'#8f9293':'#774d30');else if(r<.2)o+=R(x,yy,18,17,'#a26f47')}o+=R(x0,y+h-5,x1-x0,5,'#6a4429',.55)});
-  o+=R(56,172,408,28,'#6cbb47')+R(56,172,408,6,'#93d966')+R(56,192,408,8,'#4f9a35');
-  for(let x=70;x<456;x+=26){const d=6+Math.floor(hs(x,3)*14);o+=R(x,200,12,d,'#5aa83e')}
-  o+=R(262,178,104,11,'#7cc8ec')+R(262,178,104,3,'#b9e6f8');
-  o+=R(318,196,44,236,'#7cc8ec')+R(318,196,10,236,'#58b2dc',.55);
-  o+=`<path class="wf" d="M332 200V430M344 200V430M356 200V430" stroke="#eaf9ff" stroke-width="4" fill="none" opacity=".9"/>`;
-  o+=`<ellipse cx="340" cy="436" rx="56" ry="11" fill="#fff" opacity=".65"/>`;
-  // kabin
-  o+=R(150,150,112,24,'#8f918f')+R(150,150,112,5,'#aab0ad');for(let x=150;x<262;x+=16)o+=R(x,158,8,6,'#777a78');
-  o+=R(156,96,100,56,'#b27a43');for(let y=106;y<150;y+=11)o+=`<path d="M156 ${y}H256" stroke="#8d5b2f" stroke-width="2"/>`;
-  o+=R(156,96,8,56,'#8d5b2f')+R(248,96,8,56,'#8d5b2f');
-  o+=R(142,76,128,16,'#7a3b2e')+R(152,60,108,16,'#8c4636')+R(164,46,84,16,'#7a3b2e')+R(180,34,52,14,'#8c4636')+R(142,90,128,5,'#5a281f');
-  o+=R(232,28,18,46,'#8a8a8a')+R(230,24,22,6,'#6f6f6f');
-  o+=`<g class="win">${R(168,108,24,26,'#ffd36e')}${R(224,108,24,26,'#ffd36e')}</g>`;
-  o+=`<path d="M180 108v26M168 121h24M236 108v26M224 121h24" stroke="#6b4423" stroke-width="3"/>`;
-  o+=R(198,116,22,36,'#6b4423')+R(214,134,3,3,'#ffd36e');
-  // lentera & pohon
-  o+=R(286,128,5,46,'#5a4630')+R(280,112,17,17,'#2f2a22')+`<g class="win">${R(283,115,11,11,'#ffd36e')}</g>`+R(280,108,17,5,'#5a4630');
-  o+=tree(92,176,1)+tree(436,176,1.05)+tree(392,176,.62);
-  o+=R(110,168,10,8,'#c0392b')+R(126,170,8,6,'#f4c542')+R(404,168,8,8,'#fff');
-  o+=`</g>`;
-  o+=R(26,318,36,36,'#8b5e3c')+R(26,318,36,10,'#6cbb47')+R(470,300,30,30,'#8b5e3c')+R(470,300,30,9,'#6cbb47');
-  return o+`</svg>`;
- }
- const sky=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="400" fill="url(#${id})"/>`;
- const th1=()=>sky('bt1','#33275c','#f2a35e')+`<circle cx="210" cy="110" r="34" fill="#ffd9a0"/>`+[[20,250,70,70],[110,270,60,50],[200,255,80,65]].map(([x,y,w,h])=>R(x,y,w,h,'#4a3a68')+`<path d="M${x-8} ${y}l${w/2+8} -34l${w/2+8} 34z" fill="#8a4a5a"/>`+R(x+w/2-8,y+h*.35,16,18,'#ffd36e')).join('')+R(0,320,300,80,'#241c3c')+`<path d="M0 350q150-30 300 0v50H0z" fill="#181230"/>`;
- const th2=()=>sky('bt2','#9fd3f0','#e8f6ea')+`<path d="M-10 250q90-70 180-20t150-30v200H-10z" fill="#7fb36a"/><path d="M-10 300q120-50 220-10t120-20v130H-10z" fill="#5aa043"/>`+tree(60,300,.6)+tree(250,290,.55)+`<path d="M60 330q90-30 180 0l-10 34q-80-26-160 0z" fill="#f3ead2"/><path d="M150 322v46" stroke="#b49a68" stroke-width="3"/><circle cx="150" cy="300" r="34" fill="#fff6c8" opacity=".55"/>`;
- const th3=()=>sky('bt3','#ffe8b8','#f5b97a')+`<circle cx="150" cy="170" r="74" fill="#fff" stroke="#1f3d2b" stroke-width="8"/>`+R(138,80,24,16,'#1f3d2b')+Array.from({length:12},(_,i)=>`<path d="M150 ${104}v8" stroke="#1f3d2b" stroke-width="4" transform="rotate(${i*30} 150 170)"/>`).join('')+`<path d="M150 170V124M150 170l30 16" stroke="#d9644a" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="170" r="7" fill="#1f3d2b"/>`+R(60,270,180,90,'#fff')+[284,304,324].map(y=>R(80,y,90,6,'#c9d6c0')+`<path d="M190 ${y+4}l6 6l12-14" stroke="#4caf50" stroke-width="5" fill="none"/>`).join('');
- function hills(){
-  let o=`<defs><linearGradient id="bhs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8f1"/><stop offset="1" stop-color="#cfe7d2"/></linearGradient></defs><rect width="1000" height="300" fill="url(#bhs)"/>`;
-  o+=`<path d="M0 200l90-70 80 50 110-90 110 80 90-60 120 90 110-60 120 70 170-50v230H0z" fill="#b6d3ae"/>`;
-  o+=`<path d="M0 230q150-50 300-10t300-10 400 10v80H0z" fill="#86bb6e"/><path d="M0 262q200-40 400-8t350-4 250 10v40H0z" fill="#5aa043"/>`;
-  [[70,262],[150,268],[860,260],[930,266],[640,272]].forEach(([x,y],i)=>{o+=R(x-4,y-28,8,28,'#6b4a2b')+R(x-22,y-58,44,32,'#3f8f3a')+R(x-14,y-76,28,22,'#4ea845')});
-  o+=R(795,200,34,70,'#e8dcc0')+`<path d="M786 200l26-30l26 30z" fill="#8c4636"/><path d="M812 190l-58 -44M812 190l58 -44M812 190l-44 56M812 190l44 -56" stroke="#8a6a44" stroke-width="5"/>`;
-  return `<svg class="hl" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${o}</svg>`;
+/* ===== PX: onboarding + tes level, statistik, pengingat, install PWA ===== */
+PXX();
+function PXX(){
+ const $p=s=>document.querySelector(s);let dip=null;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;const b=$p('#px-inst');if(b)b.hidden=false});
+ window.addEventListener('appinstalled',()=>{dip=null;const b=$p('#px-inst');if(b)b.hidden=true});
+ function streak(){let n=0,d=today();if(!(S.dayXp[d]>0))d=addD(d,-1);while(S.dayXp[d]>0){n++;d=addD(d,-1)}return n}
+ function stats(){
+  const days=[];for(let i=13;i>=0;i--){const k=addD(today(),-i);days.push([k,S.dayXp[k]||0])}
+  const mx=Math.max(50,...days.map(x=>x[1])),g=+S.goal||100;
+  const bars=days.map((x,i)=>{const h=Math.round(x[1]/mx*90);return `<rect x="${i*22+4}" y="${100-h}" width="16" height="${h}" rx="3" fill="${x[1]>=g?'#6ee7a0':'#c9a254'}"><title>${x[0]}: ${x[1]} XP</title></rect>`}).join('');
+  const agg={};(S.ty||[]).forEach(t=>{if(t.per)Object.keys(t.per).forEach(k=>{const a=agg[k]=agg[k]||[0,0];a[0]+=t.per[k][0];a[1]+=t.per[k][1]})});
+  const pn={P1:'Part 1',P2:'Part 2',P3:'Part 3',P4:'Part 4',P5:'Part 5',P6:'Part 6',P7:'Part 7'};
+  const parts=Object.keys(pn).filter(k=>agg[k]).map(k=>{const p=Math.round(agg[k][0]/agg[k][1]*100);return `<div class="r"><span>${pn[k]}</span><div class="bar"><i style="width:${p}%"></i></div><b>${p}%</b></div>`}).join('')||'<p class="note">Belum ada data. Kerjakan satu Tryout dulu.</p>';
+  const gsd=Object.keys(S.done).filter(k=>k.startsWith('gs-')).length,xpTot=S.xp;
+  return `<div class="pxt"><div><b>${streak()}</b><span>HARI BERUNTUN</span></div><div><b>${xpTot}</b><span>TOTAL XP</span></div><div><b>${gsd}/${GSD.length}</b><span>GRAMMAR SHORT</span></div><div><b>${(S.ty||[]).length}</b><span>TRYOUT</span></div></div>
+  <div class="pxc"><p class="note" style="margin:6px 0">XP 14 hari terakhir (hijau = target tercapai)</p><svg viewBox="0 0 312 108" preserveAspectRatio="none" role="img" aria-label="Grafik XP 14 hari">${bars}<path d="M0 100H312" stroke="rgba(255,255,255,.2)"/></svg></div>
+  <div><p class="note" style="margin:6px 0">Akurasi per Part (dari tryout)</p><div class="pxb">${parts}</div></div>`;
  }
  function paint(){
-  const a=document.getElementById('bh-art');if(a)a.innerHTML=island()+'<div class="chip2"><i></i>Quest hari ini siap</div>';
-  [['bh-t1',th1],['bh-t2',th2],['bh-t3',th3]].forEach(([id,f])=>{const e=document.getElementById(id);if(e)e.innerHTML=`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${f()}</svg>`});
-  const c=document.getElementById('bh-hills');if(c)c.innerHTML=hills();
-  const g=document.getElementById('bh-go2');if(g)g.addEventListener('click',()=>{const b=document.getElementById('h-go');if(b)b.click()});
+  const v=$p('#v-profil');if(!v)return;let b=$p('#px-box');
+  if(!b){b=document.createElement('div');b.id='px-box';b.className='sys';b.style.margin='0 0 14px';const f=v.querySelector('.sys');v.insertBefore(b,f)}
+  const r=S.rem||{on:0,t:'19:00'},nt='Notification' in window;
+  b.innerHTML=`<h3>STATISTIK BELAJAR</h3><div class="pxs">${stats()}
+  <div class="form"><label>Pengingat belajar harian<div style="display:flex;gap:10px;align-items:center"><input type="time" id="px-t" value="${r.t}" ${nt?'':'disabled'}><button class="btn sm ${r.on?'':'ghost'}" id="px-r" type="button" ${nt?'':'disabled'}>${r.on?'Pengingat: aktif':'Aktifkan pengingat'}</button></div></label><p class="note">Pengingat muncul selama aplikasi terbuka atau terpasang dan berjalan. Tidak ada server yang mengirim notifikasi saat browser tertutup.</p></div>
+  <div class="cta"><button class="btn sm ghost" id="px-inst" type="button" ${dip?'':'hidden'}>Pasang sebagai aplikasi</button><button class="btn sm ghost" id="px-place" type="button">Ulangi tes level</button></div></div>`;
+  $p('#px-r').onclick=async()=>{
+   const on=!(S.rem&&S.rem.on);
+   if(on){const p=await Notification.requestPermission();if(p!=='granted'){toast('Izin notifikasi ditolak');return}}
+   S.rem={on:on?1:0,t:$p('#px-t').value||'19:00',last:''};save();paint();toast(on?'Pengingat aktif jam '+S.rem.t:'Pengingat dimatikan')};
+  $p('#px-t').onchange=e=>{if(S.rem){S.rem.t=e.target.value;save()}};
+  $p('#px-inst').onclick=async()=>{if(!dip)return;dip.prompt();await dip.userChoice;dip=null;$p('#px-inst').hidden=true};
+  $p('#px-place').onclick=()=>window.TY&&TY.start('place');
  }
- paint();
-})();
+ function remind(){
+  const r=S.rem;if(!r||!r.on||!('Notification' in window)||Notification.permission!=='granted')return;
+  const [h,m]=r.t.split(':').map(Number),due=new Date();due.setHours(h,m,0,0);
+  if(new Date()>=due&&r.last!==today()&&!(S.dayXp[today()]>0)){
+   r.last=today();save();
+   const t='TOEIC Hunter',o={body:'Waktunya belajar. Satu sesi pendek cukup untuk menjaga streak '+streak()+' harimu.',icon:'icon-192.png',tag:'toeic-remind'};
+   try{if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(r2=>r2.showNotification(t,o))}else new Notification(t,o)}catch(e){}
+  }
+ }
+ setInterval(remind,60000);setTimeout(remind,3000);
+ /* onboarding */
+ function ob(){
+  if(S.onb||S.xp>0){return}
+  let o=$p('#ob');if(!o){o=document.createElement('div');o.id='ob';document.body.appendChild(o)}
+  o.hidden=false;
+  const d=new Date(S.examDate||today()).toISOString().slice(0,10);
+  o.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-labelledby="ob-h"><h2 id="ob-h">Selamat datang di TOEIC Hunter</h2><p>Atur dulu tiga hal, lalu ikut tes level singkat (±8 menit) supaya rencana belajarmu pas.</p>
+  <label>NAMA PANGGILAN<input id="ob-n" value="${esc(S.name||'')}" placeholder="mis. Vierr" maxlength="24"></label>
+  <label>TANGGAL TES TOEIC<input id="ob-d" type="date" value="${d}"></label>
+  <label>TARGET HARIAN<select id="ob-g"><option value="50">Santai · 50 XP</option><option value="100" selected>Normal · 100 XP</option><option value="150">Serius · 150 XP</option></select></label>
+  <div class="cta"><button class="btn" id="ob-go" type="button">Mulai tes level</button><button class="btn ghost" id="ob-skip" type="button">Lewati dulu</button></div></div>`;
+  const save1=()=>{const n=$p('#ob-n').value.trim();if(n)S.name=n;const dd=$p('#ob-d').value;if(dd)S.examDate=dd;S.goal=+$p('#ob-g').value;S.onb=1;save();o.hidden=true;try{render()}catch(e){}};
+  $p('#ob-go').onclick=()=>{save1();setTimeout(()=>window.TY&&TY.start('place'),120)};
+  $p('#ob-skip').onclick=save1;
+ }
+ setTimeout(ob,5200);
+ window.PX={paint,ob};
+ const op=RV.profil;RV.profil=()=>{op();paint()};
+}
+
+}
 
 
+
+
+
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&/github\.io$|localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
 </script>
 </body>
 </html>
