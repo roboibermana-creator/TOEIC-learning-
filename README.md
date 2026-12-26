@@ -1,32 +1,42 @@
 # TOEIC Hunter
 
-Web latihan TOEIC bergaya game untuk persiapan tes (Desember 2026 → Juni 2027).
+Web latihan TOEIC bergaya game untuk persiapan tes (Desember 2026 sampai Juni 2027).
+
+Buka: https://roboibermana-creator.github.io/TOEIC-learning-/
 
 ## Isi
 
-- **Kota Lingua (Conversation)**: 15 tempat dan 34 warga. Ngobrol natural pakai mic (warga membalas dan membetulkan kalimat) atau cerita berpilihan dengan kuis.
-- **Peta 27 minggu**: Gate E → Final Raid, tugas mingguan tercentang otomatis.
-- **Verb Forge**: 134 kata kerja V1–V2–V3 per pola (AAA, ABB, ABC, ABA, regular -ed) + game Blitz 60 detik.
-- **Vocab Dungeon**: 1.040 kata dalam 52 tema dengan pengulangan berjarak.
-- **Grammar**: 12 bab dengan penjelasan bahasa Indonesia.
-- **Listening & Reading**: format Part 1–7.
-- **Speaking**: kamus cara baca, read aloud, Partner bicara (coach), simulasi soal dengan timer.
-- **Writing**: susun kalimat, kalimat dari gambar, balas email, esai opini.
-- **Cinema**: drama audio "The Internship" 5 episode.
-- **Boss Raid**: tes campuran berwaktu dengan perkiraan skor.
-- XP, level, rank E–S, streak, nyawa, quest harian, lencana.
+- **Beranda**: pemandangan 3D yang ikut jam (pagi, siang, sore, malam), target harian, kebun 28 hari, dan grafik kemampuan.
+- **Misi 100 hari**: rencana pagi, siang, dan malam, sekitar 3 jam sehari. Tercentang otomatis.
+- **Peta perjalanan**: enam gerbang dari Gate E sampai Gate S, lalu Final Raid.
+- **Conversation (Kota Lingua)**: 25 tempat dan 59 warga. Ngobrol pakai mic atau pilih balasan, masuk ke kafe, dan main kurir.
+- **Grammar**: 66 Grammar Shorts bersuara dan 20 bab latihan.
+- **Vocab**: 1.040 kata dalam 52 tema dengan pengulangan berjarak.
+- **V1 V2 V3**: 134 kata kerja per pola, plus Blitz 60 detik.
+- **Listening dan Reading**: format Part 1 sampai 7, dikte harian, dan novel berilustrasi.
+- **Speaking**: lab ucapan, read aloud, shadowing, dan simulasi soal dengan timer.
+- **Writing**: 200 susun kalimat, 50 perbaiki kalimat, 25 gabung kalimat, 42 kalimat dari gambar, 20 email, 20 topik esai.
+- **Cinema**: drama audio 50 episode dalam 4 musim, dengan subtitle, frasa kunci, dan kuis.
+- **Tryout dan Boss**: tes campuran berwaktu dengan perkiraan skor. Bukan skor resmi.
+- **Pemberitahuan**: lonceng di dalam web dan pengingat lewat email.
+- XP, level, rank E sampai S, streak, nyawa, quest harian, dan lencana.
+
+Semua soal ditulis sendiri mengikuti format TOEIC. Proyek ini tidak terkait dengan ETS.
 
 ## Cara pakai
 
-Buka `index.html` di Chrome atau Edge. Progres tersimpan di browser (localStorage).
+Buka di Chrome atau Edge, bisa juga dipasang sebagai aplikasi. Tanpa akun, progres tersimpan di browser. Dengan akun, progres tersimpan di Supabase dan bisa dibuka di HP maupun laptop.
 
-Fitur mic, ngobrol natural (AI), dan sinkron progres antar perangkat hanya aktif di versi artifact online (lewat pintasan desktop). Di luar itu, latihan tetap jalan dengan suara browser dan mode ketik.
+Pengingat email diatur dari ikon lonceng setelah masuk. Fitur ini butuh pengirim email yang dipasang terpisah oleh pengelola web.
 
 ## Struktur
 
 ```
-index.html          aplikasi lengkap (HTML, CSS, JS, materi)
-img/pr_statue.webp  patung (hero)
-img/pr_frieze.webp  relief (hero)
-img/pr_marble.webp  latar marmer
+index.html      aplikasi lengkap (HTML, CSS, JS, materi)
+audio/          rekaman suara (mp3)
+img/hd/         gambar Beranda, kartu, dan karakter
+img/            gambar lain
+fonts/          font
+sw.js           cache untuk pemakaian offline
+manifest.webmanifest, icon-*.png   berkas aplikasi (PWA)
 ```
