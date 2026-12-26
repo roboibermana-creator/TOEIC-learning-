@@ -1,4 +1,4 @@
-const V='toeic-v5',PRE=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./fonts/jersey15.woff2','./fonts/atkinson.woff2','./fonts/cinzel.woff2','./fonts/garamond.woff2'];
+const V='toeic-v6',PRE=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./fonts/jersey15.woff2','./fonts/atkinson.woff2','./fonts/cinzel.woff2','./fonts/garamond.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('toeic-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

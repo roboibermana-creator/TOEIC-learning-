@@ -11,14 +11,15 @@ Buka: https://roboibermana-creator.github.io/TOEIC-learning-/
 - **Peta perjalanan**: enam gerbang dari Gate E sampai Gate S, lalu Final Raid.
 - **Conversation (Kota Lingua)**: 25 tempat dan 59 warga. Ngobrol pakai mic atau pilih balasan, masuk ke kafe, dan main kurir.
 - **Grammar**: 66 Grammar Shorts bersuara dan 20 bab latihan.
-- **Vocab**: 1.040 kata dalam 52 tema dengan pengulangan berjarak.
-- **V1 V2 V3**: 134 kata kerja per pola, plus Blitz 60 detik.
+- **Vocab**: 1.040 kata dalam 52 tema dengan pengulangan berjarak, plus game Serbuan Kata.
+- **V1 V2 V3**: 134 kata kerja per pola, plus Blitz 60 detik dan game Pandai Besi.
 - **Listening dan Reading**: format Part 1 sampai 7, dikte harian, dan novel berilustrasi.
 - **Speaking**: lab ucapan, read aloud, shadowing, dan simulasi soal dengan timer.
-- **Writing**: 200 susun kalimat, 50 perbaiki kalimat, 25 gabung kalimat, 42 kalimat dari gambar, 20 email, 20 topik esai.
+- **Writing**: 200 susun kalimat, 50 perbaiki kalimat, 25 gabung kalimat, 42 kalimat dari gambar, 20 email, 20 topik esai, plus game Jembatan Kata.
 - **Cinema**: drama audio 50 episode dalam 4 musim, dengan subtitle, frasa kunci, dan kuis.
 - **Tryout dan Boss**: tes campuran berwaktu dengan perkiraan skor. Bukan skor resmi.
 - **Pemberitahuan**: lonceng di dalam web dan pengingat lewat email.
+- **Musik**: 6 lagu lofi orisinal yang mengecil otomatis saat ada dialog.
 - XP, level, rank E sampai S, streak, nyawa, quest harian, dan lencana.
 
 Semua soal ditulis sendiri mengikuti format TOEIC. Proyek ini tidak terkait dengan ETS.
@@ -33,8 +34,8 @@ Pengingat email diatur dari ikon lonceng setelah masuk. Fitur ini butuh pengirim
 
 ```
 index.html      aplikasi lengkap (HTML, CSS, JS, materi)
-audio/          rekaman suara (mp3)
-img/hd/         gambar Beranda, kartu, dan karakter
+audio/          rekaman suara dan musik (mp3)
+img/hd/         gambar Beranda, latar menu, monster, dan karakter
 img/            gambar lain
 fonts/          font
 sw.js           cache untuk pemakaian offline
