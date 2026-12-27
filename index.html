@@ -176,6 +176,7 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-3px}
 .autabs button.on{background:var(--gold);color:#1a1200;font-weight:700}
 .aum{margin:0;padding:9px 12px;border-radius:10px;font-size:16px;line-height:1.4}
 .aum.no{background:rgba(210,113,93,.16);color:#ff9d8a}.aum.ok{background:rgba(140,199,154,.16);color:#9be0b0}
+.aubox{max-height:calc(100vh - 32px);overflow:auto}.aubox>p,#au-body>p{margin:0}#au-body{display:grid;gap:12px}.aubox .aucek{display:flex;align-items:center;gap:8px;letter-spacing:0;font-size:14px;cursor:pointer}.aubox .aucek input{width:18px;height:18px;margin:0}
 .auskip{background:none;border:0;color:var(--ink2);text-decoration:underline;cursor:pointer;font:inherit;padding:2px}
 #au-chip{font-family:var(--ui);font-weight:700;letter-spacing:.08em;font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--gold);color:var(--gold);background:none;cursor:pointer;white-space:nowrap}
 #au-chip.on{background:var(--gold);color:#1a1200}
@@ -6894,6 +6895,8 @@ window.addEventListener('hashchange',()=>setTimeout(paintHero,30));
 (function(){
 'use strict';
 const URL0='https://dkkfesgesqeduquklads.supabase.co',KEY0='sb_publishable_4VvfLvrkeX-IDt1x6HQPvA__nqMtuE-',APP='toeic',SK='lw-auth-v1';
+const SITUS='https://roboibermana-creator.github.io/TOEIC-learning-/';
+let em='',tunda=0,saran='',lihat=false;
 let ses=null,tq=0,busy=false,lastSync=0,mode='in',msg='',msgKind='',err=false;
 try{ses=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
 const store=()=>{try{ses?localStorage.setItem(SK,JSON.stringify(ses)):localStorage.removeItem(SK)}catch(e){}};
@@ -6909,10 +6912,14 @@ async function api(path,o){
 }
 function id2(m){
  m=String(m||'');
+ if(/not authorized|error sending/i.test(m))return 'Email belum bisa dikirim ke alamat ini. Pengirim email di server belum dipasang.';
+ if(/should be different/i.test(m))return 'Password baru harus beda dari password lama.';
+ if(/expired|invalid or has|otp/i.test(m))return 'Link sudah kedaluwarsa atau sudah pernah dipakai. Minta link baru.';
+ if(/for security purposes/i.test(m))return 'Tunggu sekitar 1 menit sebelum meminta email lagi.';
  if(/invalid login/i.test(m))return 'Email atau password salah.';
  if(/not confirmed/i.test(m))return 'Email belum dikonfirmasi. Cek kotak masuk emailmu.';
  if(/already (registered|been registered)/i.test(m))return 'Email ini sudah terdaftar. Coba tab Masuk.';
- if(/at least \d+ char/i.test(m))return 'Password minimal 6 karakter.';
+ if(/at least \d+ char/i.test(m))return 'Password terlalu pendek. Pakai minimal 8 karakter.';
  if(/rate limit|too many|over_/i.test(m))return 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.';
  if(/valid email|invalid format/i.test(m))return 'Format email belum benar.';
  if(/failed to fetch|networkerror|load failed/i.test(m))return 'Tidak bisa menghubungi server. Cek koneksi internet, atau buka versi web di GitHub Pages.';
@@ -6924,8 +6931,9 @@ async function fresh(){
  try{const j=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:ses.refresh_token}});setSes(j);return true}
  catch(e){if(e.status===400||e.status===401||e.status===403){ses=null;store();paint()}return false}
 }
+const ke='?redirect_to='+encodeURIComponent(SITUS);
 async function signUp(email,pw){
- const j=await api('/auth/v1/signup',{method:'POST',body:{email,password:pw}});
+ const j=await api('/auth/v1/signup'+ke,{method:'POST',body:{email,password:pw}});
  if(j&&j.access_token&&j.user){setSes(j);return 'in'}return 'confirm';
 }
 async function signIn(email,pw){
@@ -6935,6 +6943,23 @@ async function signIn(email,pw){
 async function signOut(){
  try{if(ses)await api('/auth/v1/logout',{method:'POST',auth:true})}catch(e){}
  ses=null;store();msg='';paint();
+}
+
+const lupa=email=>api('/auth/v1/recover'+ke,{method:'POST',body:{email}});
+const ulang=email=>api('/auth/v1/resend'+ke,{method:'POST',body:{type:'signup',email}});
+/* link dari email (verifikasi atau ganti password) membawa sesi di alamat halaman */
+async function dariEmail(){
+ const h=location.hash.slice(1);if(!/(^|&)(access_token|error_description)=/.test(h))return false;
+ const q=new URLSearchParams(h);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ if(q.get('error_description')){open('lupa');msg=id2(q.get('error_description'));msgKind='no';paint();return true}
+ try{
+  const tk=q.get('access_token'),u=await api('/auth/v1/user',{headers:{Authorization:'Bearer '+tk}});
+  setSes({access_token:tk,refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600,user:u});
+  if(q.get('type')==='recovery')open('baru');
+  else{mode='in';open();msg='Email sudah terverifikasi. Akunmu aktif.';msgKind='ok';paint()}
+  sync(false);
+ }catch(e){open('lupa');msg=id2(e.message);msgKind='no';paint()}
+ return true;
 }
 
 /* ---- data progres ---- */
@@ -6982,45 +7007,95 @@ function paint(){
  const sy=document.getElementById('sync');if(sy&&ses)sy.textContent='di akun '+ses.user.email+' (sinkron antar perangkat)';
  const b=document.getElementById('au-body');if(!b||document.getElementById('au').hidden)return;
  const m=msg?`<p class="aum ${msgKind}">${esc(msg)}</p>`:'';
- if(ses){
-  document.getElementById('au-t').textContent='Akunmu';
+ const judul=t=>document.getElementById('au-t').textContent=t;
+ const mail=(v)=>`<label>Email<input type="email" id="au-e" autocomplete="email" inputmode="email" placeholder="nama@gmail.com" value="${esc(v||'')}" required></label>`;
+ const pass=(id,l,ac,ph)=>`<label>${l}<input type="${lihat?'text':'password'}" id="${id}" autocomplete="${ac}" placeholder="${ph}" required></label>`;
+ const mata=`<label class="aucek"><input type="checkbox" data-au="lihat" ${lihat?'checked':''}> Tampilkan password</label>`;
+ const go=t=>`<button class="btn" type="submit" id="au-go" ${busy?'disabled':''}>${busy?'Sebentar…':t}</button>`;
+ const balik=`<button class="auskip" data-au="m-in">Kembali ke Masuk</button>`;
+ if(mode==='baru'&&ses){
+  judul('Password baru');
+  b.innerHTML=`<p>Buat password baru untuk <b>${esc(ses.user.email)}</b>.</p><form id="au-f" novalidate>${pass('au-p','Password baru','new-password','minimal 8 karakter')}${pass('au-p2','Ulangi password','new-password','ketik sekali lagi')}${mata}${m}${go('Simpan password')}</form>`;
+ }else if(ses){
+  judul('Akunmu');
   b.innerHTML=`<p>Masuk sebagai <b>${esc(ses.user.email)}</b></p><p class="note">Progres tersimpan otomatis ke akunmu dan bisa dibuka di HP maupun laptop. Terakhir sinkron: <b>${busy?'sedang berjalan…':err?'gagal, akan dicoba lagi':ago(lastSync)}</b>.</p>${m}<div class="cta"><button class="btn" data-au="sync" ${busy?'disabled':''}>Sinkronkan sekarang</button><button class="btn ghost" data-au="out">Keluar</button></div>`;
+ }else if(mode==='cek'){
+  judul('Cek emailmu');
+  const s0=Math.max(0,Math.ceil((tunda-Date.now())/1000));
+  b.innerHTML=`<p>Kami kirim link verifikasi ke <b>${esc(em)}</b>. Buka email itu lalu klik link-nya, akunmu langsung aktif.</p><p class="note">Belum masuk? Cek folder Spam. Kalau email ini dulu sudah pernah terdaftar, pakai Lupa password.</p>${m}<button class="btn" data-au="ulang" ${busy||s0?'disabled':''}>${s0?'Kirim ulang ('+s0+' dtk)':'Kirim ulang email'}</button><button class="auskip" data-au="m-lupa">Lupa password</button>${balik}`;
+  if(s0){clearTimeout(paint.t);paint.t=setTimeout(()=>{if(mode==='cek'&&!ses)paint()},1000)}
+ }else if(mode==='lupa'){
+  judul('Cari akunmu');
+  b.innerHTML=`<p>Tulis Gmail yang kamu pakai saat daftar. Kalau akunnya ada, kami kirim link untuk membuat password baru.</p><form id="au-f" novalidate>${mail(em)}${m}${go('Kirim link')}</form>${balik}`;
  }else{
-  document.getElementById('au-t').textContent=mode==='in'?'Masuk':'Daftar';
+  judul(mode==='in'?'Masuk':'Daftar');
   b.innerHTML=`<div class="autabs"><button class="${mode==='in'?'on':''}" data-au="m-in">Masuk</button><button class="${mode==='up'?'on':''}" data-au="m-up">Daftar</button></div>`+
-   `<form id="au-f" novalidate><label>Email<input type="email" id="au-e" autocomplete="email" inputmode="email" placeholder="nama@email.com" required></label>`+
-   `<label>Password<input type="password" id="au-p" autocomplete="${mode==='in'?'current-password':'new-password'}" placeholder="minimal 6 karakter" required></label>${m}`+
-   `<button class="btn" type="submit" id="au-go" ${busy?'disabled':''}>${mode==='in'?'Masuk':'Buat akun'}</button></form>`+
-   `<button class="auskip" data-au="close">Main tanpa akun</button><p class="note" style="font-size:14px">Akun membuat progresmu aman dan bisa dibuka di perangkat lain. Tanpa akun, progres tersimpan di browser ini saja.</p>`;
+   `<form id="au-f" novalidate>${mail(em)}${pass('au-p','Password',mode==='in'?'current-password':'new-password',mode==='in'?'password akunmu':'minimal 8 karakter')}`+
+   (mode==='up'?pass('au-p2','Ulangi password','new-password','ketik sekali lagi'):'')+`${mata}${m}${go(mode==='in'?'Masuk':'Buat akun')}</form>`+
+   (mode==='in'?`<button class="auskip" data-au="m-lupa">Lupa password? Cari akunmu</button>`:`<p class="note" style="font-size:14px">Pakai email asli. Akun aktif setelah kamu klik link verifikasi.</p>`)+
+   `<button class="auskip" data-au="close">Main tanpa akun</button>`;
  }
 }
-function open(){msg='';msgKind='';document.getElementById('au').hidden=false;paint();const e=document.getElementById('au-e');if(e)setTimeout(()=>e.focus(),50)}
+function open(m){if(m)mode=m;else if(mode==='baru')mode='in';msg='';msgKind='';document.getElementById('au').hidden=false;paint();const e=document.getElementById('au-e')||document.getElementById('au-p');if(e)setTimeout(()=>e.focus(),50)}
 function close(){document.getElementById('au').hidden=true}
+function gagal(t){msg=t;msgKind='no';simpanIsi()}
+/* gambar ulang tanpa menghapus yang sudah diketik */
+function simpanIsi(){const v={};['au-e','au-p','au-p2'].forEach(i=>{const x=document.getElementById(i);if(x)v[i]=x.value});paint();for(const i in v){const x=document.getElementById(i);if(x)x.value=v[i]}}
+const salahKetik={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmal.com':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmail.cm':'gmail.com','yaho.com':'yahoo.com','yahoo.con':'yahoo.com','hotmial.com':'hotmail.com'};
 async function submit(){
- const e=(document.getElementById('au-e').value||'').trim(),p=document.getElementById('au-p').value||'';
- if(!e||!p){msg='Isi email dan password dulu.';msgKind='no';paint();return}
- busy=true;msg='';paint();
+ if(busy)return;
+ const val=i=>{const x=document.getElementById(i);return x?x.value:''};
+ const e=(mode==='baru'?'':val('au-e')).trim().toLowerCase(),p=val('au-p'),p2=val('au-p2');
+ if(mode!=='baru'){
+  if(!e)return gagal('Isi emailmu dulu.');
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(e))return gagal('Format email belum benar.');
+  em=e;
+  const d=e.split('@')[1],s1=salahKetik[d];
+  if(s1&&saran!==e){saran=e;return gagal('Maksudmu '+e.split('@')[0]+'@'+s1+'? Kalau memang '+d+', tekan sekali lagi.')}
+ }
+ if(mode!=='lupa'&&!p)return gagal('Isi password dulu.');
+ if(mode==='up'||mode==='baru'){
+  if(p.length<8)return gagal('Password minimal 8 karakter.');
+  if(p!==p2)return gagal('Kedua password belum sama.');
+ }
+ busy=true;msg='';simpanIsi();
  try{
+  if(mode==='lupa'){await lupa(e);busy=false;msg='Kalau '+e+' terdaftar, link sudah dikirim. Cek kotak masuk dan folder Spam.';msgKind='ok';paint();return}
+  if(mode==='baru'){
+   if(!await fresh())throw new Error('expired');
+   await api('/auth/v1/user',{method:'PUT',auth:true,body:{password:p}});
+   busy=false;mode='in';msg='Password baru tersimpan.';msgKind='ok';paint();return
+  }
   if(mode==='up'){
    const r=await signUp(e,p);
-   if(r==='confirm'){busy=false;mode='in';msg='Akun dibuat. Kami kirim email konfirmasi ke '+e+'. Klik link di email itu, lalu masuk di sini.';msgKind='ok';paint();return}
+   if(r==='confirm'){busy=false;mode='cek';tunda=Date.now()+60000;paint();return}
   }else await signIn(e,p);
   busy=false;msg='';toast('Berhasil masuk');paint();await sync(false);
- }catch(x){busy=false;msg=id2(x.message);msgKind='no';paint()}
+ }catch(x){
+  busy=false;
+  if(/not confirmed/i.test(x.message)){mode='cek';msg='Email ini belum diverifikasi.';msgKind='no';paint();return}
+  gagal(id2(x.message));
+ }
+}
+async function kirimUlang(){
+ busy=true;msg='';paint();
+ try{await ulang(em);tunda=Date.now()+60000;msg='Email verifikasi dikirim lagi.';msgKind='ok'}catch(x){msg=id2(x.message);msgKind='no'}
+ busy=false;paint();
 }
 document.addEventListener('click',ev=>{
  const t=ev.target.closest('[data-au]');
  if(ev.target.closest('#au-chip')||ev.target.closest('#pf-au')){open();return}
  if(ev.target.id==='au'){close();return}
  if(!t)return;const a=t.dataset.au;
- if(a==='close')close();else if(a==='m-in'){mode='in';msg='';paint()}else if(a==='m-up'){mode='up';msg='';paint()}
+ if(a==='close')close();else if(a==='m-in'||a==='m-up'||a==='m-lupa'){const x=document.getElementById('au-e');if(x)em=x.value.trim();mode=a.slice(2);msg='';paint()}
+ else if(a==='lihat'){lihat=t.checked;simpanIsi()}else if(a==='ulang')kirimUlang();
  else if(a==='sync')sync(true);else if(a==='out')signOut();
 });
 document.addEventListener('submit',ev=>{if(ev.target.id==='au-f'){ev.preventDefault();submit()}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!document.getElementById('au').hidden)close()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ses&&Date.now()-lastSync>60000)sync(false)});
 window.SB={req:async(p,o,bebas)=>{if(!bebas&&!await fresh()){const e=new Error('sesi');e.status=ses?0:401;throw e}return api(p,Object.assign({auth:!bebas},o))},queue,sync,open,user:()=>ses&&ses.user};
-paint();if(ses)sync(false);
+paint();addEventListener('hashchange',dariEmail);dariEmail().then(y=>{if(!y&&ses)sync(false)});
 })();
 
 /* ===== NV: pembaca novel bergaya visual novel (vanilla, tanpa library) ===== */
