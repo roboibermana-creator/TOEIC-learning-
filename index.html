@@ -6918,7 +6918,7 @@ function id2(m){
  if(/for security purposes/i.test(m))return 'Tunggu sekitar 1 menit sebelum meminta email lagi.';
  if(/invalid login/i.test(m))return 'Email atau password salah.';
  if(/not confirmed/i.test(m))return 'Email belum dikonfirmasi. Cek kotak masuk emailmu.';
- if(/already (registered|been registered)/i.test(m))return 'Email ini sudah terdaftar. Coba tab Masuk.';
+ if(/already (registered|been registered)/i.test(m))return 'Email ini sudah terdaftar. Silakan masuk atau pakai Lupa password.';
  if(/at least \d+ char/i.test(m))return 'Password terlalu pendek. Pakai minimal 8 karakter.';
  if(/rate limit|too many|over_/i.test(m))return 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.';
  if(/valid email|invalid format/i.test(m))return 'Format email belum benar.';
@@ -6934,7 +6934,9 @@ async function fresh(){
 const ke='?redirect_to='+encodeURIComponent(SITUS);
 async function signUp(email,pw){
  const j=await api('/auth/v1/signup'+ke,{method:'POST',body:{email,password:pw}});
- if(j&&j.access_token&&j.user){setSes(j);return 'in'}return 'confirm';
+ if(j&&j.access_token&&j.user){setSes(j);return 'in'}
+ if(j&&Array.isArray(j.identities)&&!j.identities.length)throw new Error('User already registered');
+ return 'confirm';
 }
 async function signIn(email,pw){
  const j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw}});
@@ -7074,6 +7076,7 @@ async function submit(){
  }catch(x){
   busy=false;
   if(/not confirmed/i.test(x.message)){mode='cek';msg='Email ini belum diverifikasi.';msgKind='no';paint();return}
+  if(/already (registered|been registered)/i.test(x.message))mode='in';
   gagal(id2(x.message));
  }
 }
